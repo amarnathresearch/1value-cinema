@@ -10,6 +10,12 @@
     const today = todayISO();
     renderSpecimen(db);
     root.innerHTML = `
+      <section id="glance" class="section" style="padding-bottom:24px"><div class="wrap">
+        <p class="eyebrow mono">Cinema at a glance</p>
+        <div class="head-row"><h2 class="h2 serif">What the desk is tracking right now.</h2>
+          <p>Every count comes straight from the published records. Each film profile has its own statistics dashboard. <a class="link-arrow" href="method.html#statistics">How we label statistics</a></p></div>
+        ${window.OVStats ? OVStats.glance(db) : ''}
+      </div></section>
       <section id="latest" class="section"><div class="wrap">
         <p class="eyebrow mono">Latest cinema updates</p>
         <div class="head-row"><h2 class="h2 serif">What happened, with the source attached.</h2>

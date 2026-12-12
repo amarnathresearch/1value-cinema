@@ -170,5 +170,38 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .head-media > div:first-child{flex:999 1 480px;min-width:0}
 .head-media > figure{flex:0 1 280px;min-width:200px}
 
+/* statistics dashboards */
+.kind{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:2px;white-space:nowrap}
+.kind-observed{color:#7FC8A9;border:1px solid #2F5A4A}.kind-reported{color:#8FB8E8;border:1px solid #2F4A6A}.kind-analytical{color:#D9A6E8;border:1px solid #5A3A6A}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.stat-grid.small{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.stat{background:var(--panel);border:1px solid var(--line-2);border-radius:4px;padding:16px}
+.stat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:var(--dim)}
+.stat-top .mono{font-size:11px}
+.stat-v{font-family:'Newsreader',Georgia,serif;font-size:34px;line-height:1.1;margin-top:10px}
+.stat-n{color:var(--dim);font-size:12px;margin-top:4px}
+.nd{color:var(--dim);font-size:12px}
+.spanel{border:1px solid var(--line-2);border-radius:4px;padding:18px 20px;margin-bottom:16px;min-width:0}
+.spanel header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.spanel h3{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:21px}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 16px}
+.srow{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line-2);font-size:14px}
+.srow:last-of-type{border-bottom:0}
+.srow > span:first-child{color:var(--muted)}
+.srow > span:last-child{text-align:right}
+.srow .nd{display:block}
+.hbars{display:flex;flex-direction:column;gap:8px}
+.hbar{display:grid;grid-template-columns:minmax(110px,38%) minmax(60px,1fr) 44px;gap:10px;align-items:center;font-size:13px}
+.hbars.wide .hbar{grid-template-columns:minmax(120px,30%) minmax(60px,1fr) 210px}
+.hbar-l{color:var(--muted)}
+.hbar-t{height:8px;background:var(--line-2);border-radius:4px;overflow:hidden}.hbar-t i{display:block;height:100%}
+.hbar-v{text-align:right;font-variant-numeric:tabular-nums}
+.hbar-v .nd{display:block}
+.act-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center}
+.dimlist{list-style:none;margin:0;padding:0;columns:2;column-gap:20px;font-size:13px}
+.dimlist li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line-2);break-inside:avoid}
+.dimlist li span{color:var(--dim);font-size:11px}
+@media(max-width:560px){.dimlist{columns:1}.hbar{grid-template-columns:1fr auto}.hbar-t{grid-column:1/-1;order:3}}
+.paper .stat{background:#F3F0E8;border-color:var(--paper-line)}
 /* phones (kept last so it wins) */
 @media(max-width:640px){.wrap{padding:0 20px}.navlinks{gap:14px 18px;font-size:14px}.nav-cta{display:none!important}.head-media > figure{flex:0 1 200px;max-width:200px}}

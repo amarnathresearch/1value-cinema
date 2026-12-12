@@ -1,3 +1,18 @@
 [
-  {"correction_id":"c001","date":"2026-12-13","entity_type":"platform","entity_id":"all","kind":"launch","description":"First release of linked records: 12 films, 46 people, 22 updates, 39 sources. All records were entered by hand from the sources listed; nothing was generated without a source."}
+  {
+    "correction_id": "c001",
+    "date": "2026-12-13",
+    "entity_type": "platform",
+    "entity_id": "all",
+    "kind": "launch",
+    "description": "First release of linked records: 12 films, 46 people, 22 updates, 39 sources. All records were entered by hand from the sources listed; nothing was generated without a source."
+  },
+  {
+    "correction_id": "c002",
+    "date": "2026-12-13",
+    "entity_type": "timeline_event",
+    "entity_id": "t003",
+    "kind": "clarification",
+    "description": "Eetha: the 28 August 2026 date comes from film database listings, not an official announcement, so it is no longer counted as a postponement in the film's statistics. The record itself is kept."
+  }
 ]

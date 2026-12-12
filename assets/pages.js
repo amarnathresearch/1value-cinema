@@ -159,7 +159,7 @@
     const origItem = (o) => `<article class="disc"><header><strong>${esc(o.subject)}</strong><span class="vlabel v-reported">${esc(db.taxonomy.originality_relations[o.relation])}</span></header><div class="expl" style="border-top:0">${esc(o.description)}<p class="note" style="margin:10px 0 0">Source: ${OV.sourceLinks(db, o.source_ids)} · Review: ${esc(o.review_status)}</p></div></article>`;
     const a = OV.filmActivity(db, f.film_id, '30d', today);
 
-    const toc = [['overview', 'Overview'], ['timeline', 'Timeline'], ['updates', 'Updates'], ['production', 'Production'], ['finance', 'Financial intelligence'], ['creative', 'Creative originality'], ['music', 'Music originality'], ['themes', 'Themes and interpretation'], ['legal', 'Legal and disputes'], ['discrepancies', 'Discrepancies'], ['activity', 'Activity'], ['sources', 'Sources']];
+    const toc = [['overview', 'Overview'], ['statistics', 'Statistics'], ['timeline', 'Timeline'], ['updates', 'Updates'], ['production', 'Production'], ['finance', 'Financial intelligence'], ['creative', 'Creative originality'], ['music', 'Music originality'], ['themes', 'Themes and interpretation'], ['legal', 'Legal and disputes'], ['discrepancies', 'Discrepancies'], ['activity', 'Activity'], ['sources', 'Sources']];
     main.innerHTML = profileShell(
       head(`${esc(db.taxonomy.industries[f.industry])} · ${esc(f.language)}`, esc(f.title),
         `${f.alternative_titles.length ? `Also: ${esc(f.alternative_titles.join(', '))}. ` : ''}${esc(rel.status)}: ${esc(rel.date)}. Last updated ${esc(fmtDate(db.lastUpdated[f.film_id]))}. 30-day activity score ${a.score.toFixed(1)}.`, OV.imageFigure(db, f.image, 'hero-img', true)), toc,
@@ -174,6 +174,7 @@
           ${fact('Release', `${esc(rel.date)}<br><span class="note">${esc(rel.status)} · ${esc(f.release_type)}</span>`)}
           ${fact('Official links', f.official_links.map((l) => `<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${esc(new URL(l).hostname)}</a>`).join(', '))}
         </dl><p class="note">Overview sources: ${OV.sourceLinks(db, f.overview_source_ids)}. ${f.image ? '' : 'No image shown: no licensed artwork on file yet.'}</p>`) +
+      sec('statistics', 'Statistics', (window.OVStats ? OVStats.filmDashboard(db, f) : '')) +
       sec('timeline', 'Timeline', tl.length ? `<ol class="timeline">${tl.map((t) => {
         const future = t.date > today, cls = t.status === 'superseded' ? 'superseded' : (future ? 'future' : '');
         return `<li class="${cls}"><span class="t-date">${esc(fmtDate(t.date))}${future ? ' · scheduled' : ''}</span><span class="t-stage">${esc(db.taxonomy.timeline_stages[t.stage] || t.stage)}</span><p>${esc(t.text)}</p><span class="note">${OV.vlabel(db, t.status)} ${OV.sourceLinks(db, t.src)}</span></li>`;
@@ -192,6 +193,7 @@
       sec('discrepancies', 'Discrepancies', discBlock(db, disc)) +
       sec('activity', 'Activity', chartBlock(db, 'fchart', ups)) +
       sec('sources', 'Sources', sourcesBlock(db, allSources)));
+    if (window.OVStats) OVStats.mountFilm(db, f);
   }
 
   /* ---------------- person profile ---------------- */
@@ -233,6 +235,8 @@
         <strong>Recency</strong>: from 1.0 for today down to 0.5 at the start of the window (no decay for all time).<br>
         <strong>Milestones</strong>: each non-superseded timeline milestone in the window adds 0.5.</div>
         <p>For people, developments that name them count fully; developments on films they are credited on count at half weight. Charts compare distinct developments with the number of articles, so a burst of coverage about one event does not look like many events.</p>`)}
+      ${sec('statistics', 'Three kinds of statistics', `<p>Every number on a dashboard carries one of three labels:</p><ul><li><span class="kind kind-observed">Observed</span> counted directly from our records, such as the number of updates or credits.</li><li><span class="kind kind-reported">Reported</span> attributed to outside sources, such as collections, budgets and fees. We do not verify these ourselves.</li><li><span class="kind kind-analytical">Analytical</span> produced by our methodology, such as activity scores, evidence confidence and comparisons.</li></ul><p>Anything we have not documented is shown as “Not documented”, never as zero.</p>`)}
+      ${sec('confidence', 'Evidence confidence', `<p>Each claim (an update, timeline event, financial figure, originality record or legal stage) gets one confidence level:</p><ul><li><strong>High</strong>: officially confirmed or a court record, or independently reported by two or more independent sources.</li><li><strong>Medium</strong>: independently reported by one source, or a tracker estimate confirmed by two independent trackers.</li><li><strong>Low</strong>: a single tracker or analyst estimate.</li><li><strong>Insufficient evidence</strong>: unverified, or contradicted by an unresolved discrepancy.</li><li><strong>Superseded</strong>: replaced by a later development; kept on record and not counted as current.</li></ul><p>Sources that copy the same wire report or tracker count as one. Many weak sources never add up to a strong one.</p>`)}
       ${sec('money', 'Financial figures', '<p>Every figure records amount, currency, source, date, confidence (official, reported, estimated or unverified) and type (gross, net, budget, rights value, fee or distributor share). Producer-declared figures are labelled official but are not audited accounts. We do not derive profit from gross collections minus a reported budget.</p>')}
       ${sec('originality', 'Originality and interpretation', '<p>Creative records separate licensed adaptations, credited inspiration, traditional sources, common tropes and unexplained similarities. Music analysis considers melody, hooks, rhythm, bass lines, chord progressions, arrangement, instrumentation, lyrics, samples and background score across Indian classical, folk, devotional and international traditions. A shared raga, scale, progression or genre is not proof of copying. Interpretation separates depiction, endorsement, criticism and ambiguity, and never diagnoses characters, filmmakers or audiences.</p>')}
       ${sec('legal', 'Legal matters', `<p>Each case records the exact stage reached:</p><ul>${Object.values(db.taxonomy.legal_stages).map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>An allegation, FIR or pending case never implies guilt, and an interim order is not a finding.</p>`)}

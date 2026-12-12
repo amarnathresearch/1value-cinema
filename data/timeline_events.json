@@ -1,20 +1,205 @@
 [
-  {"event_id":"t001","film_id":"mysaa","event_type":"release","event_date":"2026-11-27","description":"Originally scheduled theatrical release date (vacated).","source_ids":["s01"],"verification_status":"superseded"},
-  {"event_id":"t002","film_id":"fauji","event_type":"release","event_date":"2026-12-03","description":"Previously announced release date (vacated).","source_ids":["s03"],"verification_status":"superseded"},
-  {"event_id":"t003","film_id":"eetha","event_type":"release","event_date":"2026-08-28","description":"Earlier release date still shown on film database listings.","source_ids":["s38"],"verification_status":"superseded"},
-  {"event_id":"t004","film_id":"eetha","event_type":"release","event_date":"2026-12-04","description":"Theatrical release.","source_ids":["s07","s37"],"verification_status":"reported"},
-  {"event_id":"t005","film_id":"ramayana-part-1","event_type":"release","event_date":"2026-11-05","description":"Worldwide theatrical release; Gulf News reported ₹127.50 crore worldwide gross on opening day.","source_ids":["s10"],"verification_status":"reported"},
-  {"event_id":"t006","film_id":"padayaatra","event_type":"release","event_date":"2026-12-11","description":"Selected for the international competition of the 31st International Film Festival of Kerala (11–18 December).","source_ids":["s12"],"verification_status":"reported"},
-  {"event_id":"t007","film_id":"train","event_type":"release","event_date":"2026-12-04","description":"Theatrical release.","source_ids":["s15"],"verification_status":"reported"},
-  {"event_id":"t008","film_id":"athimanoharam","event_type":"post-production","event_date":"2026-10-14","description":"Mohanlal began dubbing, as announced by the makers.","source_ids":["s18"],"verification_status":"official"},
-  {"event_id":"t009","film_id":"athimanoharam","event_type":"release","event_date":"2026-12-24","description":"Scheduled worldwide theatrical release.","source_ids":["s17","s19"],"verification_status":"official"},
-  {"event_id":"t010","film_id":"king-2026","event_type":"release","event_date":"2026-12-24","description":"Scheduled theatrical release.","source_ids":["s20","s22"],"verification_status":"official"},
-  {"event_id":"t011","film_id":"avengers-doomsday","event_type":"release","event_date":"2026-05-01","description":"Originally scheduled release date before the film moved to December 2026.","source_ids":["s39"],"verification_status":"superseded"},
-  {"event_id":"t012","film_id":"avengers-doomsday","event_type":"release","event_date":"2026-12-17","description":"Scheduled India release (US: 18 December).","source_ids":["s24"],"verification_status":"official"},
-  {"event_id":"t013","film_id":"dune-part-three","event_type":"promotion","event_date":"2026-03-17","description":"First-look posters released; Robert Pattinson confirmed in the cast.","source_ids":["s27"],"verification_status":"reported"},
-  {"event_id":"t014","film_id":"dune-part-three","event_type":"release","event_date":"2026-12-18","description":"Scheduled India release in English and Hindi.","source_ids":["s26","s27"],"verification_status":"reported"},
-  {"event_id":"t015","film_id":"premada-oorali","event_type":"release","event_date":"2026-09-25","description":"Theatrical release (Sacnilk's day-one record).","source_ids":["s31"],"verification_status":"reported"},
-  {"event_id":"t016","film_id":"happy-raj","event_type":"release","event_date":"2026-03-27","description":"Theatrical release. The court report gives 27 March without a year; 2026 is inferred from the report's date.","source_ids":["s33"],"verification_status":"reported"},
-  {"event_id":"t017","film_id":"padayaatra","event_type":"release","event_date":"2027-01-08","description":"Scheduled theatrical release.","source_ids":["s11"],"verification_status":"official"},
-  {"event_id":"t018","film_id":"mysaa","event_type":"release","event_date":"2027-01-01","description":"Scheduled worldwide theatrical release.","source_ids":["s01"],"verification_status":"official"}
+ {
+  "event_id": "t001",
+  "film_id": "mysaa",
+  "event_type": "release",
+  "event_date": "2026-11-27",
+  "description": "Originally scheduled theatrical release date (vacated).",
+  "source_ids": [
+   "s01"
+  ],
+  "verification_status": "superseded"
+ },
+ {
+  "event_id": "t002",
+  "film_id": "fauji",
+  "event_type": "release",
+  "event_date": "2026-12-03",
+  "description": "Previously announced release date (vacated).",
+  "source_ids": [
+   "s03"
+  ],
+  "verification_status": "superseded"
+ },
+ {
+  "event_id": "t003",
+  "film_id": "eetha",
+  "event_type": "release",
+  "event_date": "2026-08-28",
+  "description": "Earlier release date shown on film database listings; no official announcement of it was found, so it is not counted as a postponement.",
+  "source_ids": [
+   "s38"
+  ],
+  "verification_status": "superseded",
+  "counts_as_postponement": false
+ },
+ {
+  "event_id": "t004",
+  "film_id": "eetha",
+  "event_type": "release",
+  "event_date": "2026-12-04",
+  "description": "Theatrical release.",
+  "source_ids": [
+   "s07",
+   "s37"
+  ],
+  "verification_status": "reported"
+ },
+ {
+  "event_id": "t005",
+  "film_id": "ramayana-part-1",
+  "event_type": "release",
+  "event_date": "2026-11-05",
+  "description": "Worldwide theatrical release; Gulf News reported ₹127.50 crore worldwide gross on opening day.",
+  "source_ids": [
+   "s10"
+  ],
+  "verification_status": "reported"
+ },
+ {
+  "event_id": "t006",
+  "film_id": "padayaatra",
+  "event_type": "release",
+  "event_date": "2026-12-11",
+  "description": "Selected for the international competition of the 31st International Film Festival of Kerala (11–18 December).",
+  "source_ids": [
+   "s12"
+  ],
+  "verification_status": "reported"
+ },
+ {
+  "event_id": "t007",
+  "film_id": "train",
+  "event_type": "release",
+  "event_date": "2026-12-04",
+  "description": "Theatrical release.",
+  "source_ids": [
+   "s15"
+  ],
+  "verification_status": "reported"
+ },
+ {
+  "event_id": "t008",
+  "film_id": "athimanoharam",
+  "event_type": "post-production",
+  "event_date": "2026-10-14",
+  "description": "Mohanlal began dubbing, as announced by the makers.",
+  "source_ids": [
+   "s18"
+  ],
+  "verification_status": "official"
+ },
+ {
+  "event_id": "t009",
+  "film_id": "athimanoharam",
+  "event_type": "release",
+  "event_date": "2026-12-24",
+  "description": "Scheduled worldwide theatrical release.",
+  "source_ids": [
+   "s17",
+   "s19"
+  ],
+  "verification_status": "official"
+ },
+ {
+  "event_id": "t010",
+  "film_id": "king-2026",
+  "event_type": "release",
+  "event_date": "2026-12-24",
+  "description": "Scheduled theatrical release.",
+  "source_ids": [
+   "s20",
+   "s22"
+  ],
+  "verification_status": "official"
+ },
+ {
+  "event_id": "t011",
+  "film_id": "avengers-doomsday",
+  "event_type": "release",
+  "event_date": "2026-05-01",
+  "description": "Originally scheduled release date before the film moved to December 2026.",
+  "source_ids": [
+   "s39"
+  ],
+  "verification_status": "superseded"
+ },
+ {
+  "event_id": "t012",
+  "film_id": "avengers-doomsday",
+  "event_type": "release",
+  "event_date": "2026-12-17",
+  "description": "Scheduled India release (US: 18 December).",
+  "source_ids": [
+   "s24"
+  ],
+  "verification_status": "official"
+ },
+ {
+  "event_id": "t013",
+  "film_id": "dune-part-three",
+  "event_type": "promotion",
+  "event_date": "2026-03-17",
+  "description": "First-look posters released; Robert Pattinson confirmed in the cast.",
+  "source_ids": [
+   "s27"
+  ],
+  "verification_status": "reported"
+ },
+ {
+  "event_id": "t014",
+  "film_id": "dune-part-three",
+  "event_type": "release",
+  "event_date": "2026-12-18",
+  "description": "Scheduled India release in English and Hindi.",
+  "source_ids": [
+   "s26",
+   "s27"
+  ],
+  "verification_status": "reported"
+ },
+ {
+  "event_id": "t015",
+  "film_id": "premada-oorali",
+  "event_type": "release",
+  "event_date": "2026-09-25",
+  "description": "Theatrical release (Sacnilk's day-one record).",
+  "source_ids": [
+   "s31"
+  ],
+  "verification_status": "reported"
+ },
+ {
+  "event_id": "t016",
+  "film_id": "happy-raj",
+  "event_type": "release",
+  "event_date": "2026-03-27",
+  "description": "Theatrical release. The court report gives 27 March without a year; 2026 is inferred from the report's date.",
+  "source_ids": [
+   "s33"
+  ],
+  "verification_status": "reported"
+ },
+ {
+  "event_id": "t017",
+  "film_id": "padayaatra",
+  "event_type": "release",
+  "event_date": "2027-01-08",
+  "description": "Scheduled theatrical release.",
+  "source_ids": [
+   "s11"
+  ],
+  "verification_status": "official"
+ },
+ {
+  "event_id": "t018",
+  "film_id": "mysaa",
+  "event_type": "release",
+  "event_date": "2027-01-01",
+  "description": "Scheduled worldwide theatrical release.",
+  "source_ids": [
+   "s01"
+  ],
+  "verification_status": "official"
+ }
 ]
