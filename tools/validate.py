@@ -145,6 +145,26 @@ for c in legal:
         refs(cid, "stage source_ids", s.get("source_ids"), source_ids, "source", required=True)
     if not c.get("caveat"): err(f"{cid}: legal records need a caveat")
 
+# Images: only licensed, credited, local files
+ROOT = DATA.parent
+lic_ok = set(tax.get("image_licenses", {}))
+need_note = set(tax.get("image_licenses_needing_note", []))
+def check_image(rec_id, img, folder):
+    if img is None: return
+    for k in ("file", "alt", "credit", "license", "source_url"):
+        if not img.get(k): err(f"{rec_id}: image.{k} is required")
+    f = img.get("file", "")
+    if not f.startswith(f"images/{folder}/"): err(f"{rec_id}: image.file must be a local file under images/{folder}/ (no hotlinking)")
+    elif not (ROOT / f).is_file(): err(f"{rec_id}: image file {f} does not exist")
+    elif not f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")): err(f"{rec_id}: image must be .jpg, .png or .webp")
+    elif (ROOT / f).stat().st_size > 600_000: warn(f"{rec_id}: {f} is over 600 KB; resize it for faster pages")
+    if img.get("license") not in lic_ok: err(f"{rec_id}: image.license '{img.get('license')}' is not an accepted licence {sorted(lic_ok)}")
+    if img.get("license") in need_note and not img.get("permission_note"):
+        err(f"{rec_id}: image.permission_note is required for {img.get('license')} (who granted it, when)")
+    if img.get("source_url") and not img["source_url"].startswith("https://"): err(f"{rec_id}: image.source_url must be https")
+for f in films: check_image(f["film_id"], f.get("image"), "films")
+for p in people: check_image(p["person_id"], p.get("image"), "people")
+
 # Orphans: sources nobody cites
 cited = set()
 for coll, keys in ((updates, ["source_ids"]), (events, ["source_ids"]), (fin, ["source_ids"]),

@@ -123,8 +123,8 @@
         .filter((r) => r.a.score > 0).sort((x, y) => y.a.score - x.a.score).slice(0, 8);
       document.getElementById('peopleGrid').innerHTML = rows.length ? rows.map((r) => {
         const credits = (db.personCredits[r.p.person_id] || []).map((c) => db.film[c.film_id].title);
-        return `<a class="card" href="${OV.personHref(r.p.person_id)}"><div class="sub mono" style="font-size:11px">${esc(r.p.professions.join(' · '))}</div>
-          <h3>${esc(r.p.name)}</h3><p>${esc(credits.join(', ') || 'No credits recorded')}</p>
+        return `<a class="card" href="${OV.personHref(r.p.person_id)}"><div class="person-row">${OV.avatar(db, r.p, 56)}<div><div class="sub mono" style="font-size:11px">${esc(r.p.professions.join(' · '))}</div>
+          <h3>${esc(r.p.name)}</h3></div></div><p>${esc(credits.join(', ') || 'No credits recorded')}</p>
           <div class="foot"><span>Score ${r.a.score.toFixed(1)}</span><span>${r.a.direct} direct · ${r.a.events} total</span></div></a>`;
       }).join('') : `<div class="empty">No documented developments for people in this window.</div>`;
     }

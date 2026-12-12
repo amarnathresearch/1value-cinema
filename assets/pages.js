@@ -12,7 +12,7 @@
     if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
   }).catch((e) => OV.fail(main, e));
 
-  const head = (eyebrow, title, lede) => `<header class="page-head"><div class="wrap"><p class="eyebrow mono">${eyebrow}</p><h1 class="serif">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div></header>`;
+  const head = (eyebrow, title, lede, media) => `<header class="page-head"><div class="wrap head-media"><div><p class="eyebrow mono">${eyebrow}</p><h1 class="serif">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div>${media || ''}</div></header>`;
   const chipRow = (id, label, items, current) => `<div class="chips" role="group" aria-label="${esc(label)}" id="${id}">${items.map(([k, v]) => `<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="${k === current}">${esc(v)}</button>`).join('')}</div>`;
   function onChip(id, fn) {
     const el = document.getElementById(id);
@@ -89,7 +89,7 @@
       document.getElementById('pgrid').innerHTML = rows.map((p) => {
         const credits = db.personCredits[p.person_id] || [];
         const n = (db.personUpdates[p.person_id] || []).length;
-        return `<a class="card" href="${OV.personHref(p.person_id)}"><div class="sub mono" style="font-size:11px">${esc(p.professions.join(' · '))}</div><h3>${esc(p.name)}</h3>
+        return `<a class="card" href="${OV.personHref(p.person_id)}"><div class="person-row">${OV.avatar(db, p, 56)}<div><div class="sub mono" style="font-size:11px">${esc(p.professions.join(' · '))}</div><h3>${esc(p.name)}</h3></div></div>
           <p>${esc(credits.map((c) => db.film[c.film_id].title).join(', ') || 'No credits recorded')}</p><div class="foot"><span>${credits.length} film${credits.length === 1 ? '' : 's'}</span><span>${n} update${n === 1 ? '' : 's'}</span></div></a>`;
       }).join('') || '<div class="empty">No people match.</div>';
     }
@@ -162,7 +162,7 @@
     const toc = [['overview', 'Overview'], ['timeline', 'Timeline'], ['updates', 'Updates'], ['production', 'Production'], ['finance', 'Financial intelligence'], ['creative', 'Creative originality'], ['music', 'Music originality'], ['themes', 'Themes and interpretation'], ['legal', 'Legal and disputes'], ['discrepancies', 'Discrepancies'], ['activity', 'Activity'], ['sources', 'Sources']];
     main.innerHTML = profileShell(
       head(`${esc(db.taxonomy.industries[f.industry])} · ${esc(f.language)}`, esc(f.title),
-        `${f.alternative_titles.length ? `Also: ${esc(f.alternative_titles.join(', '))}. ` : ''}${esc(rel.status)}: ${esc(rel.date)}. Last updated ${esc(fmtDate(db.lastUpdated[f.film_id]))}. 30-day activity score ${a.score.toFixed(1)}.`), toc,
+        `${f.alternative_titles.length ? `Also: ${esc(f.alternative_titles.join(', '))}. ` : ''}${esc(rel.status)}: ${esc(rel.date)}. Last updated ${esc(fmtDate(db.lastUpdated[f.film_id]))}. 30-day activity score ${a.score.toFixed(1)}.`, OV.imageFigure(db, f.image, 'hero-img', true)), toc,
       sec('overview', 'Overview', `<dl class="facts" style="margin:0">
           ${fact('Original title', esc(f.title))}${fact('Alternative titles', esc(f.alternative_titles.join(', ')))}
           ${fact('Language', esc(f.language))}${fact('Release languages', esc((f.release_languages || []).join(', ')))}
@@ -173,7 +173,7 @@
           ${fact('Cast', castLinks.join(', '))}${fact('Music', crew('Music director').join(', '))}
           ${fact('Release', `${esc(rel.date)}<br><span class="note">${esc(rel.status)} · ${esc(f.release_type)}</span>`)}
           ${fact('Official links', f.official_links.map((l) => `<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${esc(new URL(l).hostname)}</a>`).join(', '))}
-        </dl><p class="note">Overview sources: ${OV.sourceLinks(db, f.overview_source_ids)}. Poster not shown: no licensed artwork on file.</p>`) +
+        </dl><p class="note">Overview sources: ${OV.sourceLinks(db, f.overview_source_ids)}. ${f.image ? '' : 'No image shown: no licensed artwork on file yet.'}</p>`) +
       sec('timeline', 'Timeline', tl.length ? `<ol class="timeline">${tl.map((t) => {
         const future = t.date > today, cls = t.status === 'superseded' ? 'superseded' : (future ? 'future' : '');
         return `<li class="${cls}"><span class="t-date">${esc(fmtDate(t.date))}${future ? ' · scheduled' : ''}</span><span class="t-stage">${esc(db.taxonomy.timeline_stages[t.stage] || t.stage)}</span><p>${esc(t.text)}</p><span class="note">${OV.vlabel(db, t.status)} ${OV.sourceLinks(db, t.src)}</span></li>`;
@@ -206,8 +206,8 @@
     const disc = db.entityDisc[p.person_id] || [];
     const a = OV.personActivity(db, p.person_id, '30d');
     const toc = [['profile', 'Profile'], ['filmography', 'Filmography'], ['updates', 'Recent updates'], ['activity', 'Activity'], ['legal', 'Legal matters'], ['sources', 'Sources']];
-    main.innerHTML = profileShell(head(esc(p.professions.join(' · ')), esc(p.name), `${credits.length} film${credits.length === 1 ? '' : 's'} on record · ${direct.length} direct update${direct.length === 1 ? '' : 's'} · 30-day activity score ${a.score.toFixed(1)}`), toc,
-      sec('profile', 'Profile', `<dl class="facts" style="margin:0"><div><dt class="mono note">Professions</dt><dd>${esc(p.professions.join(', '))}</dd></div><div><dt class="mono note">Photograph</dt><dd><span class="note">None on file. Only legitimately licensed photographs are used.</span></dd></div></dl>
+    main.innerHTML = profileShell(head(esc(p.professions.join(' · ')), esc(p.name), `${credits.length} film${credits.length === 1 ? '' : 's'} on record · ${direct.length} direct update${direct.length === 1 ? '' : 's'} · 30-day activity score ${a.score.toFixed(1)}`, OV.imageFigure(db, p.image, 'portrait', true)), toc,
+      sec('profile', 'Profile', `<dl class="facts" style="margin:0"><div><dt class="mono note">Professions</dt><dd>${esc(p.professions.join(', '))}</dd></div><div><dt class="mono note">Photograph</dt><dd>${p.image ? OV.credit(db, p.image, true) : '<span class="note">None on file yet. Only licensed photographs are used.</span>'}</dd></div></dl>
         <p style="margin-top:20px">${p.biography ? esc(p.biography) : '<span class="note">Biography not yet written. We publish biographies only from sourced material.</span>'}</p><p class="note">Milestones and awards: none recorded yet.</p>`) +
       sec('filmography', 'Filmography', credits.length ? `<div class="table-box"><table><thead><tr><th scope="col">Release</th><th scope="col">Film</th><th scope="col">Role</th><th scope="col">Industry</th><th scope="col">Status</th></tr></thead><tbody>${credits.map((c) => `<tr><td class="num">${esc(OV.releaseText(c.f).date)}</td><td><a href="${OV.filmHref(c.film_id)}">${esc(c.f.title)}</a></td><td>${esc([...new Set(c.roles)].join(', '))}</td><td>${esc(db.taxonomy.industries[c.f.industry])}</td><td>${esc(OV.releaseText(c.f).status)}</td></tr>`).join('')}</tbody></table></div><p class="note">This filmography lists only films in the 1value records, not a complete career.</p>` : '<div class="empty">No credits recorded.</div>') +
       sec('updates', 'Recent updates', `<h3 class="mono note" style="margin:0 0 10px">Naming ${esc(p.name)}</h3>${direct.length ? `<ul class="updates">${direct.map((u) => OV.updateItem(db, u, { hidePeople: true })).join('')}</ul>` : '<div class="empty">No updates name this person directly.</div>'}

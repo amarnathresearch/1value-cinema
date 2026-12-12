@@ -156,5 +156,19 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .loading{color:var(--dim);padding:24px 0}
 
+/* licensed images */
+.media{margin:0;display:flex;flex-direction:column;gap:6px}
+.media img{display:block;width:100%;background:#0C0F13;border-radius:2px}
+.media figcaption{font-size:11px;color:var(--dim);line-height:1.4}
+.media figcaption a{color:var(--dim);border-bottom:1px solid var(--line-3)}
+.poster-img img{aspect-ratio:2/1;object-fit:contain}
+.hero-img img{max-height:420px;object-fit:contain}
+.portrait img{aspect-ratio:4/5;object-fit:cover;object-position:top}
+.avatar{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;border-radius:50%;object-fit:cover;object-position:top;background:var(--line-2);color:var(--muted);font-family:'Newsreader',Georgia,serif}
+.person-row{display:flex;align-items:center;gap:14px}
+.head-media{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between}
+.head-media > div:first-child{flex:999 1 480px;min-width:0}
+.head-media > figure{flex:0 1 280px;min-width:200px}
+
 /* phones (kept last so it wins) */
-@media(max-width:640px){.wrap{padding:0 20px}.navlinks{gap:14px 18px;font-size:14px}.nav-cta{display:none!important}}
+@media(max-width:640px){.wrap{padding:0 20px}.navlinks{gap:14px 18px;font-size:14px}.nav-cta{display:none!important}.head-media > figure{flex:0 1 200px;max-width:200px}}

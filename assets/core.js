@@ -181,7 +181,7 @@
     const latest = ups[0];
     const rel = releaseText(f);
     return `<a class="card" href="${filmHref(f.film_id)}">
-      ${compact ? '' : '<div class="poster" aria-hidden="true"><span class="mono" style="font-size:10px">Poster not licensed</span></div>'}
+      ${compact ? '' : (f.image ? imageFigure(db, f.image, 'poster-img', false) : '<div class="poster" aria-hidden="true"><span class="mono" style="font-size:10px">No licensed image yet</span></div>')}
       <div class="sub mono" style="font-size:11px">${esc(db.taxonomy.industries[f.industry])} · ${esc(f.language)}</div>
       <h3>${esc(f.title)}</h3>
       <div class="sub">Dir. ${esc(directorNames(db, f).join(', ') || 'not recorded')} · ${esc(castNames(db, f).join(', ') || 'Cast not recorded')}</div>
@@ -190,6 +190,26 @@
       ${extra || ''}
       <div class="foot"><span>Last updated</span><span>${esc(fmtDate(db.lastUpdated[f.film_id]))}</span></div>
     </a>`;
+  }
+
+
+  /* ---------- licensed images ---------- */
+  function licenceName(db, key) { return (db.taxonomy.image_licenses || {})[key] || key; }
+  function credit(db, img, linked) {
+    const lic = licenceName(db, img.license);
+    const src = linked && img.source_url ? `<a href="${esc(img.source_url)}" target="_blank" rel="noopener noreferrer">source</a>` : '';
+    return `${esc(img.credit)} · ${esc(lic)}${src ? ' · ' + src : ''}`;
+  }
+  function imageFigure(db, img, cls, linked) {
+    if (!img) return '';
+    return `<figure class="media ${cls || ''}"><img src="${esc(img.file)}" alt="${esc(img.alt)}" loading="lazy" decoding="async"><figcaption>${credit(db, img, linked)}</figcaption></figure>`;
+  }
+  function initials(name) { return name.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); }
+  function avatar(db, p, size) {
+    size = size || 56;
+    return p.image
+      ? `<img class="avatar" src="${esc(p.image.file)}" alt="${esc(p.image.alt)}" width="${size}" height="${size}" loading="lazy" style="width:${size}px;height:${size}px">`
+      : `<span class="avatar avatar-empty" aria-hidden="true" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.6)}px">${esc(initials(p.name))}</span>`;
   }
 
   /* ---------- chart: distinct events vs source articles ---------- */
@@ -256,5 +276,5 @@
   const money = (r) => `${r.currency === 'INR' ? '₹' : r.currency + ' '}${r.amount.toLocaleString('en-IN', { minimumFractionDigits: r.amount % 1 ? 2 : 0, maximumFractionDigits: 2 })} ${r.unit || ''}`.trim();
   global.OV = { money, loadAll, esc, fmtDate, byDateDesc, byDateAsc, todayISO, daysBetween, WINDOWS, filmActivity, personActivity,
     independentOrigins, vlabel, sourceLinks, filmLinks, personLinks, updateItem, filmCard, directorNames, castNames, releaseText,
-    activityChart, chrome, filmHref, personHref, fail };
+    activityChart, chrome, filmHref, personHref, fail, imageFigure, avatar, credit };
 })(window);

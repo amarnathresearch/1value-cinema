@@ -40,6 +40,10 @@ Records are connected by id and never duplicated. One update can link many films
 - Box-office figures carry their type and scope. Profit is never calculated as gross minus a reported budget.
 - Similarity is never presented as proof of copying; interim orders and allegations are never presented as findings.
 
+## Images
+
+Film and person records take an optional `image` (local file, alt text, credit, licence, source URL). Only licensed images are accepted, and `validate.py` enforces it. See [`images/README.md`](images/README.md).
+
 ## Editorial workflow
 
 ```bash
