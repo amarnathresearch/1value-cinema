@@ -10,6 +10,7 @@ entity matching and duplicate detection; an editor decides.
           [--headline ...] [--summary ...] [--event-date YYYY-MM-DD]
                               move an approved item into updates.json + sources.json
   reject  <queue_id> --reason "..."
+  add-ratings <session.json>  import an analyst's rating session exported from rate.html
 
 candidates.json is a list of objects:
   {"url", "publisher", "article_title", "publication_date", "text",
@@ -135,6 +136,21 @@ def reject(args):
             q["status"], q["rejected_reason"] = "rejected", args.reason
     save("review_queue", queue); print("rejected")
 
+def add_ratings(path):
+    sess = json.loads(Path(path).read_text(encoding="utf-8"))
+    tax, films, ratings, corr = load("taxonomy"), load("films"), load("ratings", []), load("corrections")
+    if sess["film_id"] not in {f["film_id"] for f in films}: sys.exit("unknown film")
+    if any(r["session_id"] == sess["session_id"] for r in ratings): sys.exit("this session is already imported")
+    for sc in sess["scores"]:
+        if sc["dimension"] not in tax["rating_dimensions"]: sys.exit(f"unknown dimension {sc['dimension']}")
+        if not isinstance(sc["score"], int) or not 0 <= sc["score"] <= 5: sys.exit(f"bad score for {sc['dimension']}")
+        if not sc.get("evidence"): sys.exit(f"{sc['dimension']} has no evidence")
+    ratings.append(sess)
+    corr.append({"correction_id": f"c{len(corr)+1:03d}", "date": TODAY, "entity_type": "rating", "entity_id": sess["session_id"],
+                 "kind": "published", "description": f"Rating session by {sess['rater']} for {sess['film_id']} ({len(sess['scores'])} dimensions)."})
+    save("ratings", ratings); save("corrections", corr)
+    print(f"imported {sess['session_id']}. Run tools/validate.py, then commit.")
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -143,6 +159,7 @@ if __name__ == "__main__":
     p = sub.add_parser("publish"); p.add_argument("queue_id"); p.add_argument("--label", required=True)
     p.add_argument("--category", required=True); p.add_argument("--headline"); p.add_argument("--summary"); p.add_argument("--event-date")
     r = sub.add_parser("reject"); r.add_argument("queue_id"); r.add_argument("--reason", required=True)
+    ar = sub.add_parser("add-ratings"); ar.add_argument("path")
     args = ap.parse_args()
     {"intake": lambda: intake(args.path), "queue": show_queue,
-     "publish": lambda: publish(args), "reject": lambda: reject(args)}[args.cmd]()
+     "publish": lambda: publish(args), "reject": lambda: reject(args), "add-ratings": lambda: add_ratings(args.path)}[args.cmd]()

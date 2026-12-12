@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11151b">
+<meta name="description" content="Compare two lawfully obtained recordings: waveform, spectrogram, pitch, tempo and rhythm, with human annotations. Files never leave your device.">
+<title>Music comparison lab | 1value Cinema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="music-lab">
+<header id="site-header" class="site-header"></header>
+<main id="main">
+<header class="page-head"><div class="wrap"><p class="eyebrow mono">Music originality</p><h1 class="serif">Music comparison lab</h1>
+<p class="lede">Compare two lawfully obtained recordings segment by segment. Your files are analysed in this browser and never uploaded. The lab reports separate measurements and your annotations; it never produces a copying percentage.</p></div></header>
+<div class="wrap" style="padding-top:32px">
+<div class="caveat">Use only recordings you are entitled to use (purchased, licensed, or supplied by the rights holder). A shared raga, scale, taal, tempo or genre is not evidence of copying. Findings need human review before publication.</div>
+<div class="toolbar"><label for="film" class="mono note">Film under investigation</label><div class="field" style="flex:0 1 320px"><select id="film"><option value="">Loading films…</option></select></div></div>
+<div class="panel-grid">
+<section class="spanel"><header><h3>Recording A</h3><span class="kind kind-observed">Your file</span></header>
+<label class="mono note" for="fileA">Audio file (WAV, MP3, OGG)</label><div class="field" style="margin:6px 0 10px"><input id="fileA" type="file" accept="audio/*"></div>
+<label class="mono note" for="srcA">Lawful source of this recording</label><div class="field" style="margin:6px 0 10px"><input id="srcA" type="text" placeholder="e.g. Purchased on [store], licensed from [label]"></div>
+<p class="nd" id="stA" role="status">No file loaded.</p>
+<div class="toolbar"><label class="sr" for="startA">Segment start (seconds)</label><div class="field" style="flex:1 1 90px"><input id="startA" type="number" step="0.1" min="0" value="0" aria-label="Start, seconds"></div>
+<label class="sr" for="endA">Segment end (seconds)</label><div class="field" style="flex:1 1 90px"><input id="endA" type="number" step="0.1" min="0" value="30" aria-label="End, seconds"></div>
+<button class="btn" type="button" id="goA">Analyse segment</button><button class="btn" type="button" id="playA">Play</button></div>
+<p class="mono note" style="margin:8px 0 4px">Waveform</p><canvas id="waveA" width="600" height="80" style="width:100%;height:80px;border-radius:2px"></canvas>
+<p class="mono note" style="margin:8px 0 4px">Spectrogram 0–5 kHz · green dots: detected pitch</p><canvas id="specA" width="600" height="160" style="width:100%;height:160px;border-radius:2px"></canvas>
+<div id="mA" style="margin-top:10px"></div></section>
+<section class="spanel"><header><h3>Recording B</h3><span class="kind kind-observed">Your file</span></header>
+<label class="mono note" for="fileB">Audio file (WAV, MP3, OGG)</label><div class="field" style="margin:6px 0 10px"><input id="fileB" type="file" accept="audio/*"></div>
+<label class="mono note" for="srcB">Lawful source of this recording</label><div class="field" style="margin:6px 0 10px"><input id="srcB" type="text" placeholder="e.g. Purchased on [store], licensed from [label]"></div>
+<p class="nd" id="stB" role="status">No file loaded.</p>
+<div class="toolbar"><label class="sr" for="startB">Segment start (seconds)</label><div class="field" style="flex:1 1 90px"><input id="startB" type="number" step="0.1" min="0" value="0" aria-label="Start, seconds"></div>
+<label class="sr" for="endB">Segment end (seconds)</label><div class="field" style="flex:1 1 90px"><input id="endB" type="number" step="0.1" min="0" value="30" aria-label="End, seconds"></div>
+<button class="btn" type="button" id="goB">Analyse segment</button><button class="btn" type="button" id="playB">Play</button></div>
+<p class="mono note" style="margin:8px 0 4px">Waveform</p><canvas id="waveB" width="600" height="80" style="width:100%;height:80px;border-radius:2px"></canvas>
+<p class="mono note" style="margin:8px 0 4px">Spectrogram 0–5 kHz · green dots: detected pitch</p><canvas id="specB" width="600" height="160" style="width:100%;height:160px;border-radius:2px"></canvas>
+<div id="mB" style="margin-top:10px"></div></section>
+</div>
+<section class="spanel"><header><h3>Measurements</h3><span class="kind kind-analytical">Analytical</span></header><div id="cmp"></div></section>
+<section class="spanel"><header><h3>Human annotations</h3><span class="kind kind-observed">Analyst</span></header>
+<form id="noteForm" class="toolbar" style="align-items:flex-end">
+<div><label class="mono note" for="nTrack">Recording</label><div class="field"><select id="nTrack"><option>A</option><option>B</option><option>A and B</option></select></div></div>
+<div><label class="mono note" for="nStart">From (s)</label><div class="field" style="width:100px"><input id="nStart" type="number" step="0.1" min="0"></div></div>
+<div><label class="mono note" for="nEnd">To (s)</label><div class="field" style="width:100px"><input id="nEnd" type="number" step="0.1" min="0"></div></div>
+<div style="flex:1 1 200px"><label class="mono note" for="nDim">Dimension</label><div class="field"><select id="nDim"></select></div></div>
+<div style="flex:1 1 160px"><label class="mono note" for="nWho">Analyst</label><div class="field"><input id="nWho" type="text" placeholder="Your name"></div></div>
+<div style="flex:1 1 100%"><label class="mono note" for="nText">Observation</label><div class="field"><input id="nText" type="text" placeholder="e.g. Opening four-note phrase in A matches B at 0:42, transposed up a tone; rhythm differs"></div></div>
+<button class="btn primary" type="submit">Add annotation</button></form>
+<div id="notes"></div>
+<div class="toolbar" style="margin-top:16px"><button class="btn" type="button" id="export">Export draft record (JSON)</button><span class="nd">Includes file names and SHA-256 fingerprints, not the audio.</span></div>
+</section>
+</div></main>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="assets/core.js"></script>
+<script src="assets/musiclab.js"></script>
+</body>
+</html>

@@ -1,164 +1,425 @@
 {
- "verification_labels": {
-  "official": {
-   "label": "Officially confirmed",
-   "description": "Announced by the production house, distributor, festival or the person concerned, on the record. Official is not the same as audited."
+  "verification_labels": {
+    "official": {
+      "label": "Officially confirmed",
+      "description": "Announced by the production house, distributor, festival or the person concerned, on the record. Official is not the same as audited."
+    },
+    "court": {
+      "label": "Court or government record",
+      "description": "Taken directly from a court order, filing or government record."
+    },
+    "reported": {
+      "label": "Independently reported",
+      "description": "Reported by an established publication with its own reporting, but not confirmed on the record by the parties."
+    },
+    "estimate": {
+      "label": "Industry estimate",
+      "description": "A figure from a box-office tracker or trade analyst. Methods differ and figures are not audited."
+    },
+    "unverified": {
+      "label": "Unverified report",
+      "description": "A claim attributed to unnamed sources, buzz or a single analyst, with no corroboration yet."
+    },
+    "disputed": {
+      "label": "Disputed",
+      "description": "Credible sources disagree. Both claims are shown; see the discrepancy record."
+    },
+    "corrected": {
+      "label": "Corrected",
+      "description": "We changed this record after publication. The correction log says what changed and why."
+    },
+    "superseded": {
+      "label": "Superseded",
+      "description": "Replaced by a later development (for example, a new release date). Kept for the record, not deleted."
+    }
   },
-  "court": {
-   "label": "Court or government record",
-   "description": "Taken directly from a court order, filing or government record."
+  "categories": {
+    "announcement": "Film announcements",
+    "casting": "Casting",
+    "production": "Direction and production",
+    "shooting": "Shooting schedules",
+    "music-rights": "Music and audio rights",
+    "distribution": "Distribution rights",
+    "promotion": "Trailers and promotional releases",
+    "release-date": "Release-date announcements",
+    "box-office": "Box-office developments",
+    "ott-satellite": "OTT and satellite rights",
+    "legal": "Legal disputes",
+    "awards-industry": "Awards and industry developments"
   },
-  "reported": {
-   "label": "Independently reported",
-   "description": "Reported by an established publication with its own reporting, but not confirmed on the record by the parties."
+  "industry_developments_categories": [
+    "legal",
+    "awards-industry",
+    "distribution",
+    "ott-satellite",
+    "music-rights"
+  ],
+  "industries": {
+    "tamil": "Tamil cinema",
+    "telugu": "Telugu cinema",
+    "malayalam": "Malayalam cinema",
+    "kannada": "Kannada cinema",
+    "hindi": "Hindi cinema",
+    "other-indian": "Other Indian cinema",
+    "international": "International cinema"
   },
-  "estimate": {
-   "label": "Industry estimate",
-   "description": "A figure from a box-office tracker or trade analyst. Methods differ and figures are not audited."
+  "timeline_stages": {
+    "announcement": "Initial announcement",
+    "story": "Story and script development",
+    "casting": "Director and cast announcements",
+    "pre-production": "Pre-production",
+    "financing": "Financing and production arrangements",
+    "filming": "Principal photography",
+    "wrap": "Shooting completion",
+    "reshoots": "Reshoots and production changes",
+    "post-production": "Music and post-production",
+    "promotion": "Trailer and promotional campaigns",
+    "release": "Release",
+    "box-office": "Box-office developments",
+    "rights": "OTT, satellite and other rights",
+    "dispute": "Subsequent developments and disputes"
   },
-  "unverified": {
-   "label": "Unverified report",
-   "description": "A claim attributed to unnamed sources, buzz or a single analyst, with no corroboration yet."
+  "category_to_stage": {
+    "announcement": "announcement",
+    "casting": "casting",
+    "production": "post-production",
+    "shooting": "filming",
+    "music-rights": "rights",
+    "distribution": "rights",
+    "promotion": "promotion",
+    "release-date": "release",
+    "box-office": "box-office",
+    "ott-satellite": "rights",
+    "legal": "dispute",
+    "awards-industry": "dispute"
   },
-  "disputed": {
-   "label": "Disputed",
-   "description": "Credible sources disagree. Both claims are shown; see the discrepancy record."
+  "confidence_levels": {
+    "official": "Official (declared by the producer or distributor, not audited)",
+    "reported": "Reported",
+    "estimated": "Estimated (tracker or analyst)",
+    "unverified": "Unverified"
   },
-  "corrected": {
-   "label": "Corrected",
-   "description": "We changed this record after publication. The correction log says what changed and why."
+  "figure_types": {
+    "gross": "Gross collection",
+    "net": "Net collection",
+    "budget": "Budget",
+    "rights-value": "Rights value",
+    "fee": "Fee",
+    "distributor-share": "Distributor share"
   },
-  "superseded": {
-   "label": "Superseded",
-   "description": "Replaced by a later development (for example, a new release date). Kept for the record, not deleted."
+  "originality_relations": {
+    "licensed-adaptation": "Licensed adaptation",
+    "credited-inspiration": "Credited inspiration",
+    "traditional-source": "Traditional or public-domain source",
+    "biographical-source": "Based on a real person's life",
+    "common-trope": "Common trope",
+    "unexplained-similarity": "Unexplained similarity (under review)",
+    "alleged-unlicensed-use": "Alleged unlicensed use"
+  },
+  "legal_stages": {
+    "allegation": "Allegation (public statement)",
+    "complaint": "Complaint or FIR filed",
+    "civil-suit-filed": "Civil suit filed",
+    "charges": "Charges framed",
+    "court-proceeding": "Court proceedings under way",
+    "interim-order": "Interim order (not a final finding)",
+    "final-judgment": "Final judgment",
+    "acquittal": "Acquittal",
+    "settled": "Settled"
+  },
+  "image_licenses": {
+    "CC0": "Public domain dedication (CC0)",
+    "CC BY 4.0": "Creative Commons Attribution 4.0",
+    "CC BY-SA 4.0": "Creative Commons Attribution-ShareAlike 4.0",
+    "CC BY 3.0": "Creative Commons Attribution 3.0",
+    "CC BY-SA 3.0": "Creative Commons Attribution-ShareAlike 3.0",
+    "CC BY 2.0": "Creative Commons Attribution 2.0",
+    "CC BY-SA 2.0": "Creative Commons Attribution-ShareAlike 2.0",
+    "press-kit": "Official press kit, media use permitted",
+    "permission": "Written permission from the rights holder",
+    "own-work": "Taken or made by 1value"
+  },
+  "image_licenses_needing_note": [
+    "press-kit",
+    "permission"
+  ],
+  "metric_keys": {
+    "budget": "Reported production budget",
+    "india-net-day1": "Opening day, India net",
+    "india-net-to-date": "India net to date",
+    "worldwide-gross-to-date": "Worldwide gross to date",
+    "worldwide-gross-day1": "Opening day, worldwide gross",
+    "worldwide-gross-milestone": "Worldwide gross milestone"
+  },
+  "character_kinds": {
+    "fictional": "Fictional character",
+    "mythological": "Mythological or traditional figure",
+    "real-person": "Real person portrayed"
+  },
+  "award_kinds": {
+    "festival-selection": "Festival selection",
+    "nomination": "Nomination",
+    "win": "Award won"
+  },
+  "rating_scale": {
+    "min": 0,
+    "max": 5,
+    "note": "Scores rate prominence or intensity, not quality or approval. 0 = absent, 5 = dominant."
+  },
+  "rating_groups": {
+    "emotional": "Emotional profile",
+    "psychology": "Psychology and behaviour",
+    "reasoning": "Persuasion and reasoning",
+    "ideas": "Ideas and representation",
+    "intensity": "Content intensity"
+  },
+  "rating_dimensions": {
+    "emotion-joy": {
+      "group": "emotional",
+      "label": "Joy and humour",
+      "question": "How much of the film's emotional weight comes from joy, warmth or humour?",
+      "anchors": {
+        "0": "Absent",
+        "3": "Recurring, shares the film with other tones",
+        "5": "Dominant tone"
+      },
+      "radar": true
+    },
+    "emotion-sadness": {
+      "group": "emotional",
+      "label": "Sadness and grief",
+      "question": "How prominent are sadness, loss and grief?",
+      "anchors": {
+        "0": "Absent",
+        "3": "Several significant scenes",
+        "5": "Dominant tone"
+      },
+      "radar": true
+    },
+    "emotion-fear": {
+      "group": "emotional",
+      "label": "Fear and dread",
+      "question": "How prominent are fear, dread or horror?",
+      "anchors": {
+        "0": "Absent",
+        "3": "Several significant scenes",
+        "5": "Dominant tone"
+      },
+      "radar": true
+    },
+    "emotion-anger": {
+      "group": "emotional",
+      "label": "Anger and outrage",
+      "question": "How prominent are anger, revenge or outrage?",
+      "anchors": {
+        "0": "Absent",
+        "3": "Several significant scenes",
+        "5": "Dominant tone"
+      },
+      "radar": true
+    },
+    "emotion-hope": {
+      "group": "emotional",
+      "label": "Hope and uplift",
+      "question": "How prominent are hope, triumph or uplift?",
+      "anchors": {
+        "0": "Absent",
+        "3": "Several significant scenes",
+        "5": "Dominant tone"
+      },
+      "radar": true
+    },
+    "emotion-tension": {
+      "group": "emotional",
+      "label": "Tension and suspense",
+      "question": "How sustained is tension or suspense?",
+      "anchors": {
+        "0": "Absent",
+        "3": "Present in key sequences",
+        "5": "Sustained throughout"
+      },
+      "radar": true
+    },
+    "emotional-intensity": {
+      "group": "emotional",
+      "label": "Overall emotional intensity",
+      "question": "How intense is the film's emotional register overall?",
+      "anchors": {
+        "0": "Restrained, understated",
+        "3": "Moderate, with peaks",
+        "5": "Heightened throughout"
+      },
+      "radar": false
+    },
+    "emotional-framing": {
+      "group": "emotional",
+      "label": "Emotional framing",
+      "question": "How strongly do music, editing and performance steer the audience toward a feeling?",
+      "anchors": {
+        "0": "Observational, little steering",
+        "3": "Noticeable cues at key moments",
+        "5": "Insistent cues throughout"
+      },
+      "radar": false
+    },
+    "character-motivation": {
+      "group": "psychology",
+      "label": "Clarity of character motivation",
+      "question": "How clearly does the film establish why its main characters act as they do?",
+      "anchors": {
+        "0": "Unexplained",
+        "3": "Mostly clear",
+        "5": "Fully established and consistent"
+      },
+      "radar": false
+    },
+    "moral-complexity": {
+      "group": "psychology",
+      "label": "Moral complexity",
+      "question": "How much does the film engage with moral dilemmas rather than clear good and evil?",
+      "anchors": {
+        "0": "Clear-cut good versus evil",
+        "3": "Some genuine dilemmas",
+        "5": "Sustained, unresolved dilemmas"
+      },
+      "radar": false
+    },
+    "decision-plausibility": {
+      "group": "psychology",
+      "label": "Plausibility of key decisions",
+      "question": "Within the story's own logic, how plausible are the characters' key decisions?",
+      "anchors": {
+        "0": "Frequently implausible",
+        "3": "Mostly plausible",
+        "5": "Consistently plausible"
+      },
+      "radar": false
+    },
+    "persuasion-techniques": {
+      "group": "reasoning",
+      "label": "Persuasion techniques",
+      "question": "How prominently does the film use techniques to persuade the audience of a view (repetition, appeals to authority, us-versus-them framing)?",
+      "anchors": {
+        "0": "Absent",
+        "3": "Present in several scenes",
+        "5": "Central to the film"
+      },
+      "radar": false
+    },
+    "logical-fallacies": {
+      "group": "reasoning",
+      "label": "Fallacies presented as sound",
+      "question": "How often are fallacious arguments presented as sound without the film signalling it?",
+      "anchors": {
+        "0": "Never",
+        "3": "Occasionally",
+        "5": "Frequently"
+      },
+      "radar": false
+    },
+    "narrative-contradictions": {
+      "group": "reasoning",
+      "label": "Contradictions in the narrative's argument",
+      "question": "How often does the film's argument contradict itself?",
+      "anchors": {
+        "0": "None noticed",
+        "3": "Some",
+        "5": "Pervasive"
+      },
+      "radar": false
+    },
+    "political-ideas": {
+      "group": "ideas",
+      "label": "Political ideas",
+      "question": "How central are political ideas, of any orientation?",
+      "anchors": {
+        "0": "Absent",
+        "3": "A significant thread",
+        "5": "Central subject"
+      },
+      "radar": false
+    },
+    "religious-philosophical": {
+      "group": "ideas",
+      "label": "Religious and philosophical themes",
+      "question": "How central are religious or philosophical themes?",
+      "anchors": {
+        "0": "Absent",
+        "3": "A significant thread",
+        "5": "Central subject"
+      },
+      "radar": false
+    },
+    "caste-class": {
+      "group": "ideas",
+      "label": "Caste and class",
+      "question": "How central are caste or class to the story?",
+      "anchors": {
+        "0": "Absent",
+        "3": "A significant thread",
+        "5": "Central subject"
+      },
+      "radar": false
+    },
+    "gender-agency": {
+      "group": "ideas",
+      "label": "Agency of women characters",
+      "question": "How much do women characters drive the story through their own choices?",
+      "anchors": {
+        "0": "No women with agency",
+        "3": "Some, in supporting roles",
+        "5": "Central to the story"
+      },
+      "radar": false
+    },
+    "stereotypes": {
+      "group": "ideas",
+      "label": "Reliance on stereotypes",
+      "question": "How much does characterisation rely on stereotypes of any group?",
+      "anchors": {
+        "0": "None noticed",
+        "3": "Some characters",
+        "5": "Pervasive"
+      },
+      "radar": false
+    },
+    "violence": {
+      "group": "intensity",
+      "label": "Violence",
+      "question": "How frequent and graphic is violence?",
+      "anchors": {
+        "0": "None",
+        "3": "Several scenes, moderately shown",
+        "5": "Frequent and graphic"
+      },
+      "radar": false
+    },
+    "language": {
+      "group": "intensity",
+      "label": "Strong language",
+      "question": "How frequent is strong language?",
+      "anchors": {
+        "0": "None",
+        "3": "Occasional",
+        "5": "Frequent"
+      },
+      "radar": false
+    },
+    "substance-use": {
+      "group": "intensity",
+      "label": "Substance use",
+      "question": "How prominently is alcohol, tobacco or drug use depicted?",
+      "anchors": {
+        "0": "None",
+        "3": "Several scenes",
+        "5": "Prominent throughout"
+      },
+      "radar": false
+    }
+  },
+  "rating_methods": {
+    "theatrical": "Full viewing in a cinema",
+    "streaming": "Full viewing on a licensed streaming or home release",
+    "screener": "Official screener supplied by the producer or distributor"
   }
- },
- "categories": {
-  "announcement": "Film announcements",
-  "casting": "Casting",
-  "production": "Direction and production",
-  "shooting": "Shooting schedules",
-  "music-rights": "Music and audio rights",
-  "distribution": "Distribution rights",
-  "promotion": "Trailers and promotional releases",
-  "release-date": "Release-date announcements",
-  "box-office": "Box-office developments",
-  "ott-satellite": "OTT and satellite rights",
-  "legal": "Legal disputes",
-  "awards-industry": "Awards and industry developments"
- },
- "industry_developments_categories": [
-  "legal",
-  "awards-industry",
-  "distribution",
-  "ott-satellite",
-  "music-rights"
- ],
- "industries": {
-  "tamil": "Tamil cinema",
-  "telugu": "Telugu cinema",
-  "malayalam": "Malayalam cinema",
-  "kannada": "Kannada cinema",
-  "hindi": "Hindi cinema",
-  "other-indian": "Other Indian cinema",
-  "international": "International cinema"
- },
- "timeline_stages": {
-  "announcement": "Initial announcement",
-  "story": "Story and script development",
-  "casting": "Director and cast announcements",
-  "pre-production": "Pre-production",
-  "financing": "Financing and production arrangements",
-  "filming": "Principal photography",
-  "wrap": "Shooting completion",
-  "reshoots": "Reshoots and production changes",
-  "post-production": "Music and post-production",
-  "promotion": "Trailer and promotional campaigns",
-  "release": "Release",
-  "box-office": "Box-office developments",
-  "rights": "OTT, satellite and other rights",
-  "dispute": "Subsequent developments and disputes"
- },
- "category_to_stage": {
-  "announcement": "announcement",
-  "casting": "casting",
-  "production": "post-production",
-  "shooting": "filming",
-  "music-rights": "rights",
-  "distribution": "rights",
-  "promotion": "promotion",
-  "release-date": "release",
-  "box-office": "box-office",
-  "ott-satellite": "rights",
-  "legal": "dispute",
-  "awards-industry": "dispute"
- },
- "confidence_levels": {
-  "official": "Official (declared by the producer or distributor, not audited)",
-  "reported": "Reported",
-  "estimated": "Estimated (tracker or analyst)",
-  "unverified": "Unverified"
- },
- "figure_types": {
-  "gross": "Gross collection",
-  "net": "Net collection",
-  "budget": "Budget",
-  "rights-value": "Rights value",
-  "fee": "Fee",
-  "distributor-share": "Distributor share"
- },
- "originality_relations": {
-  "licensed-adaptation": "Licensed adaptation",
-  "credited-inspiration": "Credited inspiration",
-  "traditional-source": "Traditional or public-domain source",
-  "biographical-source": "Based on a real person's life",
-  "common-trope": "Common trope",
-  "unexplained-similarity": "Unexplained similarity (under review)",
-  "alleged-unlicensed-use": "Alleged unlicensed use"
- },
- "legal_stages": {
-  "allegation": "Allegation (public statement)",
-  "complaint": "Complaint or FIR filed",
-  "civil-suit-filed": "Civil suit filed",
-  "charges": "Charges framed",
-  "court-proceeding": "Court proceedings under way",
-  "interim-order": "Interim order (not a final finding)",
-  "final-judgment": "Final judgment",
-  "acquittal": "Acquittal",
-  "settled": "Settled"
- },
- "image_licenses": {
-  "CC0": "Public domain dedication (CC0)",
-  "CC BY 4.0": "Creative Commons Attribution 4.0",
-  "CC BY-SA 4.0": "Creative Commons Attribution-ShareAlike 4.0",
-  "CC BY 3.0": "Creative Commons Attribution 3.0",
-  "CC BY-SA 3.0": "Creative Commons Attribution-ShareAlike 3.0",
-  "CC BY 2.0": "Creative Commons Attribution 2.0",
-  "CC BY-SA 2.0": "Creative Commons Attribution-ShareAlike 2.0",
-  "press-kit": "Official press kit, media use permitted",
-  "permission": "Written permission from the rights holder",
-  "own-work": "Taken or made by 1value"
- },
- "image_licenses_needing_note": [
-  "press-kit",
-  "permission"
- ],
- "metric_keys": {
-  "budget": "Reported production budget",
-  "india-net-day1": "Opening day, India net",
-  "india-net-to-date": "India net to date",
-  "worldwide-gross-to-date": "Worldwide gross to date",
-  "worldwide-gross-day1": "Opening day, worldwide gross",
-  "worldwide-gross-milestone": "Worldwide gross milestone"
- },
- "character_kinds": {
-  "fictional": "Fictional character",
-  "mythological": "Mythological or traditional figure",
-  "real-person": "Real person portrayed"
- },
- "award_kinds": {
-  "festival-selection": "Festival selection",
-  "nomination": "Nomination",
-  "win": "Award won"
- }
 }

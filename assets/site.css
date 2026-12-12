@@ -170,6 +170,9 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .head-media > div:first-child{flex:999 1 480px;min-width:0}
 .head-media > figure{flex:0 1 280px;min-width:200px}
 
+fieldset{min-width:0;margin:0 0 16px}
+.field select{width:100%;min-width:0;text-overflow:ellipsis}
+.toolbar > div{min-width:0}
 /* statistics dashboards */
 .kind{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:2px;white-space:nowrap}
 .kind-observed{color:#7FC8A9;border:1px solid #2F5A4A}.kind-reported{color:#8FB8E8;border:1px solid #2F4A6A}.kind-analytical{color:#D9A6E8;border:1px solid #5A3A6A}
@@ -215,5 +218,11 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .donut li i{width:10px;height:10px;border-radius:2px;flex:0 0 auto}
 .donut li span{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums}
 .hbar-l a{color:var(--text)}
+details.dims{margin:8px 0;border:1px dashed var(--line-2);border-radius:4px;padding:8px 12px}
+details.dims summary,details.dims-wide summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:32px;display:flex;align-items:center;gap:10px}
+details.dims[open] summary{margin-bottom:8px}
+.rbar{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
+.rbar i{width:12px;height:8px;border-radius:2px;background:var(--line-2)}
+.rbar i.on{background:var(--accent)}.rbar i.half{background:linear-gradient(90deg,var(--accent) 50%,var(--line-2) 50%)}
 /* phones (kept last so it wins) */
 @media(max-width:640px){.wrap{padding:0 20px}.navlinks{gap:14px 18px;font-size:14px}.nav-cta{display:none!important}.head-media > figure{flex:0 1 200px;max-width:200px}}

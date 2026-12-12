@@ -129,6 +129,7 @@ for d in disc:
 
 for o in orig:
     oid = o["record_id"]
+    check_date(oid, "recorded_on", o.get("recorded_on"), allow_null=True)
     if o["film_id"] not in film_ids: err(f"{oid}: unknown film")
     if o["relation"] not in tax["originality_relations"]: err(f"{oid}: unknown relation")
     if o["kind"] not in ("creative", "music"): err(f"{oid}: kind must be creative or music")
@@ -175,6 +176,28 @@ for a in awards:
     check_date(a["award_id"], "date", a.get("date"))
 for r in fin:
     if r.get("metric_key") not in tax.get("metric_keys", {}): err(f"{r['financial_record_id']}: metric_key must be one of {sorted(tax.get('metric_keys', {}))}")
+
+# Ratings: human analysts only, with evidence for every score
+ratings = load("ratings")
+unique(ratings, "session_id", "ratings")
+rdims = tax.get("rating_dimensions", {})
+for r in ratings:
+    sid = r["session_id"]
+    if r["film_id"] not in film_ids: err(f"{sid}: unknown film")
+    if not r.get("rater"): err(f"{sid}: rater is required")
+    if r.get("method") not in tax.get("rating_methods", {}): err(f"{sid}: method must be one of {sorted(tax.get('rating_methods', {}))}")
+    check_date(sid, "rated_on", r.get("rated_on"))
+    if not r.get("scores"): err(f"{sid}: no scores")
+    seen = set()
+    for sc in r.get("scores", []):
+        d = sc.get("dimension")
+        if d not in rdims: err(f"{sid}: unknown dimension {d}")
+        if d in seen: err(f"{sid}: dimension {d} rated twice")
+        seen.add(d)
+        if not isinstance(sc.get("score"), int) or not 0 <= sc["score"] <= 5: err(f"{sid}: {d} score must be a whole number 0-5")
+        if not sc.get("evidence"): err(f"{sid}: {d} needs at least one evidence entry (timestamp and note)")
+        for ev in sc.get("evidence", []):
+            if not ev.get("timestamp") or not ev.get("note"): err(f"{sid}: {d} evidence needs timestamp and note")
 
 # Images: only licensed, credited, local files
 ROOT = DATA.parent

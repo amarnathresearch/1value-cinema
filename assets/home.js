@@ -14,7 +14,7 @@
         <p class="eyebrow mono">Cinema at a glance</p>
         <div class="head-row"><h2 class="h2 serif">What the desk is tracking right now.</h2>
           <p>Every count comes straight from the published records. Each film profile has its own statistics dashboard. <a class="link-arrow" href="method.html#statistics">How we label statistics</a></p></div>
-        ${window.OVStats ? OVStats.glance(db) : ''}
+        ${window.OVStats ? OVStats.glance(db) + OVStats.platformActivity(db) : ''}
       </div></section>
       <section id="latest" class="section"><div class="wrap">
         <p class="eyebrow mono">Latest cinema updates</p>
@@ -151,6 +151,7 @@
       return OV.updateItem(db, u, { extra: c ? `<div class="caveat"><strong>Stage: ${esc(db.taxonomy.legal_stages[c.current_stage])}.</strong> ${esc(c.caveat)}</div>` : '' });
     }).join('') : '<li class="empty">No industry developments on record yet.</li>';
 
+    if (window.OVStats) OVStats.mountPlatform(db);
     wireSearch(db);
   }).catch((e) => { OV.fail(root, e); wireSearch(null); });
 

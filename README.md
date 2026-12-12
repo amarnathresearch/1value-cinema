@@ -14,6 +14,8 @@ Static site on GitHub Pages (custom domain in `CNAME`). No build step: pages loa
 | `people.html`, `person.html?id=` | People directory and profile: filmography (derived from credits), updates, activity chart, legal matters, sources |
 | `characters.html`, `character.html?id=` | Character directory and profile: films, portrayals, actors, relationships, sourced real-world inspiration |
 | `compare.html` | Benchmarks across films: developments, postponements, distributions, and reported figures compared only within one definition |
+| `rate.html` | Analyst tool: rate a film on 22 scales (emotional profile, psychology, reasoning, ideas, content intensity) with timestamped evidence; exports a session file |
+| `music-lab.html` | Music comparison lab: waveform, spectrogram, pitch, tempo and rhythm measurements plus annotations for two lawfully obtained recordings; runs in the browser, nothing uploaded |
 | `method.html` | Verification labels, activity score formula, financial and legal rules, editorial workflow, all discrepancies, correction log, open data links |
 
 ## Data model (`data/`)
@@ -26,6 +28,7 @@ Records are connected by id and never duplicated. One update can link many films
 | `people.json` | Person: name, professions, biography (only from sources), photo (only if licensed) |
 | `characters.json` | Characters (fictional, mythological, real person) with sourced portrayals, relationships and inspiration |
 | `awards.json` | Awards, nominations and festival selections |
+| `ratings.json` | Analyst rating sessions: film, rater, viewing method, 0–5 scores with timestamped evidence |
 | `companies.json` | Production companies |
 | `sources.json` | Source: publisher, title, URL, publication date and its precision, type, access date, and `derived_from` for copies of the same wire report or tracker |
 | `updates.json` | Update: headline, summary, separate `event_date` and `publication_date`, category, film and person ids, sources, verification label |
@@ -55,6 +58,7 @@ python3 tools/pipeline.py intake candidates.json   # match films/people, flag re
 python3 tools/pipeline.py queue                    # review what is waiting
 python3 tools/pipeline.py publish q0001 --label reported --category release-date --summary "..."
 python3 tools/pipeline.py reject q0002 --reason "duplicate press release"
+python3 tools/pipeline.py add-ratings r-eetha-2026-12-20-name.json   # import a session from rate.html
 python3 tools/validate.py                          # must pass before committing
 ```
 

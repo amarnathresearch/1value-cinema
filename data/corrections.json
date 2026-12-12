@@ -22,5 +22,13 @@
     "entity_id": "all",
     "kind": "addition",
     "description": "Added 16 characters with sourced portrayals, 7 supporting cast members of Ramayana: Part I, one festival selection (Padayaatra at IFFK), and comparable metric keys on financial records. Two new sources."
+  },
+  {
+    "correction_id": "c004",
+    "date": "2026-12-13",
+    "entity_type": "platform",
+    "entity_id": "all",
+    "kind": "addition",
+    "description": "Added rating scales (22 dimensions, 0-5, prominence not quality), the analyst rating tool and the music comparison lab. No ratings published yet: ratings come only from analysts who have watched the film."
   }
 ]

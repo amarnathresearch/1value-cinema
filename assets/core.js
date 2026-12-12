@@ -4,7 +4,7 @@
   'use strict';
 
   const FILES = ['taxonomy', 'films', 'people', 'companies', 'sources', 'updates', 'timeline_events',
-    'financial_records', 'discrepancies', 'originality', 'legal_cases', 'corrections', 'characters', 'awards'];
+    'financial_records', 'discrepancies', 'originality', 'legal_cases', 'corrections', 'characters', 'awards', 'ratings'];
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const byDateDesc = (k) => (a, b) => (b[k] || '').localeCompare(a[k] || '');
@@ -72,6 +72,7 @@
       if (pt.person_id) (db.personChars[pt.person_id] = db.personChars[pt.person_id] || []).push({ ch, pt });
     }));
     db.filmAwards = group(db.awards, 'film_id');
+    db.filmRatings = group(db.ratings, 'film_id');
     db.personAwards = {};
     db.awards.forEach((a) => a.person_ids.forEach((id) => (db.personAwards[id] = db.personAwards[id] || []).push(a)));
     // Collaboration network: people who share a film credit
@@ -286,7 +287,7 @@
     const f = document.getElementById('site-footer');
     if (f) f.innerHTML = `<div class="wrap"><div><p style="display:flex;align-items:baseline;gap:8px"><span class="serif" style="font-size:24px;font-weight:500">1value</span><span class="mono" style="color:var(--accent)">Cinema</span></p>
       <p class="note" style="margin-top:8px">Independent cinema intelligence and research. Evidence. Context. Accountability.</p></div>
-      <div class="navlinks" style="font-size:14px">${links.map(([href, t]) => `<a href="${href}">${t}</a>`).join('')}</div>
+      <div class="navlinks" style="font-size:14px">${links.concat([['rate.html', 'Rate a film'], ['music-lab.html', 'Music lab']]).map(([href, t]) => `<a href="${href}">${t}</a>`).join('')}</div>
       <p class="mono note" style="flex-basis:100%;font-size:11px">© ${new Date().getFullYear()} 1value Cinema · Records are corrected in public: <a href="method.html#corrections">correction log</a></p></div>`;
   }
 
