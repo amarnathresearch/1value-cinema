@@ -2,13 +2,16 @@
 
 Independent cinema intelligence and research platform: <https://cinema.1value.in>
 
+Light, simple design with five main sections (Updates, Films, People, Insights, About) and a menu on phones. Film and person pages are split into tabs.
+
 Static site on GitHub Pages (custom domain in `CNAME`). No build step: pages load linked JSON records from `data/` and render them in the browser.
 
 ## Pages
 
 | Page | What it shows |
 |---|---|
-| `index.html` | Hero, search, latest updates (industry filters, load more), recently updated films, trending films (7 days / 30 days / 1 year / all time), upcoming releases, trending people, industry developments, research pillars, investigation desk, lifecycle, standards |
+| `index.html` | Short homepage: headline and search, key numbers, latest updates with industry filters, upcoming releases, most active films, explore links, how we work |
+| `insights.html` | All platform statistics: at a glance, activity over time, industry, research and evidence, industry developments |
 | `updates.html` | Every update, filterable by industry, category, verification label and text, paginated |
 | `films.html`, `film.html?id=` | Film directory and profile: overview, timeline, updates, production, financial intelligence, creative and music originality, themes, legal, discrepancies, activity chart, sources |
 | `people.html`, `person.html?id=` | People directory and profile: filmography (derived from credits), updates, activity chart, legal matters, sources |

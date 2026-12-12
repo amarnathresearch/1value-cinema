@@ -5,11 +5,11 @@
   const page = document.body.dataset.page;
   const main = document.getElementById('main');
   const params = new URLSearchParams(location.search);
-  OV.chrome({ updates: 'updates.html', films: 'films.html', film: 'films.html', people: 'people.html', person: 'people.html', method: 'method.html', characters: 'characters.html', character: 'characters.html', compare: 'compare.html' }[page]);
+  OV.chrome({ updates: 'updates.html', films: 'films.html', film: 'films.html', people: 'people.html', person: 'people.html', method: 'method.html', characters: 'characters.html', character: 'characters.html', compare: 'compare.html', insights: 'insights.html' }[page]);
 
   OV.loadAll().then((db) => {
-    ({ updates: updatesPage, films: filmsPage, film: filmPage, people: peoplePage, person: personPage, method: methodPage, characters: charactersPage, character: characterPage, compare: comparePage }[page])(db);
-    if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+    ({ updates: updatesPage, films: filmsPage, film: filmPage, people: peoplePage, person: personPage, method: methodPage, characters: charactersPage, character: characterPage, compare: comparePage, insights: insightsPage }[page])(db);
+    if (location.hash && !document.querySelector('.tabs')) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
   }).catch((e) => OV.fail(main, e));
 
   const head = (eyebrow, title, lede, media) => `<header class="page-head"><div class="wrap head-media"><div><p class="eyebrow mono">${eyebrow}</p><h1 class="serif">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div>${media || ''}</div></header>`;
@@ -128,7 +128,39 @@
       </tbody></table></div>`;
   }
   const sec = (id, title, body) => `<section class="block" id="${id}"><h2>${title}</h2>${body}</section>`;
-  const profileShell = (headHtml, toc, body) => `${headHtml}<div class="wrap profile"><aside><nav aria-label="On this page"><ul class="toc">${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav></aside><div style="flex:999 1 560px;min-width:0">${body}</div></div>`;
+  const profileShell = (headHtml, toc, body) => `${headHtml}<div class="wrap profile"><div id="tabhost">${body}</div></div>`;
+  // Turn a long profile into tabs. groups: [tabId, label, [sectionIds]]
+  function tabify(groups) {
+    const host = document.getElementById('tabhost'); if (!host) return;
+    const bar = document.createElement('div'); bar.className = 'tabs'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Sections');
+    const panels = groups.map(([id, label, ids]) => {
+      const secs = ids.map((x) => document.getElementById(x)).filter(Boolean);
+      if (!secs.length) return null;
+      const panel = document.createElement('div'); panel.className = 'tabpanel'; panel.id = `tab-${id}`; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', `tabbtn-${id}`);
+      secs.forEach((x) => panel.appendChild(x));
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tab'; btn.id = `tabbtn-${id}`; btn.textContent = label; btn.setAttribute('role', 'tab'); btn.setAttribute('aria-controls', panel.id); btn.dataset.ids = ids.join(' ');
+      bar.appendChild(btn);
+      return { id, panel, btn, ids };
+    }).filter(Boolean);
+    host.innerHTML = ''; host.appendChild(bar); panels.forEach((t) => host.appendChild(t.panel));
+    function show(t, scrollTo) {
+      panels.forEach((x) => { const on = x === t; x.panel.hidden = !on; x.btn.setAttribute('aria-selected', on); x.btn.tabIndex = on ? 0 : -1; });
+      if (scrollTo) { const el = document.getElementById(scrollTo); if (el) el.scrollIntoView({ block: 'start' }); }
+    }
+    bar.addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (!b) return; const t = panels.find((x) => x.btn === b); show(t); history.replaceState(null, '', `#${t.id}`); });
+    bar.addEventListener('keydown', (e) => {
+      const i = panels.findIndex((x) => x.btn === document.activeElement); if (i < 0) return;
+      const j = e.key === 'ArrowRight' ? (i + 1) % panels.length : e.key === 'ArrowLeft' ? (i - 1 + panels.length) % panels.length : -1;
+      if (j >= 0) { show(panels[j]); panels[j].btn.focus(); e.preventDefault(); }
+    });
+    function fromHash() {
+      const h = location.hash.slice(1);
+      const t = panels.find((x) => x.id === h) || panels.find((x) => x.ids.includes(h));
+      show(t || panels[0], t && t.id !== h ? h : null);
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
   const notFound = (what, back) => { main.innerHTML = head('Not found', `No ${what} record with that id.`, `<a class="link-arrow" href="${back}">Back to the directory</a>`); };
 
   /* ---------------- film profile ---------------- */
@@ -165,7 +197,7 @@
     const fawards = db.filmAwards[f.film_id] || [];
     main.innerHTML = profileShell(
       head(`${esc(db.taxonomy.industries[f.industry])} · ${esc(f.language)}`, esc(f.title),
-        `${f.alternative_titles.length ? `Also: ${esc(f.alternative_titles.join(', '))}. ` : ''}${esc(rel.status)}: ${esc(rel.date)}. Last updated ${esc(fmtDate(db.lastUpdated[f.film_id]))}. 30-day activity score ${a.score.toFixed(1)}.`, OV.imageFigure(db, f.image, 'hero-img', true)), toc,
+        `${f.alternative_titles.length ? `Also: ${esc(f.alternative_titles.join(', '))}. ` : ''}${esc(rel.status)}: ${esc(rel.date)}. Last updated ${esc(fmtDate(db.lastUpdated[f.film_id]))}.`, OV.imageFigure(db, f.image, 'hero-img', true)), toc,
       sec('overview', 'Overview', `<dl class="facts" style="margin:0">
           ${fact('Original title', esc(f.title))}${fact('Alternative titles', esc(f.alternative_titles.join(', ')))}
           ${fact('Language', esc(f.language))}${fact('Release languages', esc((f.release_languages || []).join(', ')))}
@@ -199,6 +231,8 @@
       sec('activity', 'Activity', chartBlock(db, 'fchart', ups)) +
       sec('sources', 'Sources', sourcesBlock(db, allSources)));
     if (window.OVStats) OVStats.mountFilm(db, f);
+    tabify([['overview', 'Overview', ['overview', 'characters', 'awards']], ['statistics', 'Statistics', ['statistics']], ['timeline', 'Timeline', ['timeline', 'updates', 'activity']],
+      ['money', 'Money', ['finance', 'production']], ['research', 'Research', ['creative', 'music', 'themes', 'legal', 'discrepancies']], ['sources', 'Sources', ['sources']]]);
   }
 
   /* ---------------- person profile ---------------- */
@@ -213,7 +247,7 @@
     const disc = db.entityDisc[p.person_id] || [];
     const a = OV.personActivity(db, p.person_id, '30d');
     const toc = [['profile', 'Profile'], ['career', 'Career statistics'], ['filmography', 'Filmography'], ['updates', 'Recent updates'], ['activity', 'Activity'], ['legal', 'Legal matters'], ['sources', 'Sources']];
-    main.innerHTML = profileShell(head(esc(p.professions.join(' · ')), esc(p.name), `${credits.length} film${credits.length === 1 ? '' : 's'} on record · ${direct.length} direct update${direct.length === 1 ? '' : 's'} · 30-day activity score ${a.score.toFixed(1)}`, OV.imageFigure(db, p.image, 'portrait', true)), toc,
+    main.innerHTML = profileShell(head(esc(p.professions.join(' · ')), esc(p.name), `${credits.length} film${credits.length === 1 ? '' : 's'} on record · ${direct.length} update${direct.length === 1 ? '' : 's'} naming them`, OV.imageFigure(db, p.image, 'portrait', true)), toc,
       sec('profile', 'Profile', `<dl class="facts" style="margin:0"><div><dt class="mono note">Professions</dt><dd>${esc(p.professions.join(', '))}</dd></div><div><dt class="mono note">Photograph</dt><dd>${p.image ? OV.credit(db, p.image, true) : '<span class="note">None on file yet. Only licensed photographs are used.</span>'}</dd></div></dl>
         <p style="margin-top:20px">${p.biography ? esc(p.biography) : '<span class="note">Biography not yet written. We publish biographies only from sourced material.</span>'}</p>`) +
       sec('career', 'Career statistics', window.OVStats ? OVStats.personDashboard(db, p) : '') +
@@ -223,6 +257,7 @@
       sec('activity', 'Activity', chartBlock(db, 'pchart', direct.concat(viaFilms))) +
       sec('legal', 'Legal matters', `<p class="note">Allegations, complaints, charges, proceedings, findings and acquittals are kept distinct. An allegation or pending case never implies guilt.</p>${legalBlock(db, cases)}${disc.length ? discBlock(db, disc) : ''}`) +
       sec('sources', 'Sources', sourcesBlock(db, p.source_ids.concat(direct.flatMap((u) => u.source_ids)))));
+    tabify([['overview', 'Overview', ['profile', 'filmography']], ['career', 'Career', ['career', 'activity']], ['updates', 'Updates', ['updates']], ['legal', 'Legal', ['legal']], ['sources', 'Sources', ['sources']]]);
   }
 
   /* ---------------- characters ---------------- */
@@ -259,6 +294,23 @@
       sec('inspiration', 'Real-world inspiration', insp ? `<article class="disc"><header><strong>${esc(db.taxonomy.originality_relations[insp.type] || insp.type)}</strong>${OV.vlabel(db, insp.verification_status)}</header><div class="expl" style="border-top:0">${esc(insp.description)}<p class="note" style="margin:10px 0 0">Evidence: ${OV.sourceLinks(db, insp.source_ids)}</p></div></article>` : '<div class="empty">No claimed real-world inspiration documented.</div>'));
   }
 
+  /* ---------------- insights ---------------- */
+  function insightsPage(db) {
+    const indCats = new Set(db.taxonomy.industry_developments_categories);
+    const ind = db.updates.filter((u) => indCats.has(u.category)).sort(byDateDesc('publication_date'));
+    main.innerHTML = head('Insights', 'The numbers behind the desk.', 'What we track, how active it is, and how solid the evidence is. Every figure is labelled by kind.') +
+      `<div class="wrap">
+        <div class="stat-legend"><span class="kind kind-observed">Observed</span> counted from our records <span class="kind kind-reported">Reported</span> from outside sources <span class="kind kind-analytical">Analytical</span> from our methodology</div>
+        <h2 class="serif" style="font-size:28px;margin:8px 0 14px">At a glance</h2>${OVStats.glance(db)}
+        <h2 class="serif" style="font-size:28px;margin:32px 0 14px">Activity</h2>${OVStats.platformActivity(db)}
+        <h2 class="serif" style="font-size:28px;margin:32px 0 14px">Industry, research and evidence</h2>${OVStats.homeStats(db)}
+        <h2 class="serif" style="font-size:28px;margin:32px 0 14px">Industry developments</h2>
+        <ul class="updates">${ind.map((u) => { const c = u.legal_case_id && db.case[u.legal_case_id]; return OV.updateItem(db, u, { extra: c ? `<div class="caveat"><strong>Stage: ${esc(db.taxonomy.legal_stages[c.current_stage])}.</strong> ${esc(c.caveat)}</div>` : '' }); }).join('') || '<li class="empty">None yet.</li>'}</ul>
+        <p style="margin-top:28px"><a class="btn" href="compare.html">Compare films side by side →</a></p>
+      </div>`;
+    OVStats.mountPlatform(db);
+  }
+
   /* ---------------- compare ---------------- */
   function comparePage(db) {
     main.innerHTML = head('Compare films', 'Benchmarks across tracked films.', 'Comparisons use one definition per chart. Reported figures are never mixed across gross and net, or across different periods, without saying so.') +
@@ -269,8 +321,10 @@
   function methodPage(db) {
     const L = db.taxonomy.verification_labels;
     const corr = db.corrections.slice().sort(byDateDesc('date'));
-    main.innerHTML = head('Our method', 'How a claim gets onto this site.', 'Editorial standards, verification labels, the activity score and the correction log. The records behind every page are public JSON files.') +
+    const pillars = [['Production and process', 'How films are made, scheduled and changed.'], ['Money and rights', 'Budgets, collections, fees and rights deals, always with confidence labels.'], ['Creative origins', 'Adaptations, inspirations and similarity questions.'], ['Mind and persuasion', 'Emotion, reasoning and persuasion, rated by analysts with evidence.'], ['Society and ideas', 'Ideas, representation and documented public discussion.'], ['People and careers', 'Filmographies, collaborations and careers.']];
+    main.innerHTML = head('About 1value Cinema', 'How a claim gets onto this site.', 'Editorial standards, verification labels, the activity score and the correction log. The records behind every page are public JSON files.') +
       `<div class="wrap" style="max-width:920px">
+      ${sec('pillars', 'What we research', `<div class="explore">${pillars.map(([t, d]) => `<div class="stat"><strong class="serif" style="font-size:20px">${t}</strong><p class="note" style="margin:6px 0 0;font-size:14px">${d}</p></div>`).join('')}</div>`)}
       ${sec('labels', 'Verification labels', `<div class="table-box"><table><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead><tbody>${Object.keys(L).map((k) => `<tr><td>${OV.vlabel(db, k)}</td><td>${esc(L[k].description)}</td></tr>`).join('')}</tbody></table></div>
         <p class="note">Conflicting claims are never silently deleted. Superseded records stay visible with a link to what replaced them.</p>`)}
       ${sec('dates', 'Dates', '<p>Every update carries two dates: when the source was published, and when the event happened. A report published on 12 December about a postponement announced on 22 November shows both. Approximate publication dates are marked “c.”.</p>')}

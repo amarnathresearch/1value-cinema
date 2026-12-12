@@ -116,11 +116,11 @@
     const R = 90, cx = 130, cy = 115, n = keys.length;
     const pt = (i, r) => [cx + r * Math.sin(2 * Math.PI * i / n), cy - r * Math.cos(2 * Math.PI * i / n)];
     let g = '';
-    [1, 2, 3, 4, 5].forEach((lv) => { g += `<polygon points="${keys.map((_, i) => pt(i, R * lv / 5).join(',')).join(' ')}" fill="none" stroke="#2A313C"/>`; });
-    keys.forEach((k, i) => { const [x, y] = pt(i, R + 16); g += `<line x1="${cx}" y1="${cy}" x2="${pt(i, R)[0]}" y2="${pt(i, R)[1]}" stroke="#2A313C"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#B7BDC7" font-size="10">${esc(db.taxonomy.rating_dimensions[k].label.split(' ')[0])}</text>`; });
+    [1, 2, 3, 4, 5].forEach((lv) => { g += `<polygon points="${keys.map((_, i) => pt(i, R * lv / 5).join(',')).join(' ')}" fill="none" stroke="#EAE3D7"/>`; });
+    keys.forEach((k, i) => { const [x, y] = pt(i, R + 16); g += `<line x1="${cx}" y1="${cy}" x2="${pt(i, R)[0]}" y2="${pt(i, R)[1]}" stroke="#EAE3D7"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#4E5661" font-size="10">${esc(db.taxonomy.rating_dimensions[k].label.split(' ')[0])}</text>`; });
     const rated = keys.filter((k) => sum.dims[k]);
-    if (rated.length === keys.length) g += `<polygon points="${keys.map((k, i) => pt(i, R * sum.dims[k].median / 5).join(',')).join(' ')}" fill="#F2A93B33" stroke="#F2A93B" stroke-width="2"/>`;
-    else g += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#8C93A0" font-size="12">${rated.length ? 'Partly rated' : 'Not rated yet'}</text>`;
+    if (rated.length === keys.length) g += `<polygon points="${keys.map((k, i) => pt(i, R * sum.dims[k].median / 5).join(',')).join(' ')}" fill="#D9770633" stroke="#D97706" stroke-width="2"/>`;
+    else g += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#646B75" font-size="12">${rated.length ? 'Partly rated' : 'Not rated yet'}</text>`;
     return `<svg viewBox="0 0 260 235" role="img" aria-label="Emotional profile" style="width:100%;max-width:300px;display:block;margin:auto">${g}</svg>`;
   }
   function ratingHeadline(db, f) {
@@ -151,17 +151,17 @@
     f.production_company_ids.forEach((cid) => nodes.push({ type: 'Organisation', label: db.company[cid].name, href: '#production' }));
     if (!nodes.length) return '<div class="empty">No linked records yet.</div>';
     const shown = nodes.slice(0, 36);
-    const colors = { Person: '#B7BDC7', Character: '#F2A93B', 'Source material': '#7FC8A9', 'Legal case': '#E58C7A', Organisation: '#8FB8E8' };
+    const colors = { Person: '#4E5661', Character: '#D97706', 'Source material': '#1F7A55', 'Legal case': '#B3261E', Organisation: '#2B5C9E' };
     const W = 680, H = 480, cx = W / 2, cy = H / 2;
     let edges = '', dots = '';
     shown.forEach((n, i) => {
       const a = (2 * Math.PI * i) / shown.length - Math.PI / 2, x = cx + 260 * Math.cos(a), y = cy + 195 * Math.sin(a);
       const anchor = x < cx - 20 ? 'end' : x > cx + 20 ? 'start' : 'middle', dx = anchor === 'end' ? -8 : anchor === 'start' ? 8 : 0;
       edges += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${colors[n.type]}" stroke-opacity=".35"/>`;
-      dots += `<a href="${n.href}"><circle cx="${x}" cy="${y}" r="5" fill="${colors[n.type]}"><title>${esc(n.type)}: ${esc(n.label)}</title></circle><text x="${x + dx}" y="${y + (anchor === 'middle' ? (y < cy ? -9 : 16) : 4)}" text-anchor="${anchor}" fill="#B7BDC7" font-size="11">${esc(n.label)}</text></a>`;
+      dots += `<a href="${n.href}"><circle cx="${x}" cy="${y}" r="5" fill="${colors[n.type]}"><title>${esc(n.type)}: ${esc(n.label)}</title></circle><text x="${x + dx}" y="${y + (anchor === 'middle' ? (y < cy ? -9 : 16) : 4)}" text-anchor="${anchor}" fill="#4E5661" font-size="11">${esc(n.label)}</text></a>`;
     });
     const counts = Object.entries(shown.reduce((m, n) => ((m[n.type] = (m[n.type] || 0) + 1), m), {}));
-    return `<div class="chart-box" style="padding:8px"><svg viewBox="-90 0 ${W + 180} ${H}" role="img" aria-label="Records linked to ${esc(f.title)}">${edges}<circle cx="${cx}" cy="${cy}" r="10" fill="#F2A93B"/><text x="${cx}" y="${cy + 28}" text-anchor="middle" fill="#E8E4DA" font-size="14" font-family="Newsreader, Georgia, serif">${esc(f.title)}</text>${dots}</svg></div>
+    return `<div class="chart-box" style="padding:8px"><svg viewBox="-90 0 ${W + 180} ${H}" role="img" aria-label="Records linked to ${esc(f.title)}">${edges}<circle cx="${cx}" cy="${cy}" r="10" fill="#D97706"/><text x="${cx}" y="${cy + 28}" text-anchor="middle" fill="#1E2329" font-size="14" font-family="Newsreader, Georgia, serif">${esc(f.title)}</text>${dots}</svg></div>
       <div class="legend">${counts.map(([t, n]) => `<span><i style="background:${colors[t]}"></i>${t} (${n})</span>`).join('')}${nodes.length > shown.length ? `<span>${nodes.length - shown.length} more not drawn</span>` : ''}</div>`;
   }
 
@@ -179,16 +179,16 @@
     const W = 640, H = 160, P = 24, max = Math.max(1, ...counts);
     const x = (i) => P + (W - 2 * P) * (n === 1 ? 0.5 : i / (n - 1)), y = (v) => H - P - (H - 2 * P) * (v / max);
     const pts = counts.map((c, i) => `${x(i).toFixed(1)},${y(c).toFixed(1)}`).join(' ');
-    const dots = counts.map((c, i) => c ? `<circle cx="${x(i).toFixed(1)}" cy="${y(c).toFixed(1)}" r="3.5" fill="#F2A93B"><title>${c} development${c > 1 ? 's' : ''}</title></circle>` : '').join('');
+    const dots = counts.map((c, i) => c ? `<circle cx="${x(i).toFixed(1)}" cy="${y(c).toFixed(1)}" r="3.5" fill="#D97706"><title>${c} development${c > 1 ? 's' : ''}</title></circle>` : '').join('');
     const startLabel = fmtDate(new Date(Date.parse(today) - span * 86400000).toISOString().slice(0, 10));
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Developments per ${unit}, ${startLabel} to today" style="width:100%;height:auto;display:block">
-      <line x1="${P}" x2="${W - P}" y1="${H - P}" y2="${H - P}" stroke="#2A313C"/><text x="${P}" y="${H - 6}" fill="#8C93A0" font-size="11">${esc(startLabel)}</text>
-      <text x="${W - P}" y="${H - 6}" fill="#8C93A0" font-size="11" text-anchor="end">Today</text><text x="${P}" y="14" fill="#8C93A0" font-size="11">max ${max} per ${unit}</text>
-      <polyline points="${pts}" fill="none" stroke="#F2A93B" stroke-width="2" stroke-linejoin="round"/>${dots}</svg>`;
+      <line x1="${P}" x2="${W - P}" y1="${H - P}" y2="${H - P}" stroke="#EAE3D7"/><text x="${P}" y="${H - 6}" fill="#646B75" font-size="11">${esc(startLabel)}</text>
+      <text x="${W - P}" y="${H - 6}" fill="#646B75" font-size="11" text-anchor="end">Today</text><text x="${P}" y="14" fill="#646B75" font-size="11">max ${max} per ${unit}</text>
+      <polyline points="${pts}" fill="none" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>${dots}</svg>`;
   }
   function hbars(rows, fmt, wide) {
     const max = Math.max(...rows.map((r) => r.value), 1);
-    return `<div class="hbars${wide ? ' wide' : ''}">${rows.map((r) => `<div class="hbar"><div class="hbar-l">${r.label}</div><div class="hbar-t"><i style="width:${(100 * r.value / max).toFixed(1)}%;background:${r.color || '#F2A93B'}"></i></div><div class="hbar-v">${fmt ? fmt(r) : r.value}</div></div>`).join('')}</div>`;
+    return `<div class="hbars${wide ? ' wide' : ''}">${rows.map((r) => `<div class="hbar"><div class="hbar-l">${r.label}</div><div class="hbar-t"><i style="width:${(100 * r.value / max).toFixed(1)}%;background:${r.color || '#D97706'}"></i></div><div class="hbar-v">${fmt ? fmt(r) : r.value}</div></div>`).join('')}</div>`;
   }
 
   /* ---------- render ---------- */
@@ -227,7 +227,7 @@
     const coll = fin.filter((r) => r.financial_category === 'Theatrical collections');
     const budget = fin.filter((r) => r.figure_type === 'budget');
     const rights = fin.filter((r) => ['rights-value', 'distributor-share'].includes(r.figure_type));
-    const confColor = { official: '#7FC8A9', reported: '#8FB8E8', estimated: '#D9C27A', unverified: '#E58C7A' };
+    const confColor = { official: '#1F7A55', reported: '#2B5C9E', estimated: '#B08900', unverified: '#B3261E' };
     const money = (r) => `${OV.money(r)} <span class="nd">${esc(db.taxonomy.confidence_levels[r.confidence_level].split(' (')[0])} · ${OV.sourceLinks(db, r.source_ids)}</span>`;
 
     // real-world connections (observed counts; not truth scores)
@@ -255,13 +255,14 @@
     const pending = orig.length + disc.length - completed;
 
     const html = `<div class="dash" id="dash-${esc(id)}">
+      <div class="stat-legend"><span class="kind kind-observed">Observed</span> counted from our records <span class="kind kind-reported">Reported</span> from outside sources <span class="kind kind-analytical">Analytical</span> from our methodology · "Not documented" means we have no sourced record yet</div>
       <div class="stat-grid">
         ${tile('observed', 'Developments', allTime.updates, `${allTime.articles} source article${allTime.articles === 1 ? '' : 's'} attached`)}
         ${tile('observed', 'Independent sources', allTime.origins, `${allTime.publishers} publisher${allTime.publishers === 1 ? '' : 's'} · ${allTime.sourceTypes} source type${allTime.sourceTypes === 1 ? '' : 's'}`)}
         ${tile('observed', 'Open discrepancies', openDisc, `${disc.length - openDisc} resolved or explained`)}
         ${tile('observed', 'Postponements', rh.postponements, rh.shift != null ? `${rh.shift > 0 ? '+' : ''}${rh.shift} days from the original date` : (rh.status === 'tba' ? 'New date not announced' : 'None on record'))}
         ${tile('analytical', 'Activity score, 30 days', OV.filmActivity(db, id, '30d', today).score.toFixed(1), `Rank ${myRank} of ${ranks.length} tracked films by developments (all time)`)}
-        ${tile('observed', 'Last development', fmtDate(db.lastUpdated[id]), db.lastUpdated[id] ? `${daysBetween(db.lastUpdated[id], today)} days ago` : '')}
+        ${tile('observed', 'Last development', fmtDate(db.lastUpdated[id]), db.lastUpdated[id] ? (() => { const n = daysBetween(db.lastUpdated[id], today); return n === 0 ? 'today' : `${n} day${n === 1 ? '' : 's'} ago`; })() : '')}
       </div>
 
       ${panel('Activity over time', `<div class="chips" role="group" aria-label="Time window" data-role="win">${[['7d', '7 days'], ['30d', '30 days'], ['1y', '1 year'], ['5y', '5 years'], ['all', 'All time']].map(([k, v]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === 'all'}">${v}</button>`).join('')}</div><div data-role="act"></div>`)}
@@ -277,7 +278,7 @@
         ${coll.length ? Object.entries(coll.reduce((m, r) => ((m[r.metric_key] = m[r.metric_key] || []).push(r), m), {})).map(([k, rs]) => `<h4 class="mono nd" style="margin:14px 0 8px">${esc(db.taxonomy.metric_keys[k])}</h4>` + hbars(rs.map((r) => ({ label: `${esc(r.scope)}`, value: r.amount, color: confColor[r.confidence_level], r })), (x) => money(x.r), true)).join('') : `<p class="nd">No collection figures recorded.</p>`}
         <div class="srow" style="margin-top:12px"><span>Reported budget</span><span>${budget.length ? budget.map(money).join('<br>') : ND}</span></div>
         <div class="srow"><span>Profitability</span><span>Not calculated <span class="nd">Gross collection minus a reported budget is not profit; full costs and revenue shares are not disclosed.</span></span></div>
-        <p class="nd" style="margin:10px 0 0">Colour shows confidence: <span style="color:#7FC8A9">official</span> · <span style="color:#8FB8E8">reported</span> · <span style="color:#D9C27A">tracker estimate</span> · <span style="color:#E58C7A">unverified</span>. Each group has its own scale; figures in different groups are not comparable.</p>`, 'reported')}
+        <p class="nd" style="margin:10px 0 0">Colour shows confidence: <span style="color:#1F7A55">official</span> · <span style="color:#2B5C9E">reported</span> · <span style="color:#B08900">tracker estimate</span> · <span style="color:#B3261E">unverified</span>. Each group has its own scale; figures in different groups are not comparable.</p>`, 'reported')}
 
       <details class="spanel dims-wide"><summary><h3 style="display:inline">All financial metrics</h3> ${kindTag('reported')}</summary><div style="margin-top:12px">${finRows}${row('Profitability', 'Not calculated <span class="nd">Published only where sufficiently supported financial information exists.</span>')}${row('Financial discrepancies', disc.filter((d) => /budget|collection|gross|net/i.test(d.topic)).length)}</div></details>
 
@@ -286,7 +287,7 @@
           ${row('Claims recorded', claims.length)}${row('Supported', supported)}${row('Disputed', lab('disputed'))}${row('Unverified', lab('unverified'))}${row('Superseded (kept on record)', lab('superseded'))}
           ${row('Primary sources', `${primary} <span class="nd">official documents, court or government records</span>`)}${row('Secondary sources', allSrc.length - primary)}${row('Independent sources', OV.independentOrigins(db, allSrc.map((x) => x.source_id)).size)}${row('Corrections to this film', corrN)}${row('Research completion', `${completed} completed · ${pending} pending`)}
           ${row('Source freshness', access.length ? `checked ${fmtDate(access[access.length - 1])} <span class="nd">oldest check ${Math.max(0, daysBetween(access[0], today))} days ago</span>` : ND)}`, 'observed')}
-        ${panel('Evidence confidence', hbars(conf.map((c) => ({ label: { high: 'High', medium: 'Medium', low: 'Low', insufficient: 'Insufficient evidence', superseded: 'Superseded' }[c.k], value: c.n, color: { high: '#7FC8A9', medium: '#8FB8E8', low: '#D9C27A', insufficient: '#E58C7A', superseded: '#5B6472' }[c.k] }))) + `<p class="nd" style="margin:10px 0 0">Counts claims, not sources: many weak sources do not add up to one strong one. <a href="method.html#confidence">Criteria</a></p>`, 'analytical')}
+        ${panel('Evidence confidence', hbars(conf.map((c) => ({ label: { high: 'High', medium: 'Medium', low: 'Low', insufficient: 'Insufficient evidence', superseded: 'Superseded' }[c.k], value: c.n, color: { high: '#1F7A55', medium: '#2B5C9E', low: '#B08900', insufficient: '#B3261E', superseded: '#A8AFB8' }[c.k] }))) + `<p class="nd" style="margin:10px 0 0">Counts claims, not sources: many weak sources do not add up to one strong one. <a href="method.html#confidence">Criteria</a></p>`, 'analytical')}
       </div>
 
       <div class="panel-grid">
@@ -357,14 +358,14 @@
 
 
   /* ---------- shared chart helpers ---------- */
-  const PALETTE = ['#F2A93B', '#8FB8E8', '#7FC8A9', '#D9A6E8', '#E58C7A', '#D9C27A', '#5B6472', '#B7BDC7'];
+  const PALETTE = ['#D97706', '#2B5C9E', '#1F7A55', '#6D4AA8', '#B3261E', '#B08900', '#A8AFB8', '#4E5661'];
   function donut(rows, label) {
     rows = rows.filter((r) => r.value > 0);
     const total = rows.reduce((s, r) => s + r.value, 0);
     if (!total) return `<p class="nd">No records.</p>`;
     const R = 60, C = 2 * Math.PI * R; let off = 0;
     const arcs = rows.map((r, i) => { const len = C * r.value / total; const a = `<circle r="${R}" cx="80" cy="80" fill="none" stroke="${PALETTE[i % PALETTE.length]}" stroke-width="26" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"><title>${esc(r.label)}: ${r.value}</title></circle>`; off += len; return a; }).join('');
-    return `<div class="donut"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(label)}">${arcs}<text x="80" y="86" text-anchor="middle" fill="#E8E4DA" font-size="22" font-family="Newsreader, Georgia, serif">${total}</text></svg>
+    return `<div class="donut"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(label)}">${arcs}<text x="80" y="86" text-anchor="middle" fill="#1E2329" font-size="22" font-family="Newsreader, Georgia, serif">${total}</text></svg>
       <ul>${rows.map((r, i) => `<li><i style="background:${PALETTE[i % PALETTE.length]}"></i>${esc(r.label)}<span>${r.value} · ${Math.round(100 * r.value / total)}%</span></li>`).join('')}</ul></div>`;
   }
   const countBy = (arr, fn) => arr.reduce((m, x) => { [].concat(fn(x)).filter(Boolean).forEach((k) => { m[k] = (m[k] || 0) + 1; }); return m; }, {});
@@ -384,12 +385,12 @@
     const col = {}; films.forEach((f, i) => { col[f] = PALETTE[i % PALETTE.length]; });
     let edges = films.map((f) => `<line x1="${cx}" y1="${cy}" x2="${filmPos[f][0]}" y2="${filmPos[f][1]}" stroke="${col[f]}" stroke-width="2"/>`).join('');
     people.forEach((p) => collab[p].forEach((f) => { edges += `<line x1="${filmPos[f][0]}" y1="${filmPos[f][1]}" x2="${pPos[p][0]}" y2="${pPos[p][1]}" stroke="${col[f]}" stroke-opacity=".45"/>`; }));
-    const fNodes = films.map((f) => `<a href="${OV.filmHref(f)}"><rect x="${filmPos[f][0] - 62}" y="${filmPos[f][1] - 13}" width="124" height="26" rx="13" fill="#11151b" stroke="${col[f]}"/><text x="${filmPos[f][0]}" y="${filmPos[f][1] + 4}" text-anchor="middle" fill="#E8E4DA" font-size="11">${esc(db.film[f].title.slice(0, 20))}</text></a>`).join('');
+    const fNodes = films.map((f) => `<a href="${OV.filmHref(f)}"><rect x="${filmPos[f][0] - 62}" y="${filmPos[f][1] - 13}" width="124" height="26" rx="13" fill="#FFFFFF" stroke="${col[f]}"/><text x="${filmPos[f][0]}" y="${filmPos[f][1] + 4}" text-anchor="middle" fill="#1E2329" font-size="11">${esc(db.film[f].title.slice(0, 20))}</text></a>`).join('');
     const pNodes = people.map((p) => { const [x, y] = pPos[p]; const anchor = x < cx - 20 ? 'end' : x > cx + 20 ? 'start' : 'middle'; const dx = anchor === 'end' ? -8 : anchor === 'start' ? 8 : 0;
-      return `<a href="${OV.personHref(p)}"><circle cx="${x}" cy="${y}" r="5" fill="#B7BDC7"/><text x="${x + dx}" y="${y + (anchor === 'middle' ? (y < cy ? -9 : 16) : 4)}" text-anchor="${anchor}" fill="#B7BDC7" font-size="11">${esc(db.person[p].name)}</text></a>`; }).join('');
+      return `<a href="${OV.personHref(p)}"><circle cx="${x}" cy="${y}" r="5" fill="#4E5661"/><text x="${x + dx}" y="${y + (anchor === 'middle' ? (y < cy ? -9 : 16) : 4)}" text-anchor="${anchor}" fill="#4E5661" font-size="11">${esc(db.person[p].name)}</text></a>`; }).join('');
     const more = Object.keys(collab).length - people.length;
     return `<div class="chart-box" style="padding:8px"><svg viewBox="-60 0 ${W + 120} ${H}" role="img" aria-label="Collaboration network of ${esc(me.name)}">${edges}${fNodes}${pNodes}
-      <circle cx="${cx}" cy="${cy}" r="9" fill="#F2A93B"/><text x="${cx}" y="${cy + 26}" text-anchor="middle" fill="#E8E4DA" font-size="13" font-family="Newsreader, Georgia, serif">${esc(me.name)}</text></svg></div>
+      <circle cx="${cx}" cy="${cy}" r="9" fill="#D97706"/><text x="${cx}" y="${cy + 26}" text-anchor="middle" fill="#1E2329" font-size="13" font-family="Newsreader, Georgia, serif">${esc(me.name)}</text></svg></div>
       <p class="nd">${Object.keys(collab).length} collaborators through ${films.length} film${films.length === 1 ? '' : 's'} on record${more > 0 ? `; ${more} more not drawn` : ''}. Built only from shared credits in 1value records.</p>`;
   }
 
@@ -452,7 +453,7 @@
         ${groups.map(([g, cats]) => { const u = db.updates.filter((x) => cats.includes(x.category)); return `<tr><td>${label[g]}</td><td class="num">${u.filter((x) => inW(x, 30)).length}</td><td class="num">${u.filter((x) => inW(x, 365)).length}</td><td class="num">${u.filter((x) => inW(x, 1825)).length}</td><td class="num">${u.filter((x) => inW(x, null)).length}</td></tr>`; }).join('')}
         </tbody></table></div><p class="nd">Counted by event date. Repeat reports of one announcement count once.</p>`, 'observed')}
       ${panel('Research statistics', row('Originality investigations', db.originality.length) + Object.entries(statuses).map(([k, v]) => row(`· ${esc(k)}`, v)).join('') + row('Research dimensions analysed', `0 of ${55 * db.films.length} <span class="nd">55 dimensions × ${db.films.length} films</span>`) + row('Characters tracked', db.characters.length) + row('Real-world connections', db.originality.filter((o) => ['biographical-source', 'traditional-source', 'licensed-adaptation'].includes(o.relation)).length + db.legal_cases.length) + row('Interpretations published', 0) + row('Films rated by analysts', `${new Set(db.ratings.map((r) => r.film_id)).size} of ${db.films.length}`), 'analytical')}
-      ${panel('Evidence and discrepancies', row('Claims recorded', claims.length) + row('Supported', claims.length - lab('disputed') - lab('unverified') - lab('superseded')) + row('Disputed', lab('disputed')) + row('Unverified', lab('unverified')) + row('Superseded, kept on record', lab('superseded')) + row('Open discrepancies', `<a href="method.html#discrepancies">${db.discrepancies.filter((d) => d.resolution_status === 'unresolved').length}</a>`) + `<div style="margin-top:12px">${hbars(conf.map((k) => ({ label: { high: 'High confidence', medium: 'Medium', low: 'Low', insufficient: 'Insufficient evidence', superseded: 'Superseded' }[k], value: claims.filter((c) => c.confidence === k).length, color: { high: '#7FC8A9', medium: '#8FB8E8', low: '#D9C27A', insufficient: '#E58C7A', superseded: '#5B6472' }[k] })))}</div>`, 'analytical')}
+      ${panel('Evidence and discrepancies', row('Claims recorded', claims.length) + row('Supported', claims.length - lab('disputed') - lab('unverified') - lab('superseded')) + row('Disputed', lab('disputed')) + row('Unverified', lab('unverified')) + row('Superseded, kept on record', lab('superseded')) + row('Open discrepancies', `<a href="method.html#discrepancies">${db.discrepancies.filter((d) => d.resolution_status === 'unresolved').length}</a>`) + `<div style="margin-top:12px">${hbars(conf.map((k) => ({ label: { high: 'High confidence', medium: 'Medium', low: 'Low', insufficient: 'Insufficient evidence', superseded: 'Superseded' }[k], value: claims.filter((c) => c.confidence === k).length, color: { high: '#1F7A55', medium: '#2B5C9E', low: '#B08900', insufficient: '#B3261E', superseded: '#A8AFB8' }[k] })))}</div>`, 'analytical')}
     </div>`;
   }
 
@@ -466,7 +467,7 @@
       const recs = db.financial_records.filter((r) => r.metric_key === k);
       if (!recs.length) return '';
       const dates = [...new Set(recs.map((r) => r.as_of))];
-      return panel(esc(name), hbars(recs.sort((a, b) => b.amount - a.amount).map((r) => ({ label: `${esc(db.film[r.film_id].title)} <span class="nd">${esc(r.scope)}</span>`, value: r.amount, color: { official: '#7FC8A9', reported: '#8FB8E8', estimated: '#D9C27A', unverified: '#E58C7A' }[r.confidence_level], r })), (x) => `${OV.money(x.r)} <span class="nd">${esc(db.taxonomy.confidence_levels[x.r.confidence_level].split(' (')[0])} · ${OV.sourceLinks(db, x.r.source_ids)}</span>`, true)
+      return panel(esc(name), hbars(recs.sort((a, b) => b.amount - a.amount).map((r) => ({ label: `${esc(db.film[r.film_id].title)} <span class="nd">${esc(r.scope)}</span>`, value: r.amount, color: { official: '#1F7A55', reported: '#2B5C9E', estimated: '#B08900', unverified: '#B3261E' }[r.confidence_level], r })), (x) => `${OV.money(x.r)} <span class="nd">${esc(db.taxonomy.confidence_levels[x.r.confidence_level].split(' (')[0])} · ${OV.sourceLinks(db, x.r.source_ids)}</span>`, true)
         + `<p class="nd" style="margin:10px 0 0">${dates.length > 1 ? `Figures are as of different dates (${dates.map((d) => fmtDate(d)).join(', ')}), so films are at different points in their runs. ` : ''}Same film appearing twice means sources disagree.</p>`, 'reported');
     }).join('');
     const byYear = countBy(db.updates.filter((u) => u.event_date <= today), (u) => u.event_date.slice(0, 4));

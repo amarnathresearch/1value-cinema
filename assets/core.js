@@ -179,7 +179,7 @@
           <span>Source: ${sourceLinks(db, u.source_ids)}</span>
           ${u.note ? `<span>${esc(u.note)}</span>` : ''}
           ${superseded}
-          <span>Record updated ${esc(fmtDate(u.updated_at))}</span>
+          <span class="rec-updated">Record updated ${esc(fmtDate(u.updated_at))}</span>
         </div>${opts.extra || ''}
       </div>
     </li>`;
@@ -263,32 +263,36 @@
     buckets.forEach((k, i) => {
       const x = P.l + i * bw;
       const half = Math.max(2, bw / 2 - 3);
-      bars += `<rect x="${x + 2}" y="${y(ev[k])}" width="${half}" height="${H - P.b - y(ev[k])}" fill="#F2A93B"><title>${k}: ${ev[k]} event(s)</title></rect>`;
-      bars += `<rect x="${x + 2 + half + 1}" y="${y(src[k])}" width="${half}" height="${H - P.b - y(src[k])}" fill="#5B6472"><title>${k}: ${src[k]} source article(s)</title></rect>`;
+      bars += `<rect x="${x + 2}" y="${y(ev[k])}" width="${half}" height="${H - P.b - y(ev[k])}" fill="#D97706"><title>${k}: ${ev[k]} event(s)</title></rect>`;
+      bars += `<rect x="${x + 2 + half + 1}" y="${y(src[k])}" width="${half}" height="${H - P.b - y(src[k])}" fill="#A8AFB8"><title>${k}: ${src[k]} source article(s)</title></rect>`;
       const every = Math.ceil(buckets.length / 8);
       if (i % every === 0) {
         const lab = byWeek ? fmtDate(k).replace(/ \d{4}$/, '') : `${MONTHS[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`;
-        bars += `<text x="${x + bw / 2}" y="${H - 10}" fill="#8C93A0" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">${lab}</text>`;
+        bars += `<text x="${x + bw / 2}" y="${H - 10}" fill="#646B75" font-size="11" text-anchor="middle" font-family="IBM Plex Mono, monospace">${lab}</text>`;
       }
     });
-    const grid = [0, Math.ceil(max / 2), max].map((v) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2A313C"/><text x="${P.l - 6}" y="${y(v) + 4}" fill="#8C93A0" font-size="11" text-anchor="end">${v}</text>`).join('');
+    const grid = [0, Math.ceil(max / 2), max].map((v) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#EAE3D7"/><text x="${P.l - 6}" y="${y(v) + 4}" fill="#646B75" font-size="11" text-anchor="end">${v}</text>`).join('');
     return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distinct events and source articles per ${byWeek ? 'week' : 'month'}">${grid}${bars}</svg>
-      <div class="legend"><span><i style="background:#F2A93B"></i>Distinct developments (${ups.length})</span><span><i style="background:#5B6472"></i>Source articles attached (${ups.reduce((s, u) => s + u.source_ids.length, 0)})</span><span>Per ${byWeek ? 'week' : 'month'}, by event date</span></div></div>`;
+      <div class="legend"><span><i style="background:#D97706"></i>Distinct developments (${ups.length})</span><span><i style="background:#A8AFB8"></i>Source articles attached (${ups.reduce((s, u) => s + u.source_ids.length, 0)})</span><span>Per ${byWeek ? 'week' : 'month'}, by event date</span></div></div>`;
   }
 
   /* ---------- shared header/footer for inner pages ---------- */
+  const NAV = [['updates.html', 'Updates'], ['films.html', 'Films'], ['people.html', 'People'], ['insights.html', 'Insights'], ['method.html', 'About']];
+  const MORE = [['characters.html', 'Characters'], ['compare.html', 'Compare films'], ['rate.html', 'Rate a film'], ['music-lab.html', 'Music lab']];
   function chrome(active) {
-    const links = [['updates.html', 'Updates'], ['films.html', 'Films'], ['people.html', 'People'], ['characters.html', 'Characters'], ['compare.html', 'Compare'], ['method.html', 'Our method']];
+    const cur = (href) => (active === href ? ' aria-current="page"' : '');
     const h = document.getElementById('site-header');
     if (h) h.innerHTML = `<a class="skip" href="#main">Skip to content</a><nav class="wrap" aria-label="Main">
-      <a class="brand" href="index.html"><span class="serif">1value</span><span class="mono" style="color:var(--accent)">Cinema</span></a>
-      <div class="navlinks">${links.map(([href, t]) => `<a class="navtext" href="${href}"${active === href ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
-      <a class="btn nav-cta" href="updates.html">Latest updates</a></div></nav>`;
+      <a class="brand" href="index.html" aria-label="1value Cinema home"><span class="serif">1value</span><span class="tag">Cinema</span></a>
+      <div class="navlinks">${NAV.map(([href, t]) => `<a href="${href}"${cur(href)}>${t}</a>`).join('')}</div>
+      <details class="menu"><summary aria-label="Open menu">Menu</summary><div class="menu-panel">
+        <a href="index.html"${cur('index.html')}>Home</a>${NAV.map(([href, t]) => `<a href="${href}"${cur(href)}>${t}</a>`).join('')}<hr>${MORE.map(([href, t]) => `<a href="${href}"${cur(href)}>${t}</a>`).join('')}
+      </div></details></nav>`;
     const f = document.getElementById('site-footer');
-    if (f) f.innerHTML = `<div class="wrap"><div><p style="display:flex;align-items:baseline;gap:8px"><span class="serif" style="font-size:24px;font-weight:500">1value</span><span class="mono" style="color:var(--accent)">Cinema</span></p>
-      <p class="note" style="margin-top:8px">Independent cinema intelligence and research. Evidence. Context. Accountability.</p></div>
-      <div class="navlinks" style="font-size:14px">${links.concat([['rate.html', 'Rate a film'], ['music-lab.html', 'Music lab']]).map(([href, t]) => `<a href="${href}">${t}</a>`).join('')}</div>
-      <p class="mono note" style="flex-basis:100%;font-size:11px">© ${new Date().getFullYear()} 1value Cinema · Records are corrected in public: <a href="method.html#corrections">correction log</a></p></div>`;
+    if (f) f.innerHTML = `<div class="wrap"><div style="max-width:360px"><p class="brand" style="margin-bottom:8px"><span class="serif">1value</span><span class="tag">Cinema</span></p>
+      <p class="note">Independent cinema research. Every claim is sourced, every estimate is labelled, and corrections are public.</p></div>
+      <div class="footer-links" aria-label="Footer">${NAV.concat(MORE).map(([href, t]) => `<a href="${href}">${t}</a>`).join('')}<a href="method.html#corrections">Corrections</a></div>
+      <p class="note" style="flex-basis:100%">© ${new Date().getFullYear()} 1value Cinema</p></div>`;
   }
 
   function fail(el, e) {
