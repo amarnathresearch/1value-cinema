@@ -145,6 +145,37 @@ for c in legal:
         refs(cid, "stage source_ids", s.get("source_ids"), source_ids, "source", required=True)
     if not c.get("caveat"): err(f"{cid}: legal records need a caveat")
 
+# Characters, awards, metric keys
+chars, awards = load("characters"), load("awards")
+char_ids = unique(chars, "character_id", "characters")
+orig_ids = {o["record_id"] for o in orig}
+for ch in chars:
+    cid = ch["character_id"]
+    if ch["kind"] not in tax["character_kinds"]: err(f"{cid}: unknown kind")
+    if not ch["portrayals"]: err(f"{cid}: needs at least one portrayal")
+    for pt in ch["portrayals"]:
+        if pt["film_id"] not in film_ids: err(f"{cid}: unknown film {pt['film_id']}")
+        if pt["person_id"] is not None and pt["person_id"] not in person_ids: err(f"{cid}: unknown person {pt['person_id']}")
+        refs(cid, "portrayal source_ids", pt.get("source_ids"), source_ids, "source", required=True)
+        if pt["person_id"] and not any(c["person_id"] == pt["person_id"] for f in films if f["film_id"] == pt["film_id"] for c in f["credits"]):
+            err(f"{cid}: {pt['person_id']} is not credited on {pt['film_id']}")
+    for r in ch.get("relationships", []):
+        if r["character_id"] not in char_ids: warn(f"{cid}: relationship to untracked character {r['character_id']}")
+    insp = ch.get("inspiration")
+    if insp:
+        refs(cid, "inspiration source_ids", insp.get("source_ids"), source_ids, "source", required=True)
+        if insp.get("originality_record") and insp["originality_record"] not in orig_ids: err(f"{cid}: unknown originality record")
+    if ch.get("narrative_importance") and not ch.get("importance_source_ids"): err(f"{cid}: narrative_importance needs a source")
+unique(awards, "award_id", "awards")
+for a in awards:
+    if a["kind"] not in tax["award_kinds"]: err(f"{a['award_id']}: unknown kind")
+    if a["film_id"] not in film_ids: err(f"{a['award_id']}: unknown film")
+    refs(a["award_id"], "person_ids", a.get("person_ids"), person_ids, "person")
+    refs(a["award_id"], "source_ids", a.get("source_ids"), source_ids, "source", required=True)
+    check_date(a["award_id"], "date", a.get("date"))
+for r in fin:
+    if r.get("metric_key") not in tax.get("metric_keys", {}): err(f"{r['financial_record_id']}: metric_key must be one of {sorted(tax.get('metric_keys', {}))}")
+
 # Images: only licensed, credited, local files
 ROOT = DATA.parent
 lic_ok = set(tax.get("image_licenses", {}))
@@ -174,6 +205,10 @@ for coll, keys in ((updates, ["source_ids"]), (events, ["source_ids"]), (fin, ["
         for k in keys: cited.update(r.get(k) or [])
 for c in legal:
     for s in c["stages"]: cited.update(s["source_ids"])
+for ch in chars:
+    for pt in ch["portrayals"]: cited.update(pt["source_ids"])
+    cited.update((ch.get("inspiration") or {}).get("source_ids", []))
+for a in awards: cited.update(a["source_ids"])
 for sid in sorted(source_ids - cited): warn(f"{sid}: source is not cited by any record")
 
 # Duplicate URLs across sources

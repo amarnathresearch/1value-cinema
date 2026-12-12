@@ -1,0 +1,557 @@
+[
+ {
+  "character_id": "rama",
+  "name": "Rama",
+  "alt_names": [
+   "Ram"
+  ],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Central figure of the Ramayana, a traditional epic.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s36"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "ranbir-kapoor",
+    "note": "Gulf News reports Ranbir Kapoor also plays Parshurama in a double role.",
+    "source_ids": [
+     "s36",
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "sita",
+    "relation": "spouse"
+   },
+   {
+    "character_id": "lakshmana",
+    "relation": "brother"
+   },
+   {
+    "character_id": "ravana",
+    "relation": "antagonist"
+   },
+   {
+    "character_id": "dashratha",
+    "relation": "father"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "parshurama",
+  "name": "Parshurama",
+  "alt_names": [
+   "Parashurama"
+  ],
+  "kind": "mythological",
+  "origin": "Hindu tradition",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure from Hindu tradition who appears in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s40"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "ranbir-kapoor",
+    "note": "Double role, reported by one source only.",
+    "source_ids": [
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [],
+  "narrative_importance": null,
+  "importance_source_ids": []
+ },
+ {
+  "character_id": "sita",
+  "name": "Sita",
+  "alt_names": [],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Central figure of the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s36"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "sai-pallavi",
+    "note": null,
+    "source_ids": [
+     "s36",
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "rama",
+    "relation": "spouse"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "ravana",
+  "name": "Ravana",
+  "alt_names": [],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Antagonist of the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s36"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "yash",
+    "note": null,
+    "source_ids": [
+     "s36",
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "rama",
+    "relation": "antagonist"
+   },
+   {
+    "character_id": "mandodari",
+    "relation": "spouse"
+   },
+   {
+    "character_id": "surpanakha",
+    "relation": "sibling"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "lakshmana",
+  "name": "Lakshmana",
+  "alt_names": [
+   "Lakshman",
+   "Laxman"
+  ],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s36"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "ravie-dubey",
+    "note": null,
+    "source_ids": [
+     "s36",
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "rama",
+    "relation": "brother"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "hanuman",
+  "name": "Hanuman",
+  "alt_names": [],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s36"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "sunny-deol",
+    "note": null,
+    "source_ids": [
+     "s36",
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [],
+  "narrative_importance": null,
+  "importance_source_ids": []
+ },
+ {
+  "character_id": "dashratha",
+  "name": "Dashratha",
+  "alt_names": [
+   "Dasharatha",
+   "Dashrath"
+  ],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s40"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "arun-govil",
+    "note": null,
+    "source_ids": [
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "rama",
+    "relation": "father"
+   },
+   {
+    "character_id": "kaikeyi",
+    "relation": "spouse"
+   },
+   {
+    "character_id": "kaushalya",
+    "relation": "spouse"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "kaushalya",
+  "name": "Kaushalya",
+  "alt_names": [],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s40"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "indira-krishnan",
+    "note": null,
+    "source_ids": [
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "dashratha",
+    "relation": "spouse"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "kaikeyi",
+  "name": "Kaikeyi",
+  "alt_names": [],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s40"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "lara-dutta",
+    "note": null,
+    "source_ids": [
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "dashratha",
+    "relation": "spouse"
+   },
+   {
+    "character_id": "manthara",
+    "relation": "confidante"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "manthara",
+  "name": "Manthara",
+  "alt_names": [],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s40"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "sheeba-chaddha",
+    "note": null,
+    "source_ids": [
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "kaikeyi",
+    "relation": "confidante"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "surpanakha",
+  "name": "Surpanakha",
+  "alt_names": [
+   "Shurpanakha"
+  ],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s40"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "rakul-preet-singh",
+    "note": null,
+    "source_ids": [
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "ravana",
+    "relation": "sibling"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "mandodari",
+  "name": "Mandodari",
+  "alt_names": [],
+  "kind": "mythological",
+  "origin": "The Ramayana epic",
+  "inspiration": {
+   "type": "traditional-source",
+   "description": "Figure in the Ramayana.",
+   "originality_record": "o002",
+   "verification_status": "reported",
+   "source_ids": [
+    "s40"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "ramayana-part-1",
+    "person_id": "kajal-aggarwal",
+    "note": null,
+    "source_ids": [
+     "s40"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "character_id": "ravana",
+    "relation": "spouse"
+   }
+  ],
+  "narrative_importance": null,
+  "importance_source_ids": [],
+  "relationships_basis": "As in the traditional epic"
+ },
+ {
+  "character_id": "ts-lovelajan",
+  "name": "T. S. Lovelajan",
+  "alt_names": [
+   "SI Lovelajan"
+  ],
+  "kind": "fictional",
+  "origin": null,
+  "inspiration": null,
+  "portrayals": [
+   {
+    "film_id": "athimanoharam",
+    "person_id": "mohanlal",
+    "note": "A Kerala police sub-inspector.",
+    "source_ids": [
+     "s17"
+    ]
+   }
+  ],
+  "relationships": [],
+  "narrative_importance": null,
+  "importance_source_ids": []
+ },
+ {
+  "character_id": "doctor-doom",
+  "name": "Doctor Doom",
+  "alt_names": [],
+  "kind": "fictional",
+  "origin": "Marvel comics",
+  "inspiration": null,
+  "portrayals": [
+   {
+    "film_id": "avengers-doomsday",
+    "person_id": "robert-downey-jr",
+    "note": null,
+    "source_ids": [
+     "s41"
+    ]
+   }
+  ],
+  "relationships": [],
+  "narrative_importance": null,
+  "importance_source_ids": []
+ },
+ {
+  "character_id": "steve-rogers",
+  "name": "Steve Rogers",
+  "alt_names": [
+   "Captain America"
+  ],
+  "kind": "fictional",
+  "origin": "Marvel comics",
+  "inspiration": null,
+  "portrayals": [
+   {
+    "film_id": "avengers-doomsday",
+    "person_id": "chris-evans",
+    "note": null,
+    "source_ids": [
+     "s41"
+    ]
+   }
+  ],
+  "relationships": [],
+  "narrative_importance": null,
+  "importance_source_ids": []
+ },
+ {
+  "character_id": "vithabai-narayangaonkar",
+  "name": "Vithabai Narayangaonkar",
+  "alt_names": [],
+  "kind": "real-person",
+  "origin": "Tamasha artist",
+  "inspiration": {
+   "type": "biographical-source",
+   "description": "The film is described as inspired by her life.",
+   "originality_record": "o003",
+   "verification_status": "reported",
+   "source_ids": [
+    "s35"
+   ]
+  },
+  "portrayals": [
+   {
+    "film_id": "eetha",
+    "person_id": null,
+    "note": "Which actor plays her is not stated in our sources.",
+    "source_ids": [
+     "s35"
+    ]
+   }
+  ],
+  "relationships": [],
+  "narrative_importance": "subject of the film",
+  "importance_source_ids": [
+   "s35"
+  ]
+ }
+]

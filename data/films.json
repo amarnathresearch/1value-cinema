@@ -1,87 +1,660 @@
 [
-  {"film_id":"mysaa","title":"Mysaa","alternative_titles":["Myssa"],"language":"Telugu","release_languages":["Telugu","Hindi","Tamil","Kannada","Malayalam"],"industry":"telugu","genre":["Action","Thriller"],
-   "credits":[{"person_id":"rawindra-pulle","role":"Director"},{"person_id":"rawindra-pulle","role":"Screenwriter"},{"person_id":"rashmika-mandanna","role":"Actor"},{"person_id":"samuthirakani","role":"Actor"},{"person_id":"jakes-bejoy","role":"Music director"}],
-   "producer_names":["Ajay Saipureddy","Anil Sayyapureddy","Veerasai Gopa"],"production_company_ids":["unformula-films"],
-   "other_cast_names":["Eshwari Rao","Rahul Ravindran","Guru Somasundaram","Rao Ramesh"],
-   "crew_names":{"Cinematography":"Shreyaas P Krishna","Stunts":"Kecha Khampakdi, Andy Long"},
-   "release_date":"2027-01-01","release_date_status":"confirmed","release_status":"upcoming","release_type":"Theatrical (worldwide)",
-   "production_locations":["Bangkok (training, reported)","Hyderabad (underwater sequence, reported)"],
-   "official_links":[],"overview_source_ids":["s01"]},
-
-  {"film_id":"fauji","title":"Fauji","alternative_titles":["Fauzi"],"language":"Telugu","release_languages":[],"industry":"telugu","genre":[],
-   "credits":[{"person_id":"hanu-raghavapudi","role":"Director"},{"person_id":"prabhas","role":"Actor"},{"person_id":"naveen-yerneni","role":"Producer"},{"person_id":"y-ravi-shankar","role":"Producer"}],
-   "producer_names":["Naveen Yerneni","Y. Ravi Shankar"],"production_company_ids":["mythri-movie-makers"],
-   "other_cast_names":[],"crew_names":{},
-   "release_date":null,"release_date_status":"tba","release_status":"postponed","release_type":"Theatrical",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s03"]},
-
-  {"film_id":"eetha","title":"Eetha","alternative_titles":[],"language":"Hindi","release_languages":["Hindi"],"industry":"hindi","genre":["Biography","Drama"],
-   "credits":[{"person_id":"laxman-utekar","role":"Director"},{"person_id":"laxman-utekar","role":"Producer"},{"person_id":"dinesh-vijan","role":"Producer"},{"person_id":"shraddha-kapoor","role":"Actor"},{"person_id":"randeep-hooda","role":"Actor"},{"person_id":"nana-patekar","role":"Actor"}],
-   "producer_names":["Dinesh Vijan","Laxman Utekar","Karishma Sharma"],"production_company_ids":["maddock-films"],
-   "other_cast_names":["Mohd. Zeeshan Ayyub","Siddharth Jadhav"],"crew_names":{"Cinematography":"Akash Agrawal"},
-   "release_date":"2026-12-04","release_date_status":"released","release_status":"released","release_type":"Theatrical",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s35","s37"]},
-
-  {"film_id":"ramayana-part-1","title":"Ramayana: Part I","alternative_titles":["Ramayana - Part I","Ramayana: Part 1"],"language":"Hindi","release_languages":[],"industry":"hindi","genre":["Mythological","Epic"],
-   "credits":[{"person_id":"nitesh-tiwari","role":"Director"},{"person_id":"ranbir-kapoor","role":"Actor"},{"person_id":"yash","role":"Actor"},{"person_id":"sai-pallavi","role":"Actor"},{"person_id":"ravie-dubey","role":"Actor"}],
-   "producer_names":[],"production_company_ids":[],
-   "other_cast_names":[],"crew_names":{},
-   "release_date":"2026-11-05","release_date_status":"released","release_status":"released","release_type":"Theatrical (worldwide)",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s10","s36"]},
-
-  {"film_id":"padayaatra","title":"Padayaatra","alternative_titles":["Padayatra"],"language":"Malayalam","release_languages":["Malayalam"],"industry":"malayalam","genre":["Drama"],
-   "credits":[{"person_id":"adoor-gopalakrishnan","role":"Director"},{"person_id":"mammootty","role":"Actor"},{"person_id":"mammootty","role":"Producer"}],
-   "producer_names":[],"production_company_ids":["mammootty-kampany","wayfarer-films"],
-   "other_cast_names":[],"crew_names":{},
-   "release_date":"2027-01-08","release_date_status":"confirmed","release_status":"upcoming","release_type":"Theatrical (after festival premiere at IFFK, 11–18 Dec 2026)",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s11","s12"]},
-
-  {"film_id":"train","title":"Train","alternative_titles":[],"language":"Tamil","release_languages":["Tamil"],"industry":"tamil","genre":["Action","Thriller"],
-   "credits":[{"person_id":"mysskin","role":"Director"},{"person_id":"vijay-sethupathi","role":"Actor"},{"person_id":"shruti-haasan","role":"Actor"}],
-   "producer_names":[],"production_company_ids":[],
-   "other_cast_names":[],"crew_names":{},
-   "release_date":"2026-12-04","release_date_status":"released","release_status":"released","release_type":"Theatrical",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s13","s15"]},
-
-  {"film_id":"athimanoharam","title":"Athimanoharam","alternative_titles":[],"language":"Malayalam","release_languages":["Malayalam"],"industry":"malayalam","genre":["Drama","Police procedural"],
-   "credits":[{"person_id":"tharun-moorthy","role":"Director"},{"person_id":"ratheesh-ravi","role":"Screenwriter"},{"person_id":"mohanlal","role":"Actor"},{"person_id":"meera-jasmine","role":"Actor"},{"person_id":"ashiq-usman","role":"Producer"},{"person_id":"jakes-bejoy","role":"Music director"},{"person_id":"shaji-kumar","role":"Cinematographer"}],
-   "producer_names":["Ashiq Usman"],"production_company_ids":["ashiq-usman-productions"],
-   "other_cast_names":[],"crew_names":{},
-   "release_date":"2026-12-24","release_date_status":"confirmed","release_status":"upcoming","release_type":"Theatrical (worldwide)",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s17","s19"]},
-
-  {"film_id":"king-2026","title":"King","alternative_titles":[],"language":"Hindi","release_languages":["Hindi"],"industry":"hindi","genre":["Action","Thriller"],
-   "credits":[{"person_id":"siddharth-anand","role":"Director"},{"person_id":"shah-rukh-khan","role":"Actor"},{"person_id":"deepika-padukone","role":"Actor"},{"person_id":"suhana-khan","role":"Actor"},{"person_id":"abhishek-bachchan","role":"Actor"}],
-   "producer_names":[],"production_company_ids":["red-chillies","marflix"],
-   "other_cast_names":["Jaideep Ahlawat","Abhay Verma","Arshad Warsi"],"crew_names":{},
-   "release_date":"2026-12-24","release_date_status":"confirmed","release_status":"upcoming","release_type":"Theatrical",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s20","s22"]},
-
-  {"film_id":"avengers-doomsday","title":"Avengers: Doomsday","alternative_titles":[],"language":"English","release_languages":["English","Hindi","Tamil","Telugu"],"industry":"international","genre":["Action","Superhero"],
-   "credits":[{"person_id":"russo-brothers","role":"Director"},{"person_id":"robert-downey-jr","role":"Actor"},{"person_id":"chris-evans","role":"Actor"}],
-   "producer_names":[],"production_company_ids":["marvel-studios"],
-   "other_cast_names":[],"crew_names":{},
-   "release_date":"2026-12-17","release_date_status":"confirmed","release_status":"upcoming","release_type":"Theatrical (India; US release 18 Dec 2026)",
-   "production_locations":[],"official_links":["https://movies.disney.com/avengers-doomsday"],"overview_source_ids":["s24","s25"]},
-
-  {"film_id":"dune-part-three","title":"Dune: Part Three","alternative_titles":["Dune 3"],"language":"English","release_languages":["English","Hindi"],"industry":"international","genre":["Science fiction"],
-   "credits":[{"person_id":"denis-villeneuve","role":"Director"},{"person_id":"timothee-chalamet","role":"Actor"},{"person_id":"zendaya","role":"Actor"},{"person_id":"robert-pattinson","role":"Actor"}],
-   "producer_names":[],"production_company_ids":["warner-bros","legendary"],
-   "other_cast_names":[],"crew_names":{},
-   "release_date":"2026-12-18","release_date_status":"confirmed","release_status":"upcoming","release_type":"Theatrical (paid previews from 16 Dec in premium formats)",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s26","s27"]},
-
-  {"film_id":"premada-oorali","title":"Premada Oorali","alternative_titles":[],"language":"Kannada","release_languages":["Kannada"],"industry":"kannada","genre":["Family drama"],
-   "credits":[{"person_id":"manoj-kumar-kannada","role":"Director"},{"person_id":"shree-raam","role":"Actor"},{"person_id":"rangayana-raghu","role":"Actor"}],
-   "producer_names":[],"production_company_ids":[],
-   "other_cast_names":["Tapaswini Poonaccha","Ramika Shivu"],"crew_names":{},
-   "release_date":"2026-09-25","release_date_status":"released","release_status":"released","release_type":"Theatrical",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s29","s31"]},
-
-  {"film_id":"happy-raj","title":"Happy Raj","alternative_titles":[],"language":"Tamil","release_languages":["Tamil"],"industry":"tamil","genre":[],
-   "credits":[{"person_id":"gv-prakash-kumar","role":"Actor"}],
-   "producer_names":[],"production_company_ids":[],
-   "other_cast_names":[],"crew_names":{},
-   "release_date":"2026-03-27","release_date_status":"released","release_status":"released","release_type":"Theatrical",
-   "production_locations":[],"official_links":[],"overview_source_ids":["s33","s34"]}
+ {
+  "film_id": "mysaa",
+  "title": "Mysaa",
+  "alternative_titles": [
+   "Myssa"
+  ],
+  "language": "Telugu",
+  "release_languages": [
+   "Telugu",
+   "Hindi",
+   "Tamil",
+   "Kannada",
+   "Malayalam"
+  ],
+  "industry": "telugu",
+  "genre": [
+   "Action",
+   "Thriller"
+  ],
+  "credits": [
+   {
+    "person_id": "rawindra-pulle",
+    "role": "Director"
+   },
+   {
+    "person_id": "rawindra-pulle",
+    "role": "Screenwriter"
+   },
+   {
+    "person_id": "rashmika-mandanna",
+    "role": "Actor"
+   },
+   {
+    "person_id": "samuthirakani",
+    "role": "Actor"
+   },
+   {
+    "person_id": "jakes-bejoy",
+    "role": "Music director"
+   }
+  ],
+  "producer_names": [
+   "Ajay Saipureddy",
+   "Anil Sayyapureddy",
+   "Veerasai Gopa"
+  ],
+  "production_company_ids": [
+   "unformula-films"
+  ],
+  "other_cast_names": [
+   "Eshwari Rao",
+   "Rahul Ravindran",
+   "Guru Somasundaram",
+   "Rao Ramesh"
+  ],
+  "crew_names": {
+   "Cinematography": "Shreyaas P Krishna",
+   "Stunts": "Kecha Khampakdi, Andy Long"
+  },
+  "release_date": "2027-01-01",
+  "release_date_status": "confirmed",
+  "release_status": "upcoming",
+  "release_type": "Theatrical (worldwide)",
+  "production_locations": [
+   "Bangkok (training, reported)",
+   "Hyderabad (underwater sequence, reported)"
+  ],
+  "official_links": [],
+  "overview_source_ids": [
+   "s01"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "fauji",
+  "title": "Fauji",
+  "alternative_titles": [
+   "Fauzi"
+  ],
+  "language": "Telugu",
+  "release_languages": [],
+  "industry": "telugu",
+  "genre": [],
+  "credits": [
+   {
+    "person_id": "hanu-raghavapudi",
+    "role": "Director"
+   },
+   {
+    "person_id": "prabhas",
+    "role": "Actor"
+   },
+   {
+    "person_id": "naveen-yerneni",
+    "role": "Producer"
+   },
+   {
+    "person_id": "y-ravi-shankar",
+    "role": "Producer"
+   }
+  ],
+  "producer_names": [
+   "Naveen Yerneni",
+   "Y. Ravi Shankar"
+  ],
+  "production_company_ids": [
+   "mythri-movie-makers"
+  ],
+  "other_cast_names": [],
+  "crew_names": {},
+  "release_date": null,
+  "release_date_status": "tba",
+  "release_status": "postponed",
+  "release_type": "Theatrical",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s03"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "eetha",
+  "title": "Eetha",
+  "alternative_titles": [],
+  "language": "Hindi",
+  "release_languages": [
+   "Hindi"
+  ],
+  "industry": "hindi",
+  "genre": [
+   "Biography",
+   "Drama"
+  ],
+  "credits": [
+   {
+    "person_id": "laxman-utekar",
+    "role": "Director"
+   },
+   {
+    "person_id": "laxman-utekar",
+    "role": "Producer"
+   },
+   {
+    "person_id": "dinesh-vijan",
+    "role": "Producer"
+   },
+   {
+    "person_id": "shraddha-kapoor",
+    "role": "Actor"
+   },
+   {
+    "person_id": "randeep-hooda",
+    "role": "Actor"
+   },
+   {
+    "person_id": "nana-patekar",
+    "role": "Actor"
+   }
+  ],
+  "producer_names": [
+   "Dinesh Vijan",
+   "Laxman Utekar",
+   "Karishma Sharma"
+  ],
+  "production_company_ids": [
+   "maddock-films"
+  ],
+  "other_cast_names": [
+   "Mohd. Zeeshan Ayyub",
+   "Siddharth Jadhav"
+  ],
+  "crew_names": {
+   "Cinematography": "Akash Agrawal"
+  },
+  "release_date": "2026-12-04",
+  "release_date_status": "released",
+  "release_status": "released",
+  "release_type": "Theatrical",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s35",
+   "s37"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "ramayana-part-1",
+  "title": "Ramayana: Part I",
+  "alternative_titles": [
+   "Ramayana - Part I",
+   "Ramayana: Part 1"
+  ],
+  "language": "Hindi",
+  "release_languages": [],
+  "industry": "hindi",
+  "genre": [
+   "Mythological",
+   "Epic"
+  ],
+  "credits": [
+   {
+    "person_id": "nitesh-tiwari",
+    "role": "Director"
+   },
+   {
+    "person_id": "ranbir-kapoor",
+    "role": "Actor"
+   },
+   {
+    "person_id": "yash",
+    "role": "Actor"
+   },
+   {
+    "person_id": "sai-pallavi",
+    "role": "Actor"
+   },
+   {
+    "person_id": "ravie-dubey",
+    "role": "Actor"
+   },
+   {
+    "person_id": "sunny-deol",
+    "role": "Actor"
+   },
+   {
+    "person_id": "arun-govil",
+    "role": "Actor"
+   },
+   {
+    "person_id": "lara-dutta",
+    "role": "Actor"
+   },
+   {
+    "person_id": "rakul-preet-singh",
+    "role": "Actor"
+   },
+   {
+    "person_id": "kajal-aggarwal",
+    "role": "Actor"
+   },
+   {
+    "person_id": "indira-krishnan",
+    "role": "Actor"
+   },
+   {
+    "person_id": "sheeba-chaddha",
+    "role": "Actor"
+   }
+  ],
+  "producer_names": [],
+  "production_company_ids": [],
+  "other_cast_names": [],
+  "crew_names": {},
+  "release_date": "2026-11-05",
+  "release_date_status": "released",
+  "release_status": "released",
+  "release_type": "Theatrical (worldwide)",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s10",
+   "s36",
+   "s40"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "padayaatra",
+  "title": "Padayaatra",
+  "alternative_titles": [
+   "Padayatra"
+  ],
+  "language": "Malayalam",
+  "release_languages": [
+   "Malayalam"
+  ],
+  "industry": "malayalam",
+  "genre": [
+   "Drama"
+  ],
+  "credits": [
+   {
+    "person_id": "adoor-gopalakrishnan",
+    "role": "Director"
+   },
+   {
+    "person_id": "mammootty",
+    "role": "Actor"
+   },
+   {
+    "person_id": "mammootty",
+    "role": "Producer"
+   }
+  ],
+  "producer_names": [],
+  "production_company_ids": [
+   "mammootty-kampany",
+   "wayfarer-films"
+  ],
+  "other_cast_names": [],
+  "crew_names": {},
+  "release_date": "2027-01-08",
+  "release_date_status": "confirmed",
+  "release_status": "upcoming",
+  "release_type": "Theatrical (after festival premiere at IFFK, 11–18 Dec 2026)",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s11",
+   "s12"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "train",
+  "title": "Train",
+  "alternative_titles": [],
+  "language": "Tamil",
+  "release_languages": [
+   "Tamil"
+  ],
+  "industry": "tamil",
+  "genre": [
+   "Action",
+   "Thriller"
+  ],
+  "credits": [
+   {
+    "person_id": "mysskin",
+    "role": "Director"
+   },
+   {
+    "person_id": "vijay-sethupathi",
+    "role": "Actor"
+   },
+   {
+    "person_id": "shruti-haasan",
+    "role": "Actor"
+   }
+  ],
+  "producer_names": [],
+  "production_company_ids": [],
+  "other_cast_names": [],
+  "crew_names": {},
+  "release_date": "2026-12-04",
+  "release_date_status": "released",
+  "release_status": "released",
+  "release_type": "Theatrical",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s13",
+   "s15"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "athimanoharam",
+  "title": "Athimanoharam",
+  "alternative_titles": [],
+  "language": "Malayalam",
+  "release_languages": [
+   "Malayalam"
+  ],
+  "industry": "malayalam",
+  "genre": [
+   "Drama",
+   "Police procedural"
+  ],
+  "credits": [
+   {
+    "person_id": "tharun-moorthy",
+    "role": "Director"
+   },
+   {
+    "person_id": "ratheesh-ravi",
+    "role": "Screenwriter"
+   },
+   {
+    "person_id": "mohanlal",
+    "role": "Actor"
+   },
+   {
+    "person_id": "meera-jasmine",
+    "role": "Actor"
+   },
+   {
+    "person_id": "ashiq-usman",
+    "role": "Producer"
+   },
+   {
+    "person_id": "jakes-bejoy",
+    "role": "Music director"
+   },
+   {
+    "person_id": "shaji-kumar",
+    "role": "Cinematographer"
+   }
+  ],
+  "producer_names": [
+   "Ashiq Usman"
+  ],
+  "production_company_ids": [
+   "ashiq-usman-productions"
+  ],
+  "other_cast_names": [],
+  "crew_names": {},
+  "release_date": "2026-12-24",
+  "release_date_status": "confirmed",
+  "release_status": "upcoming",
+  "release_type": "Theatrical (worldwide)",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s17",
+   "s19"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "king-2026",
+  "title": "King",
+  "alternative_titles": [],
+  "language": "Hindi",
+  "release_languages": [
+   "Hindi"
+  ],
+  "industry": "hindi",
+  "genre": [
+   "Action",
+   "Thriller"
+  ],
+  "credits": [
+   {
+    "person_id": "siddharth-anand",
+    "role": "Director"
+   },
+   {
+    "person_id": "shah-rukh-khan",
+    "role": "Actor"
+   },
+   {
+    "person_id": "deepika-padukone",
+    "role": "Actor"
+   },
+   {
+    "person_id": "suhana-khan",
+    "role": "Actor"
+   },
+   {
+    "person_id": "abhishek-bachchan",
+    "role": "Actor"
+   }
+  ],
+  "producer_names": [],
+  "production_company_ids": [
+   "red-chillies",
+   "marflix"
+  ],
+  "other_cast_names": [
+   "Jaideep Ahlawat",
+   "Abhay Verma",
+   "Arshad Warsi"
+  ],
+  "crew_names": {},
+  "release_date": "2026-12-24",
+  "release_date_status": "confirmed",
+  "release_status": "upcoming",
+  "release_type": "Theatrical",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s20",
+   "s22"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "avengers-doomsday",
+  "title": "Avengers: Doomsday",
+  "alternative_titles": [],
+  "language": "English",
+  "release_languages": [
+   "English",
+   "Hindi",
+   "Tamil",
+   "Telugu"
+  ],
+  "industry": "international",
+  "genre": [
+   "Action",
+   "Superhero"
+  ],
+  "credits": [
+   {
+    "person_id": "russo-brothers",
+    "role": "Director"
+   },
+   {
+    "person_id": "robert-downey-jr",
+    "role": "Actor"
+   },
+   {
+    "person_id": "chris-evans",
+    "role": "Actor"
+   }
+  ],
+  "producer_names": [],
+  "production_company_ids": [
+   "marvel-studios"
+  ],
+  "other_cast_names": [],
+  "crew_names": {},
+  "release_date": "2026-12-17",
+  "release_date_status": "confirmed",
+  "release_status": "upcoming",
+  "release_type": "Theatrical (India; US release 18 Dec 2026)",
+  "production_locations": [],
+  "official_links": [
+   "https://movies.disney.com/avengers-doomsday"
+  ],
+  "overview_source_ids": [
+   "s24",
+   "s25"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "dune-part-three",
+  "title": "Dune: Part Three",
+  "alternative_titles": [
+   "Dune 3"
+  ],
+  "language": "English",
+  "release_languages": [
+   "English",
+   "Hindi"
+  ],
+  "industry": "international",
+  "genre": [
+   "Science fiction"
+  ],
+  "credits": [
+   {
+    "person_id": "denis-villeneuve",
+    "role": "Director"
+   },
+   {
+    "person_id": "timothee-chalamet",
+    "role": "Actor"
+   },
+   {
+    "person_id": "zendaya",
+    "role": "Actor"
+   },
+   {
+    "person_id": "robert-pattinson",
+    "role": "Actor"
+   }
+  ],
+  "producer_names": [],
+  "production_company_ids": [
+   "warner-bros",
+   "legendary"
+  ],
+  "other_cast_names": [],
+  "crew_names": {},
+  "release_date": "2026-12-18",
+  "release_date_status": "confirmed",
+  "release_status": "upcoming",
+  "release_type": "Theatrical (paid previews from 16 Dec in premium formats)",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s26",
+   "s27"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "premada-oorali",
+  "title": "Premada Oorali",
+  "alternative_titles": [],
+  "language": "Kannada",
+  "release_languages": [
+   "Kannada"
+  ],
+  "industry": "kannada",
+  "genre": [
+   "Family drama"
+  ],
+  "credits": [
+   {
+    "person_id": "manoj-kumar-kannada",
+    "role": "Director"
+   },
+   {
+    "person_id": "shree-raam",
+    "role": "Actor"
+   },
+   {
+    "person_id": "rangayana-raghu",
+    "role": "Actor"
+   }
+  ],
+  "producer_names": [],
+  "production_company_ids": [],
+  "other_cast_names": [
+   "Tapaswini Poonaccha",
+   "Ramika Shivu"
+  ],
+  "crew_names": {},
+  "release_date": "2026-09-25",
+  "release_date_status": "released",
+  "release_status": "released",
+  "release_type": "Theatrical",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s29",
+   "s31"
+  ],
+  "image": null
+ },
+ {
+  "film_id": "happy-raj",
+  "title": "Happy Raj",
+  "alternative_titles": [],
+  "language": "Tamil",
+  "release_languages": [
+   "Tamil"
+  ],
+  "industry": "tamil",
+  "genre": [],
+  "credits": [
+   {
+    "person_id": "gv-prakash-kumar",
+    "role": "Actor"
+   }
+  ],
+  "producer_names": [],
+  "production_company_ids": [],
+  "other_cast_names": [],
+  "crew_names": {},
+  "release_date": "2026-03-27",
+  "release_date_status": "released",
+  "release_status": "released",
+  "release_type": "Theatrical",
+  "production_locations": [],
+  "official_links": [],
+  "overview_source_ids": [
+   "s33",
+   "s34"
+  ],
+  "image": null
+ }
 ]

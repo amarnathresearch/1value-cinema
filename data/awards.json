@@ -1,0 +1,20 @@
+[
+ {
+  "award_id": "aw001",
+  "event": "31st International Film Festival of Kerala (IFFK)",
+  "kind": "festival-selection",
+  "category": "International Competition",
+  "film_id": "padayaatra",
+  "person_ids": [
+   "adoor-gopalakrishnan"
+  ],
+  "date": "2026-12-11",
+  "result": "selected",
+  "note": "World premiere in competition (11–18 December 2026). No result yet.",
+  "source_ids": [
+   "s11",
+   "s12"
+  ],
+  "verification_status": "official"
+ }
+]

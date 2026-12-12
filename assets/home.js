@@ -54,6 +54,13 @@
         <div class="grid" id="peopleGrid"></div>
       </div></section>
 
+      <section id="stats" class="section"><div class="wrap">
+        <p class="eyebrow mono">Industry, research and evidence statistics</p>
+        <div class="head-row"><h2 class="h2 serif">How much is documented, and how solid it is.</h2>
+          <p>Observed counts come straight from records; confidence levels are our analysis. <a class="link-arrow" href="compare.html">Compare films</a></p></div>
+        ${window.OVStats ? OVStats.homeStats(db) : ''}
+      </div></section>
+
       <section id="industry" class="section band"><div class="wrap">
         <p class="eyebrow mono">Cinema industry developments</p>
         <div class="head-row"><h2 class="h2 serif">Rights, courts and the business around films.</h2>

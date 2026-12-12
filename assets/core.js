@@ -4,7 +4,7 @@
   'use strict';
 
   const FILES = ['taxonomy', 'films', 'people', 'companies', 'sources', 'updates', 'timeline_events',
-    'financial_records', 'discrepancies', 'originality', 'legal_cases', 'corrections'];
+    'financial_records', 'discrepancies', 'originality', 'legal_cases', 'corrections', 'characters', 'awards'];
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const byDateDesc = (k) => (a, b) => (b[k] || '').localeCompare(a[k] || '');
@@ -64,6 +64,26 @@
       const ex = list.find((x) => x.film_id === f.film_id);
       if (ex) ex.roles.push(c.role); else list.push({ film_id: f.film_id, roles: [c.role] });
     }));
+    // Characters and awards
+    db.character = map(db.characters, 'character_id');
+    db.filmChars = {}; db.personChars = {};
+    db.characters.forEach((ch) => ch.portrayals.forEach((pt) => {
+      (db.filmChars[pt.film_id] = db.filmChars[pt.film_id] || []).push({ ch, pt });
+      if (pt.person_id) (db.personChars[pt.person_id] = db.personChars[pt.person_id] || []).push({ ch, pt });
+    }));
+    db.filmAwards = group(db.awards, 'film_id');
+    db.personAwards = {};
+    db.awards.forEach((a) => a.person_ids.forEach((id) => (db.personAwards[id] = db.personAwards[id] || []).push(a)));
+    // Collaboration network: people who share a film credit
+    db.collaborators = {};
+    db.films.forEach((f) => {
+      const ids = [...new Set((f.credits || []).map((c) => c.person_id))];
+      ids.forEach((a) => ids.forEach((b) => {
+        if (a === b) return;
+        const m = (db.collaborators[a] = db.collaborators[a] || {});
+        (m[b] = m[b] || []).includes(f.film_id) || m[b].push(f.film_id);
+      }));
+    });
     db.lastUpdated = {};
     db.films.forEach((f) => {
       // "Last updated" = newest publication date among the film's developments.
@@ -117,6 +137,7 @@
   /* ---------- small renderers ---------- */
   const filmHref = (id) => `film.html?id=${encodeURIComponent(id)}`;
   const personHref = (id) => `person.html?id=${encodeURIComponent(id)}`;
+  const charHref = (id) => `character.html?id=${encodeURIComponent(id)}`;
 
   function vlabel(db, key) {
     const l = db.taxonomy.verification_labels[key] || { label: key, description: '' };
@@ -256,7 +277,7 @@
 
   /* ---------- shared header/footer for inner pages ---------- */
   function chrome(active) {
-    const links = [['updates.html', 'Updates'], ['films.html', 'Films'], ['people.html', 'People'], ['index.html#research', 'Research'], ['method.html', 'Our method']];
+    const links = [['updates.html', 'Updates'], ['films.html', 'Films'], ['people.html', 'People'], ['characters.html', 'Characters'], ['compare.html', 'Compare'], ['method.html', 'Our method']];
     const h = document.getElementById('site-header');
     if (h) h.innerHTML = `<a class="skip" href="#main">Skip to content</a><nav class="wrap" aria-label="Main">
       <a class="brand" href="index.html"><span class="serif">1value</span><span class="mono" style="color:var(--accent)">Cinema</span></a>
@@ -276,5 +297,5 @@
   const money = (r) => `${r.currency === 'INR' ? '₹' : r.currency + ' '}${r.amount.toLocaleString('en-IN', { minimumFractionDigits: r.amount % 1 ? 2 : 0, maximumFractionDigits: 2 })} ${r.unit || ''}`.trim();
   global.OV = { money, loadAll, esc, fmtDate, byDateDesc, byDateAsc, todayISO, daysBetween, WINDOWS, filmActivity, personActivity,
     independentOrigins, vlabel, sourceLinks, filmLinks, personLinks, updateItem, filmCard, directorNames, castNames, releaseText,
-    activityChart, chrome, filmHref, personHref, fail, imageFigure, avatar, credit };
+    activityChart, chrome, filmHref, personHref, charHref, fail, imageFigure, avatar, credit };
 })(window);

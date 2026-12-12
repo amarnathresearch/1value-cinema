@@ -192,7 +192,12 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .srow .nd{display:block}
 .hbars{display:flex;flex-direction:column;gap:8px}
 .hbar{display:grid;grid-template-columns:minmax(110px,38%) minmax(60px,1fr) 44px;gap:10px;align-items:center;font-size:13px}
-.hbars.wide .hbar{grid-template-columns:minmax(120px,30%) minmax(60px,1fr) 210px}
+.hbars.wide{gap:14px}
+.hbars.wide .hbar{grid-template-columns:minmax(40px,1fr) 210px;row-gap:4px}
+.hbars.wide .hbar-l{grid-column:1/-1}
+.hbars.wide .hbar-v{overflow-wrap:anywhere}
+@media(max-width:480px){.hbars.wide .hbar{grid-template-columns:1fr}.hbars.wide .hbar-v{text-align:left}}
+.hbars.wide .hbar-t{grid-column:auto;order:0}
 .hbar-l{color:var(--muted)}
 .hbar-t{height:8px;background:var(--line-2);border-radius:4px;overflow:hidden}.hbar-t i{display:block;height:100%}
 .hbar-v{text-align:right;font-variant-numeric:tabular-nums}
@@ -203,5 +208,12 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .dimlist li span{color:var(--dim);font-size:11px}
 @media(max-width:560px){.dimlist{columns:1}.hbar{grid-template-columns:1fr auto}.hbar-t{grid-column:1/-1;order:3}}
 .paper .stat{background:#F3F0E8;border-color:var(--paper-line)}
+.donut{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.donut svg{width:150px;height:150px;flex:0 0 auto}
+.donut ul{list-style:none;margin:0;padding:0;flex:1 1 180px;font-size:13px}
+.donut li{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line-2)}
+.donut li i{width:10px;height:10px;border-radius:2px;flex:0 0 auto}
+.donut li span{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums}
+.hbar-l a{color:var(--text)}
 /* phones (kept last so it wins) */
 @media(max-width:640px){.wrap{padding:0 20px}.navlinks{gap:14px 18px;font-size:14px}.nav-cta{display:none!important}.head-media > figure{flex:0 1 200px;max-width:200px}}

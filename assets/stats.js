@@ -171,15 +171,15 @@
       <div class="panel-grid">
         ${panel('Release', row('Original date', rh.original ? fmtDate(rh.original) : ND) + row('Current date', rh.current ? `${fmtDate(rh.current)} <span class="nd">${esc(OV.releaseText(f).status)}</span>` : 'Not announced') + row('Postponements', rh.postponements) + rh.vacated.map((e) => row('Vacated date', `${fmtDate(e.event_date)} <span class="nd">${OV.sourceLinks(db, e.source_ids)}</span>`)).join('') + row('Compared with tracked films', `average ${avgPost.toFixed(1)} postponements ${kindTag('analytical')}`), 'observed')}
         ${panel('Cast, crew and languages', row('Principal actors credited', actors) + row('Other named cast', (f.other_cast_names || []).length) + Object.entries(roles).map(([r, n]) => row(esc(r), n)).join('') + row('Original language', esc(f.language)) + row('Release languages', (f.release_languages || []).length ? `${f.release_languages.length} <span class="nd">${esc(f.release_languages.join(', '))}</span>` : ND), 'observed')}
-        ${panel('Production', row('Production duration', ND) + row('Shooting days', ND) + row('Documented locations', (f.production_locations || []).length || ND) + row('Delays and reshoots', ND) + row('Marketing developments', (db.filmUpdates[id] || []).filter((u) => u.category === 'promotion').length) + row('Awards and nominations', ND), 'observed')}
+        ${panel('Production', row('Production duration', ND) + row('Shooting days', ND) + row('Documented locations', (f.production_locations || []).length || ND) + row('Delays and reshoots', ND) + row('Marketing developments', (db.filmUpdates[id] || []).filter((u) => u.category === 'promotion').length) + row('Awards, nominations and selections', (db.filmAwards[id] || []).length ? (db.filmAwards[id] || []).map((a) => `${esc(db.taxonomy.award_kinds[a.kind])}: ${esc(a.event)}`).join('<br>') : ND), 'observed')}
         ${panel('Rights and distribution', row('Theatrical, overseas, OTT, satellite or music deals', rights.length ? rights.map(money).join('<br>') : ND) + row('Rights developments on record', allTime.byGroup.rights), 'reported')}
       </div>
 
       ${panel('Box office and budget', `
-        ${coll.length ? hbars(coll.map((r) => ({ label: `${esc(r.scope)}`, value: r.amount, color: confColor[r.confidence_level], r })), (x) => money(x.r), true) : `<p class="nd">No collection figures recorded.</p>`}
+        ${coll.length ? Object.entries(coll.reduce((m, r) => ((m[r.metric_key] = m[r.metric_key] || []).push(r), m), {})).map(([k, rs]) => `<h4 class="mono nd" style="margin:14px 0 8px">${esc(db.taxonomy.metric_keys[k])}</h4>` + hbars(rs.map((r) => ({ label: `${esc(r.scope)}`, value: r.amount, color: confColor[r.confidence_level], r })), (x) => money(x.r), true)).join('') : `<p class="nd">No collection figures recorded.</p>`}
         <div class="srow" style="margin-top:12px"><span>Reported budget</span><span>${budget.length ? budget.map(money).join('<br>') : ND}</span></div>
         <div class="srow"><span>Profitability</span><span>Not calculated <span class="nd">Gross collection minus a reported budget is not profit; full costs and revenue shares are not disclosed.</span></span></div>
-        <p class="nd" style="margin:10px 0 0">Colour shows confidence: <span style="color:#7FC8A9">official</span> · <span style="color:#8FB8E8">reported</span> · <span style="color:#D9C27A">tracker estimate</span> · <span style="color:#E58C7A">unverified</span>. Different scopes (day, net, gross, worldwide) are not comparable with each other.</p>`, 'reported')}
+        <p class="nd" style="margin:10px 0 0">Colour shows confidence: <span style="color:#7FC8A9">official</span> · <span style="color:#8FB8E8">reported</span> · <span style="color:#D9C27A">tracker estimate</span> · <span style="color:#E58C7A">unverified</span>. Each group has its own scale; figures in different groups are not comparable.</p>`, 'reported')}
 
       <div class="panel-grid">
         ${panel('Evidence quality', `
@@ -232,7 +232,7 @@
     return `<div class="stat-grid">
       ${t('Films tracked', db.films.length, `${n(['in-production'])} in production · ${n(['upcoming', 'postponed'])} awaiting release · ${n(['released'])} released`)}
       ${t('Films with recent developments', recent, 'last 30 days')}
-      ${t('People tracked', db.people.length, 'Characters: not yet tracked')}
+      ${t('People tracked', db.people.length, `${db.characters.length} characters · ${db.characters.reduce((n, c) => n + c.portrayals.length, 0)} portrayals`)}
       ${t('Documented updates', db.updates.length, `${db.sources.length} sources collected`)}
       ${t('Research investigations', db.originality.length + db.legal_cases.length, `${done} with a documented relationship`)}
       ${t('Real-world connections', rwEntities, 'people, cases, books and traditional sources')}
@@ -241,5 +241,142 @@
     </div>`;
   }
 
-  global.OVStats = { filmDashboard, mountFilm, glance };
+
+  /* ---------- shared chart helpers ---------- */
+  const PALETTE = ['#F2A93B', '#8FB8E8', '#7FC8A9', '#D9A6E8', '#E58C7A', '#D9C27A', '#5B6472', '#B7BDC7'];
+  function donut(rows, label) {
+    rows = rows.filter((r) => r.value > 0);
+    const total = rows.reduce((s, r) => s + r.value, 0);
+    if (!total) return `<p class="nd">No records.</p>`;
+    const R = 60, C = 2 * Math.PI * R; let off = 0;
+    const arcs = rows.map((r, i) => { const len = C * r.value / total; const a = `<circle r="${R}" cx="80" cy="80" fill="none" stroke="${PALETTE[i % PALETTE.length]}" stroke-width="26" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"><title>${esc(r.label)}: ${r.value}</title></circle>`; off += len; return a; }).join('');
+    return `<div class="donut"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(label)}">${arcs}<text x="80" y="86" text-anchor="middle" fill="#E8E4DA" font-size="22" font-family="Newsreader, Georgia, serif">${total}</text></svg>
+      <ul>${rows.map((r, i) => `<li><i style="background:${PALETTE[i % PALETTE.length]}"></i>${esc(r.label)}<span>${r.value} · ${Math.round(100 * r.value / total)}%</span></li>`).join('')}</ul></div>`;
+  }
+  const countBy = (arr, fn) => arr.reduce((m, x) => { [].concat(fn(x)).filter(Boolean).forEach((k) => { m[k] = (m[k] || 0) + 1; }); return m; }, {});
+  const toRows = (m) => Object.entries(m).sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value }));
+
+  /* ---------- collaboration network ---------- */
+  function network(db, personId) {
+    const me = db.person[personId];
+    const collab = db.collaborators[personId] || {};
+    const films = [...new Set(Object.values(collab).flat())];
+    if (!films.length) return `<div class="empty">No shared credits recorded.</div>`;
+    const people = Object.keys(collab).sort((a, b) => collab[b].length - collab[a].length || db.person[a].name.localeCompare(db.person[b].name)).slice(0, 24);
+    const W = 640, H = 460, cx = W / 2, cy = H / 2;
+    const filmPos = {}; films.forEach((f, i) => { const a = (2 * Math.PI * i) / films.length - Math.PI / 2; filmPos[f] = [cx + 110 * Math.cos(a), cy + 90 * Math.sin(a)]; });
+    if (films.length === 1) filmPos[films[0]] = [cx, cy - 70];
+    const pPos = {}; people.forEach((p, i) => { const a = (2 * Math.PI * i) / people.length - Math.PI / 2; pPos[p] = [cx + 250 * Math.cos(a), cy + 195 * Math.sin(a)]; });
+    const col = {}; films.forEach((f, i) => { col[f] = PALETTE[i % PALETTE.length]; });
+    let edges = films.map((f) => `<line x1="${cx}" y1="${cy}" x2="${filmPos[f][0]}" y2="${filmPos[f][1]}" stroke="${col[f]}" stroke-width="2"/>`).join('');
+    people.forEach((p) => collab[p].forEach((f) => { edges += `<line x1="${filmPos[f][0]}" y1="${filmPos[f][1]}" x2="${pPos[p][0]}" y2="${pPos[p][1]}" stroke="${col[f]}" stroke-opacity=".45"/>`; }));
+    const fNodes = films.map((f) => `<a href="${OV.filmHref(f)}"><rect x="${filmPos[f][0] - 62}" y="${filmPos[f][1] - 13}" width="124" height="26" rx="13" fill="#11151b" stroke="${col[f]}"/><text x="${filmPos[f][0]}" y="${filmPos[f][1] + 4}" text-anchor="middle" fill="#E8E4DA" font-size="11">${esc(db.film[f].title.slice(0, 20))}</text></a>`).join('');
+    const pNodes = people.map((p) => { const [x, y] = pPos[p]; const anchor = x < cx - 20 ? 'end' : x > cx + 20 ? 'start' : 'middle'; const dx = anchor === 'end' ? -8 : anchor === 'start' ? 8 : 0;
+      return `<a href="${OV.personHref(p)}"><circle cx="${x}" cy="${y}" r="5" fill="#B7BDC7"/><text x="${x + dx}" y="${y + (anchor === 'middle' ? (y < cy ? -9 : 16) : 4)}" text-anchor="${anchor}" fill="#B7BDC7" font-size="11">${esc(db.person[p].name)}</text></a>`; }).join('');
+    const more = Object.keys(collab).length - people.length;
+    return `<div class="chart-box" style="padding:8px"><svg viewBox="-60 0 ${W + 120} ${H}" role="img" aria-label="Collaboration network of ${esc(me.name)}">${edges}${fNodes}${pNodes}
+      <circle cx="${cx}" cy="${cy}" r="9" fill="#F2A93B"/><text x="${cx}" y="${cy + 26}" text-anchor="middle" fill="#E8E4DA" font-size="13" font-family="Newsreader, Georgia, serif">${esc(me.name)}</text></svg></div>
+      <p class="nd">${Object.keys(collab).length} collaborators through ${films.length} film${films.length === 1 ? '' : 's'} on record${more > 0 ? `; ${more} more not drawn` : ''}. Built only from shared credits in 1value records.</p>`;
+  }
+
+  /* ---------- person career dashboard ---------- */
+  function personDashboard(db, p) {
+    const today = todayISO();
+    const credits = (db.personCredits[p.person_id] || []).map((c) => ({ ...c, f: db.film[c.film_id] }));
+    const released = credits.filter((c) => c.f.release_date && c.f.release_date <= today).sort((a, b) => a.f.release_date.localeCompare(b.f.release_date));
+    const upcoming = credits.filter((c) => !c.f.release_date || c.f.release_date > today);
+    const active = credits.filter((c) => (db.filmUpdates[c.film_id] || []).some((u) => u.event_date <= today && daysBetween(u.event_date, today) <= 90));
+    const awards = (db.personAwards[p.person_id] || []).concat(credits.flatMap((c) => (db.filmAwards[c.film_id] || []).filter((a) => !a.person_ids.includes(p.person_id))));
+    const cases = db.personCases[p.person_id] || [];
+    const collabN = Object.keys(db.collaborators[p.person_id] || {}).length;
+    const chars = db.personChars[p.person_id] || [];
+    const byYear = countBy(credits, (c) => c.f.release_date ? c.f.release_date.slice(0, 4) : 'Date TBA');
+    const byLang = countBy(credits, (c) => c.f.language);
+    const byGenre = countBy(credits, (c) => c.f.genre.length ? c.f.genre : ['Not recorded']);
+    const byRole = countBy(credits, (c) => [...new Set(c.roles)]);
+    const tl = [];
+    credits.forEach((c) => { if (c.f.release_date) tl.push({ date: c.f.release_date, text: `${c.f.release_date > today ? 'Scheduled release' : 'Release'}: ${c.f.title} (${[...new Set(c.roles)].join(', ')})`, href: OV.filmHref(c.film_id) }); });
+    awards.forEach((a) => tl.push({ date: a.date, text: `${db.taxonomy.award_kinds[a.kind]}: ${a.event}, ${db.film[a.film_id].title}`, href: OV.filmHref(a.film_id) }));
+    (db.personUpdates[p.person_id] || []).forEach((u) => tl.push({ date: u.event_date, text: u.headline, href: OV.filmHref(u.film_ids[0]) + '#updates' }));
+    tl.sort((a, b) => a.date.localeCompare(b.date));
+    const ft = (c) => c ? `<a href="${OV.filmHref(c.film_id)}">${esc(c.f.title)}</a> <span class="nd">${esc(fmtDate(c.f.release_date))}</span>` : ND;
+    return `<div class="dash">
+      <p class="nd" style="margin:0 0 12px">All counts cover films in the 1value records only, not a complete career. Media mentions are not a measure of career quality or popularity.</p>
+      <div class="stat-grid">
+        ${tile('observed', 'Films on record', credits.length, toRows(byRole).map((r) => `${r.value} as ${r.label.toLowerCase()}`).join(' · '))}
+        ${tile('observed', 'Upcoming films', upcoming.length, upcoming.map((c) => esc(c.f.title)).join(', ') || 'None on record')}
+        ${tile('observed', 'Active projects', active.length, 'films with a development in the last 90 days')}
+        ${tile('observed', 'Collaborators', collabN, 'people sharing a film credit')}
+        ${tile('observed', 'Awards and selections', awards.length, awards.length ? 'including selections of their films' : 'None documented')}
+        ${tile('observed', 'Legal records', cases.length, cases.length ? esc(cases.map((c) => db.taxonomy.legal_stages[c.current_stage]).join(', ')) : 'None on record')}
+      </div>
+      <div class="panel-grid">
+        ${panel('Career span', row('First film on record', ft(released[0])) + row('Latest released film', ft(released[released.length - 1])) + row('Next scheduled', upcoming.length ? upcoming.sort((a, b) => (a.f.release_date || '9999').localeCompare(b.f.release_date || '9999')).map((c) => `<a href="${OV.filmHref(c.film_id)}">${esc(c.f.title)}</a> <span class="nd">${esc(OV.releaseText(c.f).date)} · ${esc(OV.releaseText(c.f).status)}</span>`).join('<br>') : ND) + row('Characters portrayed', chars.length ? chars.map(({ ch }) => `<a href="${OV.charHref(ch.character_id)}">${esc(ch.name)}</a>`).join(', ') : ND), 'observed')}
+        ${panel('Films by year', hbars(toRows(byYear).sort((a, b) => a.label.localeCompare(b.label))), 'observed')}
+      </div>
+      <div class="panel-grid">
+        ${panel('Films by language', donut(toRows(byLang), 'Films by language'), 'observed')}
+        ${panel('Genre distribution', hbars(toRows(byGenre)), 'observed')}
+      </div>
+      ${panel('Career timeline', tl.length ? `<ol class="timeline">${tl.map((t) => `<li class="${t.date > today ? 'future' : ''}"><span class="t-date">${esc(fmtDate(t.date))}</span><p><a href="${t.href}">${esc(t.text)}</a></p></li>`).join('')}</ol>` : ND, 'observed')}
+      ${panel('Collaboration network', network(db, p.person_id), 'observed')}
+    </div>`;
+  }
+
+  /* ---------- homepage: industry, research and evidence statistics ---------- */
+  function homeStats(db) {
+    const today = todayISO();
+    const inW = (u, d) => u.event_date <= today && (d == null || daysBetween(u.event_date, today) <= d);
+    const groups = Object.entries(CAT_GROUPS);
+    const label = { production: 'Production', release: 'Release and marketing', financial: 'Financial', rights: 'Rights and distribution', legal: 'Legal', industry: 'Awards and industry' };
+    const claims = db.films.flatMap((f) => claimsFor(db, f));
+    const lab = (k) => claims.filter((c) => c.label === k).length;
+    const conf = ['high', 'medium', 'low', 'insufficient', 'superseded'];
+    const statuses = countBy(db.originality, (o) => INVESTIGATION_STATUS[o.relation] || 'No conclusion');
+    return `<div class="panel-grid">
+      ${panel('Industry statistics', `<div class="table-box"><table><thead><tr><th scope="col">Developments</th><th scope="col" class="num">30 days</th><th scope="col" class="num">1 year</th><th scope="col" class="num">All time</th></tr></thead><tbody>
+        ${groups.map(([g, cats]) => { const u = db.updates.filter((x) => cats.includes(x.category)); return `<tr><td>${label[g]}</td><td class="num">${u.filter((x) => inW(x, 30)).length}</td><td class="num">${u.filter((x) => inW(x, 365)).length}</td><td class="num">${u.filter((x) => inW(x, null)).length}</td></tr>`; }).join('')}
+        </tbody></table></div><p class="nd">Counted by event date. Repeat reports of one announcement count once.</p>`, 'observed')}
+      ${panel('Research statistics', row('Originality investigations', db.originality.length) + Object.entries(statuses).map(([k, v]) => row(`· ${esc(k)}`, v)).join('') + row('Research dimensions analysed', `0 of ${55 * db.films.length} <span class="nd">55 dimensions × ${db.films.length} films</span>`) + row('Characters tracked', db.characters.length) + row('Real-world connections', db.originality.filter((o) => ['biographical-source', 'traditional-source', 'licensed-adaptation'].includes(o.relation)).length + db.legal_cases.length) + row('Interpretations published', 0), 'analytical')}
+      ${panel('Evidence and discrepancies', row('Claims recorded', claims.length) + row('Supported', claims.length - lab('disputed') - lab('unverified') - lab('superseded')) + row('Disputed', lab('disputed')) + row('Unverified', lab('unverified')) + row('Superseded, kept on record', lab('superseded')) + row('Open discrepancies', `<a href="method.html#discrepancies">${db.discrepancies.filter((d) => d.resolution_status === 'unresolved').length}</a>`) + `<div style="margin-top:12px">${hbars(conf.map((k) => ({ label: { high: 'High confidence', medium: 'Medium', low: 'Low', insufficient: 'Insufficient evidence', superseded: 'Superseded' }[k], value: claims.filter((c) => c.confidence === k).length, color: { high: '#7FC8A9', medium: '#8FB8E8', low: '#D9C27A', insufficient: '#E58C7A', superseded: '#5B6472' }[k] })))}</div>`, 'analytical')}
+    </div>`;
+  }
+
+  /* ---------- comparison and benchmarking ---------- */
+  function compare(db) {
+    const today = todayISO();
+    const films = db.films.slice();
+    const t = (f) => `<a href="${OV.filmHref(f.film_id)}">${esc(f.title)}</a>`;
+    const devRows = films.map((f) => { const u = db.filmUpdates[f.film_id] || []; return { f, dev: u.length, art: u.reduce((s, x) => s + x.source_ids.length, 0), orig: OV.independentOrigins(db, [...new Set(u.flatMap((x) => x.source_ids))]).size, disc: (db.entityDisc[f.film_id] || []).length, rh: releaseHistory(db, f) }; }).sort((a, b) => b.dev - a.dev);
+    const metricPanels = Object.entries(db.taxonomy.metric_keys).map(([k, name]) => {
+      const recs = db.financial_records.filter((r) => r.metric_key === k);
+      if (!recs.length) return '';
+      const dates = [...new Set(recs.map((r) => r.as_of))];
+      return panel(esc(name), hbars(recs.sort((a, b) => b.amount - a.amount).map((r) => ({ label: `${esc(db.film[r.film_id].title)} <span class="nd">${esc(r.scope)}</span>`, value: r.amount, color: { official: '#7FC8A9', reported: '#8FB8E8', estimated: '#D9C27A', unverified: '#E58C7A' }[r.confidence_level], r })), (x) => `${OV.money(x.r)} <span class="nd">${esc(db.taxonomy.confidence_levels[x.r.confidence_level].split(' (')[0])} · ${OV.sourceLinks(db, x.r.source_ids)}</span>`, true)
+        + `<p class="nd" style="margin:10px 0 0">${dates.length > 1 ? `Figures are as of different dates (${dates.map((d) => fmtDate(d)).join(', ')}), so films are at different points in their runs. ` : ''}Same film appearing twice means sources disagree.</p>`, 'reported');
+    }).join('');
+    const byYear = countBy(db.updates.filter((u) => u.event_date <= today), (u) => u.event_date.slice(0, 4));
+    const charKinds = countBy(db.characters, (c) => db.taxonomy.character_kinds[c.kind]);
+    return `
+      ${panel('Developments per film', hbars(devRows.map((r) => ({ label: t(r.f), value: r.dev })), (x) => `${x.value}`) + `<div class="table-box" style="margin-top:16px"><table><thead><tr><th scope="col">Film</th><th scope="col" class="num">Developments</th><th scope="col" class="num">Source articles</th><th scope="col" class="num">Independent origins</th><th scope="col" class="num">Discrepancies</th></tr></thead><tbody>${devRows.map((r) => `<tr><td>${t(r.f)}</td><td class="num">${r.dev}</td><td class="num">${r.art}</td><td class="num">${r.orig}</td><td class="num">${r.disc}</td></tr>`).join('')}</tbody></table></div>`, 'observed')}
+      ${panel('Release postponements', `<div class="table-box"><table><thead><tr><th scope="col">Film</th><th scope="col">Industry</th><th scope="col">Original date</th><th scope="col">Current date</th><th scope="col" class="num">Postponements</th><th scope="col" class="num">Shift</th></tr></thead><tbody>${devRows.slice().sort((a, b) => b.rh.postponements - a.rh.postponements || (b.rh.shift || 0) - (a.rh.shift || 0)).map(({ f, rh }) => `<tr><td>${t(f)}</td><td>${esc(db.taxonomy.industries[f.industry])}</td><td class="num">${rh.original ? esc(fmtDate(rh.original)) : 'TBA'}</td><td class="num">${f.release_date ? esc(fmtDate(f.release_date)) : 'TBA'}</td><td class="num">${rh.postponements}</td><td class="num">${rh.shift != null ? `${rh.shift} days` : (rh.status === 'tba' && rh.postponements ? 'Open' : '—')}</td></tr>`).join('')}</tbody></table></div>`, 'observed')}
+      <div class="panel-grid">
+        ${panel('Films by industry', donut(toRows(countBy(films, (f) => db.taxonomy.industries[f.industry])), 'Films by industry'), 'observed')}
+        ${panel('Films by release status', donut(toRows(countBy(films, (f) => ({ released: 'Released', upcoming: 'Upcoming', postponed: 'Postponed, no date', 'in-production': 'In production' }[f.release_status]))), 'Films by status'), 'observed')}
+      </div>
+      <div class="panel-grid">
+        ${panel('Genres across films', hbars(toRows(countBy(films, (f) => f.genre.length ? f.genre : ['Not recorded']))), 'observed')}
+        ${panel('Developments by year', hbars(toRows(byYear).sort((a, b) => a.label.localeCompare(b.label))), 'observed')}
+      </div>
+      <h2 class="serif" style="font-size:30px;margin:40px 0 8px">Reported figures, compared only like with like</h2>
+      <p class="nd" style="margin:0 0 16px">Each chart holds one definition (opening day India net, worldwide gross to date, budget). Gross and net, day-one and lifetime, are never mixed in one chart. All amounts are in Indian rupees as reported.</p>
+      <div class="panel-grid">${metricPanels}</div>
+      <div class="panel-grid">
+        ${panel('Originality records by type', hbars(toRows(countBy(db.originality, (o) => db.taxonomy.originality_relations[o.relation]))) + row('Similarity investigations published', 0) + row('Music similarity investigations published', 0), 'observed')}
+        ${panel('Characters and representation', donut(toRows(charKinds), 'Characters by kind') + row('Real people portrayed', db.characters.filter((c) => c.kind === 'real-person').length) + row('Films portraying the same person or event', ND), 'observed')}
+      </div>
+      ${panel('Not yet comparable', row('Production duration across films', ND) + row('Rights disclosures (OTT, satellite, audio, overseas)', ND) + row('Budgets by language and genre', `${db.financial_records.filter((r) => r.metric_key === 'budget').length} budget claims for ${new Set(db.financial_records.filter((r) => r.metric_key === 'budget').map((r) => r.film_id)).size} films: too few to compare`) + row('Source attribution practices', ND), 'observed')}`;
+  }
+
+  global.OVStats = { filmDashboard, mountFilm, glance, personDashboard, homeStats, compare };
 })(window);

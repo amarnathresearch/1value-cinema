@@ -1,16 +1,255 @@
 [
-  {"financial_record_id":"f001","film_id":"eetha","financial_category":"Production budget","amount":90,"unit":"crore","currency":"INR","figure_type":"budget","scope":"Total budget (claimed)","as_of":"2026-12-04","source_ids":["s08"],"confidence_level":"unverified","date_reported":"2026-12-04","note":"Attributed to trade analyst Rohit Jaiswal. Not disclosed by the producers."},
-  {"financial_record_id":"f002","film_id":"eetha","financial_category":"Theatrical collections","amount":5.82,"unit":"crore","currency":"INR","figure_type":"net","scope":"India, day 1","as_of":"2026-12-04","source_ids":["s05"],"confidence_level":"estimated","date_reported":"2026-12-05","note":"Bollywood Hungama figure. Conflicts with the Sacnilk figure; see Discrepancies."},
-  {"financial_record_id":"f003","film_id":"eetha","financial_category":"Theatrical collections","amount":6.15,"unit":"crore","currency":"INR","figure_type":"net","scope":"India, day 1","as_of":"2026-12-04","source_ids":["s06"],"confidence_level":"estimated","date_reported":"2026-12-05","note":"Sacnilk figure as cited by Asianet Newsable. Conflicts with the Bollywood Hungama figure; see Discrepancies."},
-  {"financial_record_id":"f004","film_id":"eetha","financial_category":"Theatrical collections","amount":60.50,"unit":"crore","currency":"INR","figure_type":"net","scope":"India net, Hindi, to 11 Dec 2026 (day 8)","as_of":"2026-12-11","source_ids":["s07"],"confidence_level":"estimated","date_reported":"2026-12-12","note":null},
-  {"financial_record_id":"f005","film_id":"eetha","financial_category":"Theatrical collections","amount":81.04,"unit":"crore","currency":"INR","figure_type":"gross","scope":"Worldwide gross, to 11 Dec 2026","as_of":"2026-12-11","source_ids":["s07"],"confidence_level":"estimated","date_reported":"2026-12-12","note":null},
-  {"financial_record_id":"f006","film_id":"ramayana-part-1","financial_category":"Theatrical collections","amount":127.50,"unit":"crore","currency":"INR","figure_type":"gross","scope":"Worldwide gross, opening day (5 Nov 2026)","as_of":"2026-11-05","source_ids":["s10"],"confidence_level":"reported","date_reported":"2026-11-06","note":null},
-  {"financial_record_id":"f007","film_id":"ramayana-part-1","financial_category":"Theatrical collections","amount":1000,"unit":"crore","currency":"INR","figure_type":"gross","scope":"Worldwide gross, first 8 days (milestone crossed)","as_of":"2026-11-12","source_ids":["s09"],"confidence_level":"official","date_reported":"2026-11-13","note":"Producer-declared milestone. Official, but not an audited account."},
-  {"financial_record_id":"f008","film_id":"ramayana-part-1","financial_category":"Theatrical collections","amount":1929.80,"unit":"crore","currency":"INR","figure_type":"gross","scope":"Worldwide gross, to 11 Dec 2026 (day 37)","as_of":"2026-12-11","source_ids":["s07"],"confidence_level":"estimated","date_reported":"2026-12-12","note":null},
-  {"financial_record_id":"f009","film_id":"ramayana-part-1","financial_category":"Theatrical collections","amount":812.50,"unit":"crore","currency":"INR","figure_type":"net","scope":"India net, Hindi version, to 11 Dec 2026","as_of":"2026-12-11","source_ids":["s07"],"confidence_level":"estimated","date_reported":"2026-12-12","note":null},
-  {"financial_record_id":"f010","film_id":"train","financial_category":"Theatrical collections","amount":1.90,"unit":"crore","currency":"INR","figure_type":"net","scope":"India, day 1","as_of":"2026-12-04","source_ids":["s15","s16"],"confidence_level":"estimated","date_reported":"2026-12-04","note":null},
-  {"financial_record_id":"f011","film_id":"premada-oorali","financial_category":"Production budget","amount":3,"unit":"crore","currency":"INR","figure_type":"budget","scope":"Total budget (reported)","as_of":"2026-10-26","source_ids":["s29"],"confidence_level":"reported","date_reported":"2026-10-26","note":"Conflicts with the ₹2.5 crore report; see Discrepancies."},
-  {"financial_record_id":"f012","film_id":"premada-oorali","financial_category":"Production budget","amount":2.5,"unit":"crore","currency":"INR","figure_type":"budget","scope":"Total budget (reported)","as_of":"2026-10-13","source_ids":["s30"],"confidence_level":"reported","date_reported":"2026-10-13","note":"Conflicts with the ₹3 crore report; see Discrepancies."},
-  {"financial_record_id":"f013","film_id":"premada-oorali","financial_category":"Theatrical collections","amount":133.97,"unit":"crore","currency":"INR","figure_type":"gross","scope":"Worldwide gross, 39 days (to 2 Nov 2026), Sacnilk","as_of":"2026-11-02","source_ids":["s31"],"confidence_level":"estimated","date_reported":"2026-11-02","note":"Conflicts with another tracker for the same period; see Discrepancies."},
-  {"financial_record_id":"f014","film_id":"premada-oorali","financial_category":"Theatrical collections","amount":154.32,"unit":"crore","currency":"INR","figure_type":"gross","scope":"Worldwide gross, day 39, tracker Jerin Georgekutty","as_of":"2026-11-03","source_ids":["s32"],"confidence_level":"estimated","date_reported":"2026-11-03","note":"Conflicts with Sacnilk for the same period; see Discrepancies."}
+ {
+  "financial_record_id": "f001",
+  "film_id": "eetha",
+  "financial_category": "Production budget",
+  "amount": 90,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "budget",
+  "scope": "Total budget (claimed)",
+  "as_of": "2026-12-04",
+  "source_ids": [
+   "s08"
+  ],
+  "confidence_level": "unverified",
+  "date_reported": "2026-12-04",
+  "note": "Attributed to trade analyst Rohit Jaiswal. Not disclosed by the producers.",
+  "metric_key": "budget"
+ },
+ {
+  "financial_record_id": "f002",
+  "film_id": "eetha",
+  "financial_category": "Theatrical collections",
+  "amount": 5.82,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "net",
+  "scope": "India, day 1",
+  "as_of": "2026-12-04",
+  "source_ids": [
+   "s05"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-12-05",
+  "note": "Bollywood Hungama figure. Conflicts with the Sacnilk figure; see Discrepancies.",
+  "metric_key": "india-net-day1"
+ },
+ {
+  "financial_record_id": "f003",
+  "film_id": "eetha",
+  "financial_category": "Theatrical collections",
+  "amount": 6.15,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "net",
+  "scope": "India, day 1",
+  "as_of": "2026-12-04",
+  "source_ids": [
+   "s06"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-12-05",
+  "note": "Sacnilk figure as cited by Asianet Newsable. Conflicts with the Bollywood Hungama figure; see Discrepancies.",
+  "metric_key": "india-net-day1"
+ },
+ {
+  "financial_record_id": "f004",
+  "film_id": "eetha",
+  "financial_category": "Theatrical collections",
+  "amount": 60.5,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "net",
+  "scope": "India net, Hindi, to 11 Dec 2026 (day 8)",
+  "as_of": "2026-12-11",
+  "source_ids": [
+   "s07"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-12-12",
+  "note": null,
+  "metric_key": "india-net-to-date"
+ },
+ {
+  "financial_record_id": "f005",
+  "film_id": "eetha",
+  "financial_category": "Theatrical collections",
+  "amount": 81.04,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "gross",
+  "scope": "Worldwide gross, to 11 Dec 2026",
+  "as_of": "2026-12-11",
+  "source_ids": [
+   "s07"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-12-12",
+  "note": null,
+  "metric_key": "worldwide-gross-to-date"
+ },
+ {
+  "financial_record_id": "f006",
+  "film_id": "ramayana-part-1",
+  "financial_category": "Theatrical collections",
+  "amount": 127.5,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "gross",
+  "scope": "Worldwide gross, opening day (5 Nov 2026)",
+  "as_of": "2026-11-05",
+  "source_ids": [
+   "s10"
+  ],
+  "confidence_level": "reported",
+  "date_reported": "2026-11-06",
+  "note": null,
+  "metric_key": "worldwide-gross-day1"
+ },
+ {
+  "financial_record_id": "f007",
+  "film_id": "ramayana-part-1",
+  "financial_category": "Theatrical collections",
+  "amount": 1000,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "gross",
+  "scope": "Worldwide gross, first 8 days (milestone crossed)",
+  "as_of": "2026-11-12",
+  "source_ids": [
+   "s09"
+  ],
+  "confidence_level": "official",
+  "date_reported": "2026-11-13",
+  "note": "Producer-declared milestone. Official, but not an audited account.",
+  "metric_key": "worldwide-gross-milestone"
+ },
+ {
+  "financial_record_id": "f008",
+  "film_id": "ramayana-part-1",
+  "financial_category": "Theatrical collections",
+  "amount": 1929.8,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "gross",
+  "scope": "Worldwide gross, to 11 Dec 2026 (day 37)",
+  "as_of": "2026-12-11",
+  "source_ids": [
+   "s07"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-12-12",
+  "note": null,
+  "metric_key": "worldwide-gross-to-date"
+ },
+ {
+  "financial_record_id": "f009",
+  "film_id": "ramayana-part-1",
+  "financial_category": "Theatrical collections",
+  "amount": 812.5,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "net",
+  "scope": "India net, Hindi version, to 11 Dec 2026",
+  "as_of": "2026-12-11",
+  "source_ids": [
+   "s07"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-12-12",
+  "note": null,
+  "metric_key": "india-net-to-date"
+ },
+ {
+  "financial_record_id": "f010",
+  "film_id": "train",
+  "financial_category": "Theatrical collections",
+  "amount": 1.9,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "net",
+  "scope": "India, day 1",
+  "as_of": "2026-12-04",
+  "source_ids": [
+   "s15",
+   "s16"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-12-04",
+  "note": null,
+  "metric_key": "india-net-day1"
+ },
+ {
+  "financial_record_id": "f011",
+  "film_id": "premada-oorali",
+  "financial_category": "Production budget",
+  "amount": 3,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "budget",
+  "scope": "Total budget (reported)",
+  "as_of": "2026-10-26",
+  "source_ids": [
+   "s29"
+  ],
+  "confidence_level": "reported",
+  "date_reported": "2026-10-26",
+  "note": "Conflicts with the ₹2.5 crore report; see Discrepancies.",
+  "metric_key": "budget"
+ },
+ {
+  "financial_record_id": "f012",
+  "film_id": "premada-oorali",
+  "financial_category": "Production budget",
+  "amount": 2.5,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "budget",
+  "scope": "Total budget (reported)",
+  "as_of": "2026-10-13",
+  "source_ids": [
+   "s30"
+  ],
+  "confidence_level": "reported",
+  "date_reported": "2026-10-13",
+  "note": "Conflicts with the ₹3 crore report; see Discrepancies.",
+  "metric_key": "budget"
+ },
+ {
+  "financial_record_id": "f013",
+  "film_id": "premada-oorali",
+  "financial_category": "Theatrical collections",
+  "amount": 133.97,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "gross",
+  "scope": "Worldwide gross, 39 days (to 2 Nov 2026), Sacnilk",
+  "as_of": "2026-11-02",
+  "source_ids": [
+   "s31"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-11-02",
+  "note": "Conflicts with another tracker for the same period; see Discrepancies.",
+  "metric_key": "worldwide-gross-to-date"
+ },
+ {
+  "financial_record_id": "f014",
+  "film_id": "premada-oorali",
+  "financial_category": "Theatrical collections",
+  "amount": 154.32,
+  "unit": "crore",
+  "currency": "INR",
+  "figure_type": "gross",
+  "scope": "Worldwide gross, day 39, tracker Jerin Georgekutty",
+  "as_of": "2026-11-03",
+  "source_ids": [
+   "s32"
+  ],
+  "confidence_level": "estimated",
+  "date_reported": "2026-11-03",
+  "note": "Conflicts with Sacnilk for the same period; see Discrepancies.",
+  "metric_key": "worldwide-gross-to-date"
+ }
 ]

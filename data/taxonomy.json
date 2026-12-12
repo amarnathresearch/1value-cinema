@@ -1,146 +1,164 @@
 {
-  "verification_labels": {
-    "official": {
-      "label": "Officially confirmed",
-      "description": "Announced by the production house, distributor, festival or the person concerned, on the record. Official is not the same as audited."
-    },
-    "court": {
-      "label": "Court or government record",
-      "description": "Taken directly from a court order, filing or government record."
-    },
-    "reported": {
-      "label": "Independently reported",
-      "description": "Reported by an established publication with its own reporting, but not confirmed on the record by the parties."
-    },
-    "estimate": {
-      "label": "Industry estimate",
-      "description": "A figure from a box-office tracker or trade analyst. Methods differ and figures are not audited."
-    },
-    "unverified": {
-      "label": "Unverified report",
-      "description": "A claim attributed to unnamed sources, buzz or a single analyst, with no corroboration yet."
-    },
-    "disputed": {
-      "label": "Disputed",
-      "description": "Credible sources disagree. Both claims are shown; see the discrepancy record."
-    },
-    "corrected": {
-      "label": "Corrected",
-      "description": "We changed this record after publication. The correction log says what changed and why."
-    },
-    "superseded": {
-      "label": "Superseded",
-      "description": "Replaced by a later development (for example, a new release date). Kept for the record, not deleted."
-    }
+ "verification_labels": {
+  "official": {
+   "label": "Officially confirmed",
+   "description": "Announced by the production house, distributor, festival or the person concerned, on the record. Official is not the same as audited."
   },
-  "categories": {
-    "announcement": "Film announcements",
-    "casting": "Casting",
-    "production": "Direction and production",
-    "shooting": "Shooting schedules",
-    "music-rights": "Music and audio rights",
-    "distribution": "Distribution rights",
-    "promotion": "Trailers and promotional releases",
-    "release-date": "Release-date announcements",
-    "box-office": "Box-office developments",
-    "ott-satellite": "OTT and satellite rights",
-    "legal": "Legal disputes",
-    "awards-industry": "Awards and industry developments"
+  "court": {
+   "label": "Court or government record",
+   "description": "Taken directly from a court order, filing or government record."
   },
-  "industry_developments_categories": [
-    "legal",
-    "awards-industry",
-    "distribution",
-    "ott-satellite",
-    "music-rights"
-  ],
-  "industries": {
-    "tamil": "Tamil cinema",
-    "telugu": "Telugu cinema",
-    "malayalam": "Malayalam cinema",
-    "kannada": "Kannada cinema",
-    "hindi": "Hindi cinema",
-    "other-indian": "Other Indian cinema",
-    "international": "International cinema"
+  "reported": {
+   "label": "Independently reported",
+   "description": "Reported by an established publication with its own reporting, but not confirmed on the record by the parties."
   },
-  "timeline_stages": {
-    "announcement": "Initial announcement",
-    "story": "Story and script development",
-    "casting": "Director and cast announcements",
-    "pre-production": "Pre-production",
-    "financing": "Financing and production arrangements",
-    "filming": "Principal photography",
-    "wrap": "Shooting completion",
-    "reshoots": "Reshoots and production changes",
-    "post-production": "Music and post-production",
-    "promotion": "Trailer and promotional campaigns",
-    "release": "Release",
-    "box-office": "Box-office developments",
-    "rights": "OTT, satellite and other rights",
-    "dispute": "Subsequent developments and disputes"
+  "estimate": {
+   "label": "Industry estimate",
+   "description": "A figure from a box-office tracker or trade analyst. Methods differ and figures are not audited."
   },
-  "category_to_stage": {
-    "announcement": "announcement",
-    "casting": "casting",
-    "production": "post-production",
-    "shooting": "filming",
-    "music-rights": "rights",
-    "distribution": "rights",
-    "promotion": "promotion",
-    "release-date": "release",
-    "box-office": "box-office",
-    "ott-satellite": "rights",
-    "legal": "dispute",
-    "awards-industry": "dispute"
+  "unverified": {
+   "label": "Unverified report",
+   "description": "A claim attributed to unnamed sources, buzz or a single analyst, with no corroboration yet."
   },
-  "confidence_levels": {
-    "official": "Official (declared by the producer or distributor, not audited)",
-    "reported": "Reported",
-    "estimated": "Estimated (tracker or analyst)",
-    "unverified": "Unverified"
+  "disputed": {
+   "label": "Disputed",
+   "description": "Credible sources disagree. Both claims are shown; see the discrepancy record."
   },
-  "figure_types": {
-    "gross": "Gross collection",
-    "net": "Net collection",
-    "budget": "Budget",
-    "rights-value": "Rights value",
-    "fee": "Fee",
-    "distributor-share": "Distributor share"
+  "corrected": {
+   "label": "Corrected",
+   "description": "We changed this record after publication. The correction log says what changed and why."
   },
-  "originality_relations": {
-    "licensed-adaptation": "Licensed adaptation",
-    "credited-inspiration": "Credited inspiration",
-    "traditional-source": "Traditional or public-domain source",
-    "biographical-source": "Based on a real person's life",
-    "common-trope": "Common trope",
-    "unexplained-similarity": "Unexplained similarity (under review)",
-    "alleged-unlicensed-use": "Alleged unlicensed use"
-  },
-  "legal_stages": {
-    "allegation": "Allegation (public statement)",
-    "complaint": "Complaint or FIR filed",
-    "civil-suit-filed": "Civil suit filed",
-    "charges": "Charges framed",
-    "court-proceeding": "Court proceedings under way",
-    "interim-order": "Interim order (not a final finding)",
-    "final-judgment": "Final judgment",
-    "acquittal": "Acquittal",
-    "settled": "Settled"
-  },
-  "image_licenses": {
-    "CC0": "Public domain dedication (CC0)",
-    "CC BY 4.0": "Creative Commons Attribution 4.0",
-    "CC BY-SA 4.0": "Creative Commons Attribution-ShareAlike 4.0",
-    "CC BY 3.0": "Creative Commons Attribution 3.0",
-    "CC BY-SA 3.0": "Creative Commons Attribution-ShareAlike 3.0",
-    "CC BY 2.0": "Creative Commons Attribution 2.0",
-    "CC BY-SA 2.0": "Creative Commons Attribution-ShareAlike 2.0",
-    "press-kit": "Official press kit, media use permitted",
-    "permission": "Written permission from the rights holder",
-    "own-work": "Taken or made by 1value"
-  },
-  "image_licenses_needing_note": [
-    "press-kit",
-    "permission"
-  ]
+  "superseded": {
+   "label": "Superseded",
+   "description": "Replaced by a later development (for example, a new release date). Kept for the record, not deleted."
+  }
+ },
+ "categories": {
+  "announcement": "Film announcements",
+  "casting": "Casting",
+  "production": "Direction and production",
+  "shooting": "Shooting schedules",
+  "music-rights": "Music and audio rights",
+  "distribution": "Distribution rights",
+  "promotion": "Trailers and promotional releases",
+  "release-date": "Release-date announcements",
+  "box-office": "Box-office developments",
+  "ott-satellite": "OTT and satellite rights",
+  "legal": "Legal disputes",
+  "awards-industry": "Awards and industry developments"
+ },
+ "industry_developments_categories": [
+  "legal",
+  "awards-industry",
+  "distribution",
+  "ott-satellite",
+  "music-rights"
+ ],
+ "industries": {
+  "tamil": "Tamil cinema",
+  "telugu": "Telugu cinema",
+  "malayalam": "Malayalam cinema",
+  "kannada": "Kannada cinema",
+  "hindi": "Hindi cinema",
+  "other-indian": "Other Indian cinema",
+  "international": "International cinema"
+ },
+ "timeline_stages": {
+  "announcement": "Initial announcement",
+  "story": "Story and script development",
+  "casting": "Director and cast announcements",
+  "pre-production": "Pre-production",
+  "financing": "Financing and production arrangements",
+  "filming": "Principal photography",
+  "wrap": "Shooting completion",
+  "reshoots": "Reshoots and production changes",
+  "post-production": "Music and post-production",
+  "promotion": "Trailer and promotional campaigns",
+  "release": "Release",
+  "box-office": "Box-office developments",
+  "rights": "OTT, satellite and other rights",
+  "dispute": "Subsequent developments and disputes"
+ },
+ "category_to_stage": {
+  "announcement": "announcement",
+  "casting": "casting",
+  "production": "post-production",
+  "shooting": "filming",
+  "music-rights": "rights",
+  "distribution": "rights",
+  "promotion": "promotion",
+  "release-date": "release",
+  "box-office": "box-office",
+  "ott-satellite": "rights",
+  "legal": "dispute",
+  "awards-industry": "dispute"
+ },
+ "confidence_levels": {
+  "official": "Official (declared by the producer or distributor, not audited)",
+  "reported": "Reported",
+  "estimated": "Estimated (tracker or analyst)",
+  "unverified": "Unverified"
+ },
+ "figure_types": {
+  "gross": "Gross collection",
+  "net": "Net collection",
+  "budget": "Budget",
+  "rights-value": "Rights value",
+  "fee": "Fee",
+  "distributor-share": "Distributor share"
+ },
+ "originality_relations": {
+  "licensed-adaptation": "Licensed adaptation",
+  "credited-inspiration": "Credited inspiration",
+  "traditional-source": "Traditional or public-domain source",
+  "biographical-source": "Based on a real person's life",
+  "common-trope": "Common trope",
+  "unexplained-similarity": "Unexplained similarity (under review)",
+  "alleged-unlicensed-use": "Alleged unlicensed use"
+ },
+ "legal_stages": {
+  "allegation": "Allegation (public statement)",
+  "complaint": "Complaint or FIR filed",
+  "civil-suit-filed": "Civil suit filed",
+  "charges": "Charges framed",
+  "court-proceeding": "Court proceedings under way",
+  "interim-order": "Interim order (not a final finding)",
+  "final-judgment": "Final judgment",
+  "acquittal": "Acquittal",
+  "settled": "Settled"
+ },
+ "image_licenses": {
+  "CC0": "Public domain dedication (CC0)",
+  "CC BY 4.0": "Creative Commons Attribution 4.0",
+  "CC BY-SA 4.0": "Creative Commons Attribution-ShareAlike 4.0",
+  "CC BY 3.0": "Creative Commons Attribution 3.0",
+  "CC BY-SA 3.0": "Creative Commons Attribution-ShareAlike 3.0",
+  "CC BY 2.0": "Creative Commons Attribution 2.0",
+  "CC BY-SA 2.0": "Creative Commons Attribution-ShareAlike 2.0",
+  "press-kit": "Official press kit, media use permitted",
+  "permission": "Written permission from the rights holder",
+  "own-work": "Taken or made by 1value"
+ },
+ "image_licenses_needing_note": [
+  "press-kit",
+  "permission"
+ ],
+ "metric_keys": {
+  "budget": "Reported production budget",
+  "india-net-day1": "Opening day, India net",
+  "india-net-to-date": "India net to date",
+  "worldwide-gross-to-date": "Worldwide gross to date",
+  "worldwide-gross-day1": "Opening day, worldwide gross",
+  "worldwide-gross-milestone": "Worldwide gross milestone"
+ },
+ "character_kinds": {
+  "fictional": "Fictional character",
+  "mythological": "Mythological or traditional figure",
+  "real-person": "Real person portrayed"
+ },
+ "award_kinds": {
+  "festival-selection": "Festival selection",
+  "nomination": "Nomination",
+  "win": "Award won"
+ }
 }

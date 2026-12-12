@@ -12,6 +12,8 @@ Static site on GitHub Pages (custom domain in `CNAME`). No build step: pages loa
 | `updates.html` | Every update, filterable by industry, category, verification label and text, paginated |
 | `films.html`, `film.html?id=` | Film directory and profile: overview, timeline, updates, production, financial intelligence, creative and music originality, themes, legal, discrepancies, activity chart, sources |
 | `people.html`, `person.html?id=` | People directory and profile: filmography (derived from credits), updates, activity chart, legal matters, sources |
+| `characters.html`, `character.html?id=` | Character directory and profile: films, portrayals, actors, relationships, sourced real-world inspiration |
+| `compare.html` | Benchmarks across films: developments, postponements, distributions, and reported figures compared only within one definition |
 | `method.html` | Verification labels, activity score formula, financial and legal rules, editorial workflow, all discrepancies, correction log, open data links |
 
 ## Data model (`data/`)
@@ -22,11 +24,13 @@ Records are connected by id and never duplicated. One update can link many films
 |---|---|
 | `films.json` | Film: titles, language, industry, credits (`person_id` + role), companies, release date and date status (`confirmed` / `expected` / `tba` / `released`) |
 | `people.json` | Person: name, professions, biography (only from sources), photo (only if licensed) |
+| `characters.json` | Characters (fictional, mythological, real person) with sourced portrayals, relationships and inspiration |
+| `awards.json` | Awards, nominations and festival selections |
 | `companies.json` | Production companies |
 | `sources.json` | Source: publisher, title, URL, publication date and its precision, type, access date, and `derived_from` for copies of the same wire report or tracker |
 | `updates.json` | Update: headline, summary, separate `event_date` and `publication_date`, category, film and person ids, sources, verification label |
 | `timeline_events.json` | Film milestones not already covered by an update (for example vacated release dates) |
-| `financial_records.json` | Amount, currency, figure type (gross, net, budget, rights value, fee, distributor share), scope, confidence, sources |
+| `financial_records.json` | Comparable `metric_key`, amount, currency, figure type (gross, net, budget, rights value, fee, distributor share), scope, confidence, sources |
 | `discrepancies.json` | Two conflicting claims with their sources, an explanation and a resolution status |
 | `originality.json` | Creative and music originality records, with a relation type such as licensed adaptation or alleged unlicensed use |
 | `legal_cases.json` | Cases with each stage (allegation, complaint, suit, charges, interim order, judgment, acquittal) and a caveat |

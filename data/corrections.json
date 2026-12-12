@@ -14,5 +14,13 @@
     "entity_id": "t003",
     "kind": "clarification",
     "description": "Eetha: the 28 August 2026 date comes from film database listings, not an official announcement, so it is no longer counted as a postponement in the film's statistics. The record itself is kept."
+  },
+  {
+    "correction_id": "c003",
+    "date": "2026-12-13",
+    "entity_type": "platform",
+    "entity_id": "all",
+    "kind": "addition",
+    "description": "Added 16 characters with sourced portrayals, 7 supporting cast members of Ramayana: Part I, one festival selection (Padayaatra at IFFK), and comparable metric keys on financial records. Two new sources."
   }
 ]
