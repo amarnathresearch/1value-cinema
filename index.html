@@ -8,12 +8,12 @@
 <title>1value Cinema | Beyond the Screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
 :root{--accent:#F2A93B}
 html{scroll-behavior:smooth}
 body{margin:0;background:#11151b}
 .tile.hidden{display:none!important}
-@media(max-width:640px){.navtext{display:none}}
 #empty{display:none;margin:24px 0 0;color:#4A4A4A}
 a{color:#E8E4DA;text-decoration:none}a:hover{color:#F2A93B}
 .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
@@ -33,12 +33,13 @@ input::placeholder{color:#8C93A0}
 <span class="serif" style="font-size: 26px; font-weight: 500">1value</span>
 <span class="mono" style="color: var(--accent)">Cinema</span>
 </a>
-<div class="navlinks" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<div class="navlinks" style="display: flex; flex-wrap: wrap; align-items: center; font-size: 15px">
+<a class="navtext" href="updates.html">Updates</a>
+<a class="navtext" href="films.html">Films</a>
+<a class="navtext" href="people.html">People</a>
 <a class="navtext" href="#research">Research</a>
-<a class="navtext" href="#investigations">Investigations</a>
-<a class="navtext" href="#people">People</a>
-<a class="navtext" href="#method">Our method</a>
-<a href="#research" style="border: 1px solid #3A414D; padding: 10px 18px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Explore research</a>
+<a class="navtext" href="method.html">Our method</a>
+<a class="nav-cta" href="#latest" style="border: 1px solid #3A414D; padding: 10px 18px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Latest updates</a>
 </div>
 </nav>
 </header>
@@ -51,32 +52,32 @@ input::placeholder{color:#8C93A0}
 <p style="margin: 28px 0 0; font-size: 19px; color: #B7BDC7; max-width: 560px">An independent research desk on how films are made, financed, written, scored and received. Every claim is sourced, every estimate is labelled, and the gaps are shown, not hidden.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px">
 <a href="#research" style="background: var(--accent); color: #11151b; font-weight: 600; padding: 14px 24px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Explore our research →</a>
-<a href="#method" style="border: 1px solid #3A414D; padding: 14px 24px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Our methodology</a>
+<a href="method.html" style="border: 1px solid #3A414D; padding: 14px 24px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Our methodology</a>
 </div>
 </div>
 <!-- evidence specimen card -->
 <aside aria-label="Example of how a claim is presented" style="flex: 1 1 360px; min-width: 0; background: #171C24; border: 1px solid #2A313C; border-radius: 4px; padding: 28px; box-sizing: border-box">
 <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px dashed #333A46">
-<span class="mono" style="color: #8C93A0">Case file · specimen</span>
-<span class="mono" style="color: #8C93A0">[FILM TITLE]</span>
+<span class="mono" style="color: #8C93A0">Case file · live record</span>
+<a id="spec-film" class="mono" style="color: #8C93A0" href="films.html">Film record</a>
 </div>
 <div style="padding: 20px 0; border-bottom: 1px dashed #333A46">
 <p class="mono" style="margin: 0 0 6px; color: #8C93A0; font-size: 11px">Claim</p>
-<p class="serif" style="margin: 0; font-size: 22px; line-height: 1.3">Reported production budget: [figure]</p>
+<p id="spec-claim" class="serif" style="margin: 0; font-size: 22px; line-height: 1.3">Reported figures are shown with their sources</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 20px 0; border-bottom: 1px dashed #333A46">
 <div>
 <p class="mono" style="margin: 0 0 6px; color: #8C93A0; font-size: 11px">Sources</p>
-<p style="margin: 0; font-size: 15px">Trade press · Studio filing</p>
+<p id="spec-sources" style="margin: 0; font-size: 15px">Trade press · Official statements</p>
 </div>
 <div>
 <p class="mono" style="margin: 0 0 6px; color: #8C93A0; font-size: 11px">Discrepancy</p>
-<p style="margin: 0; font-size: 15px">Figures disagree</p>
+<p id="spec-disc" style="margin: 0; font-size: 15px">Shown side by side</p>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 20px">
 <span class="mono" style="font-size: 11px; color: #8C93A0">Confidence</span>
-<span class="mono" style="font-size: 11px; padding: 5px 10px; border: 1px solid var(--accent); color: var(--accent); border-radius: 2px">Reported, not verified</span>
+<span id="spec-label" class="mono" style="font-size: 11px; padding: 5px 10px; border: 1px solid var(--accent); color: var(--accent); border-radius: 2px">Reported, not verified</span>
 </div>
 </aside>
 </section>
@@ -86,12 +87,16 @@ input::placeholder{color:#8C93A0}
 <form id="searchForm" class="wrap" role="search" style="padding-top: 36px; padding-bottom: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
 <label for="q" class="mono" style="color: #8C93A0; flex: 0 0 auto">Search the desk</label>
 <div style="flex: 999 1 420px; min-width: 0; display: flex; border: 1px solid #3A414D; border-radius: 2px">
-<input id="q" type="search" aria-describedby="searchHint" placeholder="Try “music originality” or “rights”" style="flex: 1; min-width: 0; background: transparent; border: 0; color: #E8E4DA; font: inherit; font-size: 17px; padding: 14px 16px; outline: none">
+<input id="q" type="search" aria-describedby="searchHint" placeholder="Search films, people, updates or research areas" style="flex: 1; min-width: 0; background: transparent; border: 0; color: #E8E4DA; font: inherit; font-size: 17px; padding: 14px 16px; outline: none">
 <button type="submit" style="background: transparent; color: #E8E4DA; border: 0; border-left: 1px solid #3A414D; padding: 0 22px; font: inherit; cursor: pointer; min-height: 48px">Search</button>
 </div>
-<p id="searchHint" style="flex: 1 1 260px; margin: 0; font-size: 13px; color: #8C93A0">First release covers research areas. Film and people records are coming next.</p>
+<p id="searchHint" style="flex: 1 1 260px; margin: 0; font-size: 13px; color: #8C93A0">Searches linked film, people and update records, plus the research areas below.</p>
 </form>
+<div class="wrap" style="padding-bottom: 8px"><div id="searchResults" class="search-results" aria-live="polite"></div></div>
 </section>
+
+<!-- RECORDS (rendered from /data) -->
+<div id="records"><p class="wrap loading">Loading research records…</p></div>
 
 <!-- APPROACH -->
 <section id="method" class="wrap" style="padding-top: 112px; padding-bottom: 112px">
@@ -224,7 +229,7 @@ input::placeholder{color:#8C93A0}
 <h2 class="serif" style="margin: 0 0 16px; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15">Cast and crew, on the record.</h2>
 <p style="margin: 0; color: #B7BDC7">Profiles built to the same standard as everything else: sourced, dated and open to correction.</p>
 </div>
-<a href="#standards" style="color: var(--accent); min-height: 44px; display: inline-flex; align-items: center">Read our standards →</a>
+<a href="method.html" style="color: var(--accent); min-height: 44px; display: inline-flex; align-items: center">Read our standards →</a>
 </div>
 </section>
 
@@ -254,27 +259,14 @@ input::placeholder{color:#8C93A0}
 <p style="margin: 8px 0 0; color: #8C93A0; font-size: 14px">Independent cinema intelligence and research.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
-<a href="#research">Research</a><a href="#investigations">Investigations</a><a href="#people">People</a><a href="#method">Our method</a>
+<a href="updates.html">Updates</a><a href="films.html">Films</a><a href="people.html">People</a><a href="#research">Research</a><a href="method.html">Our method</a>
 </div>
 <p class="mono" style="margin: 0; color: #8C93A0; font-size: 11px; flex-basis: 100%">© <span id="year">2026</span> 1value Cinema</p>
 </footer>
 
 </div>
 </main>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-(function(){
- var form=document.getElementById('searchForm'),input=document.getElementById('q'),
-     tiles=[].slice.call(document.querySelectorAll('#pillars .tile')),empty=document.getElementById('empty');
- function filter(scroll){
-  var q=input.value.trim().toLowerCase(),shown=0;
-  tiles.forEach(function(t){var m=!q||t.textContent.toLowerCase().indexOf(q)>-1;t.classList.toggle('hidden',!m);if(m)shown++;});
-  empty.style.display=shown?'none':'block';
-  if(scroll)document.getElementById('research').scrollIntoView({behavior:'smooth'});
- }
- form.addEventListener('submit',function(e){e.preventDefault();filter(true);});
- input.addEventListener('input',function(){filter(false);});
-})();
-</script>
+<script src="assets/core.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

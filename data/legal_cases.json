@@ -1,0 +1,9 @@
+[
+  {"case_id":"lc001","title":"Ilaiyaraaja v. makers of Happy Raj (copyright, civil suit)","forum":"Madras High Court","film_ids":["happy-raj"],"person_ids":["ilaiyaraaja"],
+   "stages":[
+     {"stage":"civil-suit-filed","date":null,"description":"Composer files a civil suit alleging unlicensed adaptation of his song.","source_ids":["s33"]},
+     {"stage":"interim-order","date":"2026-07-06","description":"Justice M. Kumaresh Babu restrains use of the song 'until further orders', finding a prima facie case. Notices issued to the director and producer.","source_ids":["s33"]}
+   ],
+   "current_stage":"interim-order","outcome":null,"verification_status":"reported",
+   "caveat":"An interim order is not a final judgment. No finding of infringement has been recorded."}
+]

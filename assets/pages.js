@@ -1,0 +1,246 @@
+/* Inner pages. Each page declares <body data-page="...">. */
+(function () {
+  'use strict';
+  const { esc, fmtDate, byDateDesc, byDateAsc, todayISO } = OV;
+  const page = document.body.dataset.page;
+  const main = document.getElementById('main');
+  const params = new URLSearchParams(location.search);
+  OV.chrome({ updates: 'updates.html', films: 'films.html', film: 'films.html', people: 'people.html', person: 'people.html', method: 'method.html' }[page]);
+
+  OV.loadAll().then((db) => {
+    ({ updates: updatesPage, films: filmsPage, film: filmPage, people: peoplePage, person: personPage, method: methodPage }[page])(db);
+    if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+  }).catch((e) => OV.fail(main, e));
+
+  const head = (eyebrow, title, lede) => `<header class="page-head"><div class="wrap"><p class="eyebrow mono">${eyebrow}</p><h1 class="serif">${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div></header>`;
+  const chipRow = (id, label, items, current) => `<div class="chips" role="group" aria-label="${esc(label)}" id="${id}">${items.map(([k, v]) => `<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="${k === current}">${esc(v)}</button>`).join('')}</div>`;
+  function onChip(id, fn) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.k); });
+  }
+  const WIN = [['30d', '30 days'], ['1y', '1 year'], ['5y', '5 years'], ['all', 'All time']];
+
+  /* ---------------- updates feed ---------------- */
+  function updatesPage(db) {
+    const st = { ind: params.get('industry') || 'all', cat: params.get('category') || 'all', label: 'all', q: '', page: 1 };
+    const PER = 10;
+    main.innerHTML = head('Latest cinema updates', 'Every development, sourced.', 'One record per real-world development, linked to its films, people and original articles. Repeat reports of the same press release are attached as extra sources, not new updates.') +
+      `<div class="wrap" style="padding-top:36px">
+        <div class="toolbar"><label class="sr" for="uq">Search updates</label><div class="field"><input id="uq" type="search" placeholder="Search headlines and summaries"></div>
+          <label class="sr" for="ucat">Category</label><div class="field" style="flex:0 1 280px"><select id="ucat"><option value="all">All categories</option>${Object.entries(db.taxonomy.categories).map(([k, v]) => `<option value="${k}"${k === st.cat ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+          <label class="sr" for="ulab">Verification</label><div class="field" style="flex:0 1 240px"><select id="ulab"><option value="all">All verification labels</option>${Object.entries(db.taxonomy.verification_labels).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select></div></div>
+        ${chipRow('uind', 'Industry', [['all', 'All']].concat(Object.entries(db.taxonomy.industries)), st.ind)}
+        <p class="note" id="ucount" role="status"></p><ul class="updates" id="ulist"></ul>
+        <nav class="toolbar" aria-label="Pages" id="upager" style="margin-top:24px"></nav></div>`;
+    const sorted = db.updates.slice().sort(byDateDesc('publication_date'));
+    function draw() {
+      const q = st.q.toLowerCase();
+      const rows = sorted.filter((u) => (st.ind === 'all' || u.industries.includes(st.ind)) && (st.cat === 'all' || u.category === st.cat)
+        && (st.label === 'all' || u.verification_status === st.label) && (!q || (u.headline + ' ' + u.summary).toLowerCase().includes(q)));
+      const pages = Math.max(1, Math.ceil(rows.length / PER)); st.page = Math.min(st.page, pages);
+      document.getElementById('ucount').textContent = `${rows.length} update${rows.length === 1 ? '' : 's'}${pages > 1 ? ` · page ${st.page} of ${pages}` : ''}`;
+      document.getElementById('ulist').innerHTML = rows.length ? rows.slice((st.page - 1) * PER, st.page * PER).map((u) => OV.updateItem(db, u)).join('') : '<li class="empty">No updates match these filters.</li>';
+      document.getElementById('upager').innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button class="chip" type="button" data-p="${i + 1}" aria-pressed="${i + 1 === st.page}">${i + 1}</button>`).join('') : '';
+    }
+    document.getElementById('uq').addEventListener('input', (e) => { st.q = e.target.value; st.page = 1; draw(); });
+    document.getElementById('ucat').addEventListener('change', (e) => { st.cat = e.target.value; st.page = 1; draw(); });
+    document.getElementById('ulab').addEventListener('change', (e) => { st.label = e.target.value; st.page = 1; draw(); });
+    document.getElementById('upager').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.page = +b.dataset.p; draw(); window.scrollTo({ top: document.getElementById('ulist').offsetTop - 120 }); });
+    onChip('uind', (k) => { st.ind = k; st.page = 1; draw(); });
+    draw();
+  }
+
+  /* ---------------- films directory ---------------- */
+  function filmsPage(db) {
+    const st = { ind: 'all', status: 'all', q: '', sort: 'updated' };
+    main.innerHTML = head('Film records', 'Films on the research desk.', 'Each film is a structured profile: timeline, production, money, originality, interpretation and disputes, all sourced.') +
+      `<div class="wrap" style="padding-top:36px"><div class="toolbar"><label class="sr" for="fq">Search films</label><div class="field"><input id="fq" type="search" placeholder="Search by title or alternative title"></div>
+        <label class="sr" for="fst">Release status</label><div class="field" style="flex:0 1 220px"><select id="fst"><option value="all">Any status</option><option value="upcoming">Upcoming</option><option value="released">Released</option><option value="postponed">Postponed</option></select></div>
+        <label class="sr" for="fso">Sort</label><div class="field" style="flex:0 1 220px"><select id="fso"><option value="updated">Recently updated</option><option value="release">Release date</option><option value="title">Title A–Z</option></select></div></div>
+        ${chipRow('find', 'Industry', [['all', 'All']].concat(Object.entries(db.taxonomy.industries)), 'all')}
+        <p class="note" id="fcount" role="status"></p><div class="grid" id="fgrid"></div></div>`;
+    function draw() {
+      const q = st.q.toLowerCase();
+      const sorters = { updated: (a, b) => (db.lastUpdated[b.film_id] || '').localeCompare(db.lastUpdated[a.film_id] || ''), release: (a, b) => (a.release_date || '9999').localeCompare(b.release_date || '9999'), title: (a, b) => a.title.localeCompare(b.title) };
+      const rows = db.films.filter((f) => (st.ind === 'all' || f.industry === st.ind) && (st.status === 'all' || f.release_status === st.status)
+        && (!q || [f.title].concat(f.alternative_titles).some((t) => t.toLowerCase().includes(q)))).sort(sorters[st.sort]);
+      document.getElementById('fcount').textContent = `${rows.length} film${rows.length === 1 ? '' : 's'}`;
+      document.getElementById('fgrid').innerHTML = rows.map((f) => OV.filmCard(db, f)).join('') || '<div class="empty">No films match.</div>';
+    }
+    document.getElementById('fq').addEventListener('input', (e) => { st.q = e.target.value; draw(); });
+    document.getElementById('fst').addEventListener('change', (e) => { st.status = e.target.value; draw(); });
+    document.getElementById('fso').addEventListener('change', (e) => { st.sort = e.target.value; draw(); });
+    onChip('find', (k) => { st.ind = k; draw(); });
+    draw();
+  }
+
+  /* ---------------- people directory ---------------- */
+  function peoplePage(db) {
+    const profs = [...new Set(db.people.flatMap((p) => p.professions))].sort();
+    const st = { q: '', prof: 'all' };
+    main.innerHTML = head('People directory', 'The people behind the work.', 'Actors, directors, producers, writers, composers and technicians, each linked to a filmography built from film credits.') +
+      `<div class="wrap" style="padding-top:36px"><div class="toolbar"><label class="sr" for="pq">Search people</label><div class="field"><input id="pq" type="search" placeholder="Search by name"></div>
+        <label class="sr" for="pp">Profession</label><div class="field" style="flex:0 1 260px"><select id="pp"><option value="all">All professions</option>${profs.map((p) => `<option>${esc(p)}</option>`).join('')}</select></div></div>
+        <p class="note" id="pcount" role="status"></p><div class="grid" id="pgrid"></div></div>`;
+    function draw() {
+      const q = st.q.toLowerCase();
+      const rows = db.people.filter((p) => (st.prof === 'all' || p.professions.includes(st.prof)) && (!q || p.name.toLowerCase().includes(q))).sort((a, b) => a.name.localeCompare(b.name));
+      document.getElementById('pcount').textContent = `${rows.length} ${rows.length === 1 ? 'person' : 'people'}`;
+      document.getElementById('pgrid').innerHTML = rows.map((p) => {
+        const credits = db.personCredits[p.person_id] || [];
+        const n = (db.personUpdates[p.person_id] || []).length;
+        return `<a class="card" href="${OV.personHref(p.person_id)}"><div class="sub mono" style="font-size:11px">${esc(p.professions.join(' · '))}</div><h3>${esc(p.name)}</h3>
+          <p>${esc(credits.map((c) => db.film[c.film_id].title).join(', ') || 'No credits recorded')}</p><div class="foot"><span>${credits.length} film${credits.length === 1 ? '' : 's'}</span><span>${n} update${n === 1 ? '' : 's'}</span></div></a>`;
+      }).join('') || '<div class="empty">No people match.</div>';
+    }
+    document.getElementById('pq').addEventListener('input', (e) => { st.q = e.target.value; draw(); });
+    document.getElementById('pp').addEventListener('change', (e) => { st.prof = e.target.value; draw(); });
+    draw();
+  }
+
+  /* ---------------- shared blocks ---------------- */
+  function discBlock(db, list) {
+    if (!list.length) return '<div class="empty">No conflicting claims recorded.</div>';
+    const st = { unresolved: 'Unresolved', resolved: 'Resolved', explained: 'Explained' };
+    return list.map((d) => `<article class="disc"><header><strong>${esc(d.topic)}</strong><span class="vlabel ${d.resolution_status === 'unresolved' ? 'v-disputed' : 'v-reported'}">${st[d.resolution_status]}</span></header>
+      <div class="claims"><div><p class="mono note" style="margin:0 0 6px">Claim A</p><p style="margin:0 0 8px">${esc(d.claim_a)}</p><p class="note" style="margin:0">${OV.sourceLinks(db, d.source_a)}</p></div>
+      <div><p class="mono note" style="margin:0 0 6px">Claim B</p><p style="margin:0 0 8px">${esc(d.claim_b)}</p><p class="note" style="margin:0">${OV.sourceLinks(db, d.source_b)}</p></div></div>
+      <div class="expl">${esc(d.explanation)}${d.resolved_by && d.resolved_by.length ? ` Resolved by: ${OV.sourceLinks(db, d.resolved_by)}.` : ''}</div></article>`).join('');
+  }
+  function legalBlock(db, cases) {
+    if (!cases.length) return '<div class="empty">No legal matters on record.</div>';
+    return cases.map((c) => `<article class="disc"><header><strong>${esc(c.title)}</strong><span class="vlabel v-reported">${esc(db.taxonomy.legal_stages[c.current_stage])}</span></header>
+      <div class="expl" style="border-top:0"><p style="margin:0 0 12px">Forum: ${esc(c.forum)}</p><ol class="timeline" style="margin-left:6px">${c.stages.map((s) => `<li><span class="t-date">${esc(s.date ? fmtDate(s.date) : 'Date not stated')}</span><span class="t-stage">${esc(db.taxonomy.legal_stages[s.stage])}</span><p>${esc(s.description)}</p><span class="note">Source: ${OV.sourceLinks(db, s.source_ids)}</span></li>`).join('')}</ol>
+      <div class="caveat" style="margin-bottom:0">${esc(c.caveat)}</div></div></article>`).join('');
+  }
+  function chartBlock(db, id, updates) {
+    const html = `<div>${chipRow(id + 'w', 'Time window', WIN, 'all')}<div id="${id}"></div><p class="note">Bars compare distinct developments with the number of source articles attached. Many articles about one event still count as one development.</p></div>`;
+    setTimeout(() => {
+      const draw = (k) => { document.getElementById(id).innerHTML = OV.activityChart(db, updates, k); };
+      onChip(id + 'w', draw); draw('all');
+    });
+    return html;
+  }
+  function sourcesBlock(db, ids) {
+    const list = [...new Set(ids)].map((i) => db.source[i]).filter(Boolean).sort(byDateDesc('publication_date'));
+    return `<div class="table-box"><table><thead><tr><th scope="col">Publisher</th><th scope="col">Article</th><th scope="col">Published</th><th scope="col">Type</th><th scope="col">Accessed</th></tr></thead><tbody>
+      ${list.map((s) => `<tr><td>${esc(s.publisher)}${s.derived_from ? `<br><span class="note">via ${esc(s.derived_from)}</span>` : ''}</td><td><a href="${esc(s.original_url)}" target="_blank" rel="noopener noreferrer">${esc(s.article_title)}</a></td><td class="num">${esc(fmtDate(s.publication_date, s.date_precision))}</td><td>${esc(s.source_type)}</td><td class="num">${esc(fmtDate(s.access_date))}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  }
+  const sec = (id, title, body) => `<section class="block" id="${id}"><h2>${title}</h2>${body}</section>`;
+  const profileShell = (headHtml, toc, body) => `${headHtml}<div class="wrap profile"><aside><nav aria-label="On this page"><ul class="toc">${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav></aside><div style="flex:999 1 560px;min-width:0">${body}</div></div>`;
+  const notFound = (what, back) => { main.innerHTML = head('Not found', `No ${what} record with that id.`, `<a class="link-arrow" href="${back}">Back to the directory</a>`); };
+
+  /* ---------------- film profile ---------------- */
+  function filmPage(db) {
+    const f = db.film[params.get('id')]; if (!f) return notFound('film', 'films.html');
+    document.title = `${f.title} | 1value Cinema`;
+    const today = todayISO();
+    const ups = (db.filmUpdates[f.film_id] || []).slice().sort(byDateDesc('publication_date'));
+    const rel = OV.releaseText(f);
+    const crew = (role) => (f.credits || []).filter((c) => c.role === role).map((c) => `<a href="${OV.personHref(c.person_id)}">${esc(db.person[c.person_id].name)}</a>`);
+    const castLinks = crew('Actor').concat((f.other_cast_names || []).map(esc));
+    const fact = (k, v) => `<div><dt class="mono note">${k}</dt><dd>${v || '<span class="note">Not yet recorded</span>'}</dd></div>`;
+
+    // Timeline = stored milestones + every update (fanned out, not copied)
+    const stageOf = (u) => db.taxonomy.category_to_stage[u.category];
+    const tl = db.filmEvents[f.film_id] ? db.filmEvents[f.film_id].map((e) => ({ date: e.event_date, stage: e.event_type, text: e.description, src: e.source_ids, status: e.verification_status, kind: 'event' })) : [];
+    ups.forEach((u) => tl.push({ date: u.event_date, stage: stageOf(u), text: u.headline, src: u.source_ids, status: u.verification_status, kind: 'update' }));
+    tl.sort((a, b) => a.date.localeCompare(b.date) || (a.kind === 'event' ? -1 : 1));
+
+    const fin = (db.filmFinance[f.film_id] || []).slice().sort(byDateAsc('as_of'));
+    const orig = db.filmOrig[f.film_id] || [];
+    const creative = orig.filter((o) => o.kind === 'creative'), music = orig.filter((o) => o.kind === 'music');
+    const disc = db.entityDisc[f.film_id] || [];
+    const cases = db.filmCases[f.film_id] || [];
+    const prodUps = ups.filter((u) => ['production', 'shooting', 'casting', 'announcement'].includes(u.category));
+    const allSources = [].concat(f.overview_source_ids, ups.flatMap((u) => u.source_ids), (db.filmEvents[f.film_id] || []).flatMap((e) => e.source_ids),
+      fin.flatMap((r) => r.source_ids), orig.flatMap((o) => o.source_ids), disc.flatMap((d) => d.source_a.concat(d.source_b)));
+    const origItem = (o) => `<article class="disc"><header><strong>${esc(o.subject)}</strong><span class="vlabel v-reported">${esc(db.taxonomy.originality_relations[o.relation])}</span></header><div class="expl" style="border-top:0">${esc(o.description)}<p class="note" style="margin:10px 0 0">Source: ${OV.sourceLinks(db, o.source_ids)} · Review: ${esc(o.review_status)}</p></div></article>`;
+    const a = OV.filmActivity(db, f.film_id, '30d', today);
+
+    const toc = [['overview', 'Overview'], ['timeline', 'Timeline'], ['updates', 'Updates'], ['production', 'Production'], ['finance', 'Financial intelligence'], ['creative', 'Creative originality'], ['music', 'Music originality'], ['themes', 'Themes and interpretation'], ['legal', 'Legal and disputes'], ['discrepancies', 'Discrepancies'], ['activity', 'Activity'], ['sources', 'Sources']];
+    main.innerHTML = profileShell(
+      head(`${esc(db.taxonomy.industries[f.industry])} · ${esc(f.language)}`, esc(f.title),
+        `${f.alternative_titles.length ? `Also: ${esc(f.alternative_titles.join(', '))}. ` : ''}${esc(rel.status)}: ${esc(rel.date)}. Last updated ${esc(fmtDate(db.lastUpdated[f.film_id]))}. 30-day activity score ${a.score.toFixed(1)}.`), toc,
+      sec('overview', 'Overview', `<dl class="facts" style="margin:0">
+          ${fact('Original title', esc(f.title))}${fact('Alternative titles', esc(f.alternative_titles.join(', ')))}
+          ${fact('Language', esc(f.language))}${fact('Release languages', esc((f.release_languages || []).join(', ')))}
+          ${fact('Industry', esc(db.taxonomy.industries[f.industry]))}${fact('Genre', esc(f.genre.join(', ')))}
+          ${fact('Director', crew('Director').join(', '))}${fact('Screenwriter', crew('Screenwriter').join(', '))}
+          ${fact('Producers', [...new Set(crew('Producer').concat((f.producer_names || []).filter((n) => !(f.credits || []).some((c) => c.role === 'Producer' && db.person[c.person_id].name === n)).map(esc)))].join(', '))}
+          ${fact('Production companies', esc(f.production_company_ids.map((id) => db.company[id].name).join(', ')))}
+          ${fact('Cast', castLinks.join(', '))}${fact('Music', crew('Music director').join(', '))}
+          ${fact('Release', `${esc(rel.date)}<br><span class="note">${esc(rel.status)} · ${esc(f.release_type)}</span>`)}
+          ${fact('Official links', f.official_links.map((l) => `<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${esc(new URL(l).hostname)}</a>`).join(', '))}
+        </dl><p class="note">Overview sources: ${OV.sourceLinks(db, f.overview_source_ids)}. Poster not shown: no licensed artwork on file.</p>`) +
+      sec('timeline', 'Timeline', tl.length ? `<ol class="timeline">${tl.map((t) => {
+        const future = t.date > today, cls = t.status === 'superseded' ? 'superseded' : (future ? 'future' : '');
+        return `<li class="${cls}"><span class="t-date">${esc(fmtDate(t.date))}${future ? ' · scheduled' : ''}</span><span class="t-stage">${esc(db.taxonomy.timeline_stages[t.stage] || t.stage)}</span><p>${esc(t.text)}</p><span class="note">${OV.vlabel(db, t.status)} ${OV.sourceLinks(db, t.src)}</span></li>`;
+      }).join('')}</ol>` : '<div class="empty">No timeline events recorded yet.</div>') +
+      sec('updates', `Updates <span class="note">(${ups.length})</span>`, ups.length ? `<ul class="updates">${ups.map((u) => OV.updateItem(db, u, { hideFilms: true })).join('')}</ul>` : '<div class="empty">No updates yet.</div>') +
+      sec('production', 'Production intelligence', `<dl class="facts" style="margin:0 0 20px">${fact('Production companies', esc(f.production_company_ids.map((id) => db.company[id].name).join(', ')))}${fact('Producers', esc((f.producer_names || []).join(', ')))}${fact('Locations', esc((f.production_locations || []).join('; ')))}${Object.entries(f.crew_names || {}).map(([k, v]) => fact(esc(k), esc(v))).join('')}</dl>
+        ${prodUps.length ? `<ul class="updates">${prodUps.map((u) => OV.updateItem(db, u, { hideFilms: true })).join('')}</ul>` : '<div class="empty">No schedules, delays, reshoots or production disputes documented yet.</div>'}`) +
+      sec('finance', 'Financial intelligence', `<div class="caveat">Every figure shows its type, scope, source, date and confidence. We do not calculate profit as box-office gross minus a reported budget: gross is not producer revenue, and budgets are rarely disclosed in full.</div>
+        ${fin.length ? `<div class="table-box"><table><thead><tr><th scope="col">Category</th><th scope="col">Amount</th><th scope="col">Type</th><th scope="col">Scope</th><th scope="col">Confidence</th><th scope="col">Source</th><th scope="col">Reported</th></tr></thead><tbody>
+          ${fin.map((r) => `<tr><td>${esc(r.financial_category)}</td><td class="num">${esc(OV.money(r))}</td><td>${esc(db.taxonomy.figure_types[r.figure_type])}</td><td>${esc(r.scope)}${r.note ? `<br><span class="note">${esc(r.note)}</span>` : ''}</td><td>${esc(db.taxonomy.confidence_levels[r.confidence_level])}</td><td>${OV.sourceLinks(db, r.source_ids)}</td><td class="num">${esc(fmtDate(r.date_reported))}</td></tr>`).join('')}
+          </tbody></table></div>` : '<div class="empty">No financial figures recorded yet. Remuneration, rights values and distributor shares are added only when reliably disclosed.</div>'}`) +
+      sec('creative', 'Creative originality', `<p class="note">We separate licensed adaptation, credited inspiration, common tropes and unexplained similarities. Similarity alone is never presented as proof of plagiarism or infringement.</p>${creative.length ? creative.map(origItem).join('') : '<div class="empty">No source material, adaptation or similarity questions documented yet.</div>'}`) +
+      sec('music', 'Music originality', `<p class="note">A shared raga, scale, chord progression or genre is not evidence of copying. Significant allegations need musical evidence and human review.</p>${music.length ? music.map(origItem).join('') : '<div class="empty">No music originality questions documented yet.</div>'}`) +
+      sec('themes', 'Themes and interpretation', '<div class="empty">No interpretation has been published for this film yet. When it is, it will distinguish depiction, endorsement, criticism and ambiguity, and will not diagnose characters, filmmakers or audiences.</div>') +
+      sec('legal', 'Legal and disputes', legalBlock(db, cases)) +
+      sec('discrepancies', 'Discrepancies', discBlock(db, disc)) +
+      sec('activity', 'Activity', chartBlock(db, 'fchart', ups)) +
+      sec('sources', 'Sources', sourcesBlock(db, allSources)));
+  }
+
+  /* ---------------- person profile ---------------- */
+  function personPage(db) {
+    const p = db.person[params.get('id')]; if (!p) return notFound('person', 'people.html');
+    document.title = `${p.name} | 1value Cinema`;
+    const credits = (db.personCredits[p.person_id] || []).map((c) => ({ ...c, f: db.film[c.film_id] })).sort((a, b) => (b.f.release_date || '9999').localeCompare(a.f.release_date || '9999'));
+    const direct = (db.personUpdates[p.person_id] || []).slice().sort(byDateDesc('publication_date'));
+    const directIds = new Set(direct.map((u) => u.update_id));
+    const viaFilms = [...new Map(credits.flatMap((c) => db.filmUpdates[c.film_id] || []).filter((u) => !directIds.has(u.update_id)).map((u) => [u.update_id, u])).values()].sort(byDateDesc('publication_date'));
+    const cases = db.personCases[p.person_id] || [];
+    const disc = db.entityDisc[p.person_id] || [];
+    const a = OV.personActivity(db, p.person_id, '30d');
+    const toc = [['profile', 'Profile'], ['filmography', 'Filmography'], ['updates', 'Recent updates'], ['activity', 'Activity'], ['legal', 'Legal matters'], ['sources', 'Sources']];
+    main.innerHTML = profileShell(head(esc(p.professions.join(' · ')), esc(p.name), `${credits.length} film${credits.length === 1 ? '' : 's'} on record · ${direct.length} direct update${direct.length === 1 ? '' : 's'} · 30-day activity score ${a.score.toFixed(1)}`), toc,
+      sec('profile', 'Profile', `<dl class="facts" style="margin:0"><div><dt class="mono note">Professions</dt><dd>${esc(p.professions.join(', '))}</dd></div><div><dt class="mono note">Photograph</dt><dd><span class="note">None on file. Only legitimately licensed photographs are used.</span></dd></div></dl>
+        <p style="margin-top:20px">${p.biography ? esc(p.biography) : '<span class="note">Biography not yet written. We publish biographies only from sourced material.</span>'}</p><p class="note">Milestones and awards: none recorded yet.</p>`) +
+      sec('filmography', 'Filmography', credits.length ? `<div class="table-box"><table><thead><tr><th scope="col">Release</th><th scope="col">Film</th><th scope="col">Role</th><th scope="col">Industry</th><th scope="col">Status</th></tr></thead><tbody>${credits.map((c) => `<tr><td class="num">${esc(OV.releaseText(c.f).date)}</td><td><a href="${OV.filmHref(c.film_id)}">${esc(c.f.title)}</a></td><td>${esc([...new Set(c.roles)].join(', '))}</td><td>${esc(db.taxonomy.industries[c.f.industry])}</td><td>${esc(OV.releaseText(c.f).status)}</td></tr>`).join('')}</tbody></table></div><p class="note">This filmography lists only films in the 1value records, not a complete career.</p>` : '<div class="empty">No credits recorded.</div>') +
+      sec('updates', 'Recent updates', `<h3 class="mono note" style="margin:0 0 10px">Naming ${esc(p.name)}</h3>${direct.length ? `<ul class="updates">${direct.map((u) => OV.updateItem(db, u, { hidePeople: true })).join('')}</ul>` : '<div class="empty">No updates name this person directly.</div>'}
+        ${viaFilms.length ? `<h3 class="mono note" style="margin:32px 0 10px">On their films</h3><ul class="updates">${viaFilms.map((u) => OV.updateItem(db, u)).join('')}</ul>` : ''}`) +
+      sec('activity', 'Activity', chartBlock(db, 'pchart', direct.concat(viaFilms))) +
+      sec('legal', 'Legal matters', `<p class="note">Allegations, complaints, charges, proceedings, findings and acquittals are kept distinct. An allegation or pending case never implies guilt.</p>${legalBlock(db, cases)}${disc.length ? discBlock(db, disc) : ''}`) +
+      sec('sources', 'Sources', sourcesBlock(db, p.source_ids.concat(direct.flatMap((u) => u.source_ids)))));
+  }
+
+  /* ---------------- method ---------------- */
+  function methodPage(db) {
+    const L = db.taxonomy.verification_labels;
+    const corr = db.corrections.slice().sort(byDateDesc('date'));
+    main.innerHTML = head('Our method', 'How a claim gets onto this site.', 'Editorial standards, verification labels, the activity score and the correction log. The records behind every page are public JSON files.') +
+      `<div class="wrap" style="max-width:920px">
+      ${sec('labels', 'Verification labels', `<div class="table-box"><table><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead><tbody>${Object.keys(L).map((k) => `<tr><td>${OV.vlabel(db, k)}</td><td>${esc(L[k].description)}</td></tr>`).join('')}</tbody></table></div>
+        <p class="note">Conflicting claims are never silently deleted. Superseded records stay visible with a link to what replaced them.</p>`)}
+      ${sec('dates', 'Dates', '<p>Every update carries two dates: when the source was published, and when the event happened. A report published on 12 December about a postponement announced on 22 November shows both. Approximate publication dates are marked “c.”.</p>')}
+      ${sec('activity', 'Activity score', `<p>Trending lists rank documented activity, not popularity. For each development in the window:</p>
+        <div class="caveat"><code>weight = label weight × corroboration × recency</code><br><br>
+        <strong>Label weight</strong>: official, court record, reported or corrected 1.0 · estimate or disputed 0.8 · unverified 0.5 · superseded 0.25<br>
+        <strong>Corroboration</strong>: 1 + 0.5 for each additional independent source, up to +1.0. Articles that copy the same wire report or tracker (marked “via”) count once.<br>
+        <strong>Recency</strong>: from 1.0 for today down to 0.5 at the start of the window (no decay for all time).<br>
+        <strong>Milestones</strong>: each non-superseded timeline milestone in the window adds 0.5.</div>
+        <p>For people, developments that name them count fully; developments on films they are credited on count at half weight. Charts compare distinct developments with the number of articles, so a burst of coverage about one event does not look like many events.</p>`)}
+      ${sec('money', 'Financial figures', '<p>Every figure records amount, currency, source, date, confidence (official, reported, estimated or unverified) and type (gross, net, budget, rights value, fee or distributor share). Producer-declared figures are labelled official but are not audited accounts. We do not derive profit from gross collections minus a reported budget.</p>')}
+      ${sec('originality', 'Originality and interpretation', '<p>Creative records separate licensed adaptations, credited inspiration, traditional sources, common tropes and unexplained similarities. Music analysis considers melody, hooks, rhythm, bass lines, chord progressions, arrangement, instrumentation, lyrics, samples and background score across Indian classical, folk, devotional and international traditions. A shared raga, scale, progression or genre is not proof of copying. Interpretation separates depiction, endorsement, criticism and ambiguity, and never diagnoses characters, filmmakers or audiences.</p>')}
+      ${sec('legal', 'Legal matters', `<p>Each case records the exact stage reached:</p><ul>${Object.values(db.taxonomy.legal_stages).map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>An allegation, FIR or pending case never implies guilt, and an interim order is not a finding.</p>`)}
+      ${sec('workflow', 'Editorial workflow', `<ol><li>Discover an article or announcement.</li><li>Extract headline, dates, source and relevant text.</li><li>Match it to film and person records.</li><li>Check whether it is a new development or a repeat report. Repeats become extra sources on the existing update.</li><li>Extract factual claims, including figures.</li><li>Attach the original source.</li><li>Compare with existing records and flag conflicts as discrepancies.</li><li>Assign a verification label.</li><li>Publish after editor review.</li></ol>
+        <p>Software assists with extraction, classification, entity matching and duplicate detection. It never declares a disputed allegation, plagiarism claim, financial figure or legal conclusion true; those decisions are made by an editor.</p>`)}
+      ${sec('discrepancies', 'All open and resolved discrepancies', discBlock(db, db.discrepancies.map((d) => ({ ...d, topic: `${db.film[d.entity_id] ? db.film[d.entity_id].title : db.person[d.entity_id].name}: ${d.topic}` }))))}
+      ${sec('corrections', 'Correction log', `<div class="table-box"><table><thead><tr><th scope="col">Date</th><th scope="col">Record</th><th scope="col">What changed</th></tr></thead><tbody>${corr.map((c) => `<tr><td class="num">${esc(fmtDate(c.date))}</td><td>${esc(c.entity_type)} ${esc(c.entity_id)}</td><td>${esc(c.description)}</td></tr>`).join('')}</tbody></table></div><p class="note">Every change is also kept in the site's public version history.</p>`)}
+      ${sec('data', 'Open data', `<p>All records are published as JSON: ${['films', 'people', 'updates', 'sources', 'timeline_events', 'financial_records', 'discrepancies', 'originality', 'legal_cases', 'corrections'].map((n) => `<a class="link-arrow" style="min-height:auto;padding:2px 0" href="data/${n}.json">${n}</a>`).join(' · ')}</p>`)}
+      </div>`;
+  }
+})();
